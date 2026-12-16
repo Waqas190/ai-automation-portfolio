@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumenfield Studio help</title>
+  <!--
+    One file on purpose, so it can be copied or iframed.
+    Same origin: open /.
+    Other origin: chat-widget.html?api=https://your-host
+    <iframe src="https://your-host/" title="Lumenfield help" style="width:380px;height:640px;border:0"></iframe>
+  -->
+  <style>
+    :root {
+      --ink: #1c1915;
+      --muted: #5c564c;
+      --paper: #fbf7f1;
+      --cream: #f3eadf;
+      --line: #e4d7c6;
+      --pine: #234237;
+      --pine-deep: #183028;
+      --clay: #a33b24;
+      --clay-deep: #8a301c;
+      --sage: #e5efe6;
+      --chip: #f6efe4;
+      --shadow: 0 24px 60px rgba(36, 32, 24, 0.12);
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+      --sans: "Segoe UI", "Liberation Sans", "Helvetica Neue", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      min-height: 100%;
+      color: var(--ink);
+      font-family: var(--sans);
+      background:
+        radial-gradient(900px 480px at 12% -10%, #f6d7c8 0%, transparent 55%),
+        radial-gradient(700px 420px at 100% 0%, #d5e6d8 0%, transparent 50%),
+        var(--sage);
+    }
+    .stage {
+      width: min(1040px, calc(100% - 32px));
+      margin: 28px auto;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 640px;
+      background: var(--paper);
+      border: 1px solid rgba(28, 25, 21, 0.08);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .intro {
+      padding: 32px 28px;
+      background: var(--pine);
+      color: #f6f1e8;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .eyebrow {
+      margin: 0;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: #e7c3b4;
+    }
+    .intro h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 34px;
+      line-height: 1.05;
+    }
+    .intro p { margin: 0; color: #e7efe8; line-height: 1.5; font-size: 15px; }
+    .topics { list-style: none; padding: 0; margin: 8px 0 0; }
+    .topics li {
+      padding: 8px 0;
+      border-top: 1px solid rgba(246, 241, 232, 0.16);
+      font-size: 14px;
+    }
+    .intro .fine { margin-top: auto; color: #c9d7cf; font-size: 12px; line-height: 1.45; }
+    .panel { display: flex; flex-direction: column; min-width: 0; background: var(--paper); }
+    .panel header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .mark { width: 36px; height: 36px; flex: none; }
+    .panel header h2 { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 500; }
+    .panel header p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+    #transcript {
+      flex: 1;
+      overflow: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .msg { max-width: 92%; display: flex; flex-direction: column; gap: 6px; }
+    .msg.user { align-self: flex-end; align-items: flex-end; }
+    .msg.assistant { align-self: flex-start; }
+    .who { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .bubble {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 16px;
+      line-height: 1.5;
+      font-size: 15px;
+      white-space: pre-wrap;
+    }
+    .assistant .bubble { background: white; border: 1px solid var(--line); border-top-left-radius: 6px; }
+    .user .bubble { background: var(--pine); color: #f6f1e8; border-top-right-radius: 6px; }
+    .citations { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; }
+    .citations li {
+      display: flex;
+      gap: 6px;
+      align-items: baseline;
+      background: var(--chip);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+    .citations .file { color: var(--clay-deep); font-weight: 650; }
+    .citations .where { color: var(--muted); }
+    .followup {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .followup label { width: 100%; font-size: 12px; color: var(--muted); }
+    .followup input, .composer textarea {
+      font: inherit;
+      color: var(--ink);
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .followup input { flex: 1; min-width: 180px; }
+    .followup button, .composer button, .starters button {
+      font: inherit;
+      cursor: pointer;
+      border: 0;
+      border-radius: 999px;
+      background: var(--clay);
+      color: #fffaf6;
+      padding: 10px 14px;
+    }
+    .followup button:hover, .composer button:hover, .starters button:hover { background: var(--clay-deep); }
+    .followup button:focus-visible, .composer button:focus-visible, .starters button:focus-visible,
+    .composer textarea:focus-visible, .followup input:focus-visible {
+      outline: 2px solid var(--clay);
+      outline-offset: 2px;
+    }
+    .saved { margin: 0; font-size: 13px; color: var(--pine); }
+    .composer { border-top: 1px solid var(--line); padding: 12px 14px 14px; background: var(--cream); position: relative; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .starters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .starters button {
+      background: transparent;
+      color: var(--pine-deep);
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .composer form { display: flex; gap: 8px; align-items: flex-end; }
+    .composer textarea { flex: 1; resize: none; min-height: 46px; max-height: 120px; }
+    button:disabled { opacity: 0.55; cursor: wait; }
+    @media (max-width: 800px) {
+      body { background: var(--paper); }
+      .stage { width: 100%; margin: 0; min-height: 100vh; border: 0; border-radius: 0; grid-template-columns: 1fr; }
+      .intro { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section class="intro">
+      <p class="eyebrow">Portfolio demo</p>
+      <h1>Lumenfield Studio</h1>
+      <p>A fictional ceramics school. This chat answers only from the help-centre articles, and it shows the file it used.</p>
+      <ul class="topics">
+        <li>Workshops and cancellations</li>
+        <li>Clay-kit shipping</li>
+        <li>Membership and guest passes</li>
+        <li>Glaze, kilns, and gift cards</li>
+      </ul>
+      <p class="fine">If the answer is not in those pages, the bot says so and can take an email for a person to follow up. It does not send that email. This is not a real studio.</p>
+    </section>
+    <section class="panel">
+      <header>
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#234237"/>
+          <path d="M10 22h28c-1.2 8.2-7.2 14-14 14S11.2 30.2 10 22z" fill="#f6f1e8"/>
+          <path d="M16 20c2.2-6 13.8-6 16 0" fill="none" stroke="#e07a45" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h2>Ask the studio</h2>
+          <p>Answers stay inside the help centre.</p>
+        </div>
+      </header>
+      <div id="transcript" aria-live="polite"></div>
+      <div class="composer">
+        <div class="starters">
+          <button type="button" data-question="Is Hearth Clear glaze food safe?">Is Hearth Clear food safe?</button>
+          <button type="button" data-question="How many hours before a workshop do I need to cancel for a full refund?">Workshop cancellations</button>
+          <button type="button" data-question="Do gift cards expire?">Gift cards</button>
+        </div>
+        <form id="composer">
+          <label class="sr-only" for="question">Your question</label>
+          <textarea id="question" rows="1" placeholder="Ask about workshops, shipping, glaze…" required></textarea>
+          <button id="send" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const API_BASE = (params.get("api") || "").replace(/\/$/, "");
+    const transcript = document.getElementById("transcript");
+    const form = document.getElementById("composer");
+    const question = document.getElementById("question");
+    const send = document.getElementById("send");
+    let lastUnanswered = "";
+
+    function addMessage(role, text, extra) {
+      const article = document.createElement("article");
+      article.className = "msg " + role;
+      const who = document.createElement("p");
+      who.className = "who";
+      who.textContent = role === "user" ? "You" : "Lumenfield";
+      const bubble = document.createElement("p");
+      bubble.className = "bubble";
+      bubble.textContent = text;
+      article.append(who, bubble);
+      if (extra) article.append(extra);
+      transcript.append(article);
+      transcript.scrollTop = transcript.scrollHeight;
+      return article;
+    }
+
+    function citationList(citations) {
+      if (!citations || !citations.length) return null;
+      const best = Number(citations[0].score) || 0;
+      // Hide weak neighbours so a loosely related passage is not presented as a source.
+      const shown = citations.filter(function (item) {
+        const score = Number(item.score) || 0;
+        return best === 0 || score >= best * 0.5;
+      });
+      const list = document.createElement("ul");
+      list.className = "citations";
+      shown.forEach(function (item) {
+        const li = document.createElement("li");
+        const file = document.createElement("span");
+        file.className = "file";
+        file.textContent = item.source;
+        const where = document.createElement("span");
+        where.className = "where";
+        const place = item.page ? "p. " + item.page : (item.section || "passage");
+        where.textContent = place;
+        li.append(file, where);
+        list.append(li);
+      });
+      return list;
+    }
+
+    function followupForm(originalQuestion) {
+      const follow = document.createElement("form");
+      follow.className = "followup";
+      const label = document.createElement("label");
+      label.textContent = "Email for a person to follow up";
+      const input = document.createElement("input");
+      input.type = "email";
+      input.required = true;
+      input.placeholder = "you@example.com";
+      input.setAttribute("aria-label", "Email for a person to follow up");
+      const button = document.createElement("button");
+      button.type = "submit";
+      button.textContent = "Leave email";
+      follow.append(label, input, button);
+      follow.addEventListener("submit", function (event) {
+        event.preventDefault();
+        button.disabled = true;
+        fetch(API_BASE + "/followup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: input.value, question: originalQuestion })
+        }).then(function (response) {
+          return response.json().then(function (body) {
+            if (!response.ok) throw new Error(body.detail || "Could not save that email.");
+            const note = document.createElement("p");
+            note.className = "saved";
+            note.textContent = body.message;
+            follow.replaceWith(note);
+          });
+        }).catch(function (error) {
+          button.disabled = false;
+          label.textContent = error.message;
+        });
+      });
+      return follow;
+    }
+
+    async function ask(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return;
+      addMessage("user", cleaned);
+      question.value = "";
+      send.disabled = true;
+      const pending = addMessage("assistant", "Looking through the help centre…");
+      try {
+        const response = await fetch(API_BASE + "/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: cleaned })
+        });
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.detail || "The help centre could not answer just now.");
+        pending.querySelector(".bubble").textContent = body.answer;
+        const cites = citationList(body.citations);
+        if (cites) pending.append(cites);
+        if (body.needs_followup) {
+          lastUnanswered = cleaned;
+          pending.append(followupForm(cleaned));
+        }
+      } catch (error) {
+        pending.querySelector(".bubble").textContent = error.message;
+      } finally {
+        send.disabled = false;
+        question.focus();
+        transcript.scrollTop = transcript.scrollHeight;
+      }
+    }
+
+    addMessage(
+      "assistant",
+      "Ask about workshops, shipping, membership, or glaze. I only use the Lumenfield Studio help centre, and I cite the page."
+    );
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      ask(question.value);
+    });
+    question.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    });
+    document.querySelectorAll(".starters button").forEach(function (button) {
+      button.addEventListener("click", function () {
+        ask(button.getAttribute("data-question"));
+      });
+    });
+  </script>
+</body>
+</html>

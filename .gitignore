@@ -1,0 +1,19 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+*.egg-info/
+dist/
+build/
+
+# Generated indexes and follow-up inbox. Sample documents stay in git.
+docs-rag-chatbot/data/
+
+# Editor and OS noise
+.DS_Store
+.idea/
+.vscode/

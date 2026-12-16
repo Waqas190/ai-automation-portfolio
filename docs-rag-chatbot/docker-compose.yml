@@ -1,0 +1,19 @@
+services:
+  chatbot:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      LLM_PROVIDER: stub
+      EMBEDDINGS_PROVIDER: local
+      DOCS_DIR: /app/sample_docs
+      INDEX_DIR: /app/data/index
+      FOLLOWUPS_PATH: /app/data/followups.jsonl
+      PORT: "8080"
+    volumes:
+      # Swap in a client's documents by mounting another folder here, then restart.
+      - ./sample_docs:/app/sample_docs:ro
+      - chatbot-data:/app/data
+
+volumes:
+  chatbot-data:

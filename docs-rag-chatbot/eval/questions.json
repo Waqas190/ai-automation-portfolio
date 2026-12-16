@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "question": "How many hours before a workshop do I need to cancel for a full refund?",
+    "source": "workshop-bookings.md",
+    "section": "Cancellations"
+  },
+  {
+    "id": 2,
+    "question": "Where is the Mill Room?",
+    "source": "workshop-bookings.md",
+    "section": "Workshop bookings"
+  },
+  {
+    "id": 3,
+    "question": "How many business days do clay kits take to leave the studio?",
+    "source": "shipping-clay-kits.md",
+    "section": "Dispatch times"
+  },
+  {
+    "id": 4,
+    "question": "Do you ship clay kits to PO boxes?",
+    "source": "shipping-clay-kits.md",
+    "section": "Where we ship"
+  },
+  {
+    "id": 5,
+    "question": "How many days do I have to report a damaged clay kit?",
+    "source": "shipping-clay-kits.md",
+    "section": "Damaged kits"
+  },
+  {
+    "id": 6,
+    "question": "How many days do I have to return unused tools?",
+    "source": "refunds-and-store-credit.md",
+    "section": "Unused tools"
+  },
+  {
+    "id": 7,
+    "question": "Can I return opened glaze?",
+    "source": "refunds-and-store-credit.md",
+    "section": "Glaze and clay"
+  },
+  {
+    "id": 8,
+    "question": "How long is store credit valid?",
+    "source": "refunds-and-store-credit.md",
+    "section": "Store credit"
+  },
+  {
+    "id": 9,
+    "question": "What days can members use the studio?",
+    "source": "studio-membership.md",
+    "section": "Hours"
+  },
+  {
+    "id": 10,
+    "question": "How many guest passes does a membership include each month?",
+    "source": "studio-membership.md",
+    "section": "Guest passes"
+  },
+  {
+    "id": 11,
+    "question": "Is Hearth Clear glaze food safe?",
+    "source": "food-safe-glaze.md",
+    "section": "Hearth Clear"
+  },
+  {
+    "id": 12,
+    "question": "Can I microwave a River Ash bowl?",
+    "source": "food-safe-glaze.md",
+    "section": "River Ash"
+  },
+  {
+    "id": 13,
+    "question": "How long do you hold finished pieces before recycling them?",
+    "source": "kiln-firing.txt",
+    "section": "Kiln firing and pickup"
+  },
+  {
+    "id": 14,
+    "question": "Do gift cards expire?",
+    "source": "gift-cards.pdf",
+    "section": "Gift cards"
+  },
+  {
+    "id": 15,
+    "question": "What is the minimum first wholesale order?",
+    "source": "wholesale-accounts.docx",
+    "section": "Minimum order"
+  }
+]

@@ -1,0 +1,5 @@
+mcp==2.3.0
+gspread==6.2.1
+google-auth==2.63.7
+uvicorn==0.58.0
+python-dotenv==1.2.4

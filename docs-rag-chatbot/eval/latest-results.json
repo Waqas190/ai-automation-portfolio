@@ -1,0 +1,269 @@
+{
+  "questions": 15,
+  "k": 3,
+  "top1_correct": 15,
+  "topk_correct": 15,
+  "section_correct": 15,
+  "top1_accuracy": 1.0,
+  "topk_accuracy": 1.0,
+  "section_accuracy": 1.0,
+  "rows": [
+    {
+      "id": 1,
+      "question": "How many hours before a workshop do I need to cancel for a full refund?",
+      "expected_source": "workshop-bookings.md",
+      "expected_section": "Cancellations",
+      "top_source": "workshop-bookings.md",
+      "top_section": "Cancellations",
+      "top_score": 0.4968,
+      "sources": [
+        "workshop-bookings.md",
+        "workshop-bookings.md",
+        "workshop-bookings.md"
+      ],
+      "top1": true,
+      "topk": true,
+      "section": true
+    },
+    {
+      "id": 2,
+      "question": "Where is the Mill Room?",
+      "expected_source": "workshop-bookings.md",
+      "expected_section": "Workshop bookings",
+      "top_source": "workshop-bookings.md",
+      "top_section": "Workshop bookings",
+      "top_score": 0.4659,
+      "sources": [
+        "workshop-bookings.md",
+        "food-safe-glaze.md",
+        "food-safe-glaze.md"
+      ],
+      "top1": true,
+      "topk": true,
+      "section": true
+    },
+    {
+      "id": 3,
+      "question": "How many business days do clay kits take to leave the studio?",
+      "expected_source": "shipping-clay-kits.md",
+      "expected_section": "Dispatch times",
+      "top_source": "shipping-clay-kits.md",
+      "top_section": "Dispatch times",
+      "top_score": 0.5158,
+      "sources": [
+        "shipping-clay-kits.md",
+        "shipping-clay-kits.md",
+        "wholesale-accounts.docx"
+      ],
+      "top1": true,
+      "topk": true,
+      "section": true
+    },
+    {
+      "id": 4,
+      "question": "Do you ship clay kits to PO boxes?",
+      "expected_source": "shipping-clay-kits.md",
+      "expected_section": "Where we ship",
+      "top_source": "shipping-clay-kits.md",
+      "top_section": "Where we ship",
+      "top_score": 0.6206,
+      "sources": [
+        "shipping-clay-kits.md",
+        "shipping-clay-kits.md",
+        "wholesale-accounts.docx"
+      ],
+      "top1": true,
+      "topk": true,
+      "section": true
+    },
+    {
+      "id": 5,
+      "question": "How many days do I have to report a damaged clay kit?",
+      "expected_source": "shipping-clay-kits.md",
+      "expected_section": "Damaged kits",
+      "top_source": "shipping-clay-kits.md",
+      "top_section": "Damaged kits",
+      "top_score": 0.61,
+      "sources": [
+        "shipping-clay-kits.md",
+        "shipping-clay-kits.md",
+        "refunds-and-store-credit.md"
+      ],
+      "top1": true,
+      "topk": true,
+      "section": true
+    },
+    {
+      "id": 6,
+      "question": "How many days do I have to return unused tools?",
+      "expected_source": "refunds-and-store-credit.md",
+      "expected_section": "Unused tools",
+      "top_source": "refunds-and-store-credit.md",
+      "top_section": "Unused tools",
+      "top_score": 0.622,
+      "sources": [
+        "refunds-and-store-credit.md",
+        "refunds-and-store-credit.md",
+        "shipping-clay-kits.md"
+      ],
+      "top1": true,
+      "topk": true,
+      "section": true
+    },
+    {
+      "id": 7,
+      "question": "Can I return opened glaze?",
+      "expected_source": "refunds-and-store-credit.md",
+      "expected_section": "Glaze and clay",
+      "top_source": "refunds-and-store-credit.md",
+      "top_section": "Glaze and clay",
+      "top_score": 0.6513,
+      "sources": [
+        "refunds-and-store-credit.md",
+        "refunds-and-store-credit.md",
+        "food-safe-glaze.md"
+      ],
+      "top1": true,
+      "topk": true,
+      "section": true
+    },
+    {
+      "id": 8,
+      "question": "How long is store credit valid?",
+      "expected_source": "refunds-and-store-credit.md",
+      "expected_section": "Store credit",
+      "top_source": "refunds-and-store-credit.md",
+      "top_section": "Store credit",
+      "top_score": 0.6671,
+      "sources": [
+        "refunds-and-store-credit.md",
+        "refunds-and-store-credit.md",
+        "food-safe-glaze.md"
+      ],
+      "top1": true,
+      "topk": true,
+      "section": true
+    },
+    {
+      "id": 9,
+      "question": "What days can members use the studio?",
+      "expected_source": "studio-membership.md",
+      "expected_section": "Hours",
+      "top_source": "studio-membership.md",
+      "top_section": "Hours",
+      "top_score": 0.2838,
+      "sources": [
+        "studio-membership.md",
+        "shipping-clay-kits.md",
+        "wholesale-accounts.docx"
+      ],
+      "top1": true,
+      "topk": true,
+      "section": true
+    },
+    {
+      "id": 10,
+      "question": "How many guest passes does a membership include each month?",
+      "expected_source": "studio-membership.md",
+      "expected_section": "Guest passes",
+      "top_source": "studio-membership.md",
+      "top_section": "Guest passes",
+      "top_score": 0.7411,
+      "sources": [
+        "studio-membership.md",
+        "studio-membership.md",
+        "workshop-bookings.md"
+      ],
+      "top1": true,
+      "topk": true,
+      "section": true
+    },
+    {
+      "id": 11,
+      "question": "Is Hearth Clear glaze food safe?",
+      "expected_source": "food-safe-glaze.md",
+      "expected_section": "Hearth Clear",
+      "top_source": "food-safe-glaze.md",
+      "top_section": "Hearth Clear",
+      "top_score": 0.6648,
+      "sources": [
+        "food-safe-glaze.md",
+        "food-safe-glaze.md",
+        "food-safe-glaze.md"
+      ],
+      "top1": true,
+      "topk": true,
+      "section": true
+    },
+    {
+      "id": 12,
+      "question": "Can I microwave a River Ash bowl?",
+      "expected_source": "food-safe-glaze.md",
+      "expected_section": "River Ash",
+      "top_source": "food-safe-glaze.md",
+      "top_section": "River Ash",
+      "top_score": 0.7353,
+      "sources": [
+        "food-safe-glaze.md",
+        "food-safe-glaze.md",
+        "food-safe-glaze.md"
+      ],
+      "top1": true,
+      "topk": true,
+      "section": true
+    },
+    {
+      "id": 13,
+      "question": "How long do you hold finished pieces before recycling them?",
+      "expected_source": "kiln-firing.txt",
+      "expected_section": "Kiln firing and pickup",
+      "top_source": "kiln-firing.txt",
+      "top_section": "Kiln firing and pickup",
+      "top_score": 0.3823,
+      "sources": [
+        "kiln-firing.txt",
+        "food-safe-glaze.md",
+        "food-safe-glaze.md"
+      ],
+      "top1": true,
+      "topk": true,
+      "section": true
+    },
+    {
+      "id": 14,
+      "question": "Do gift cards expire?",
+      "expected_source": "gift-cards.pdf",
+      "expected_section": "Gift cards",
+      "top_source": "gift-cards.pdf",
+      "top_section": "Gift cards",
+      "top_score": 0.4702,
+      "sources": [
+        "gift-cards.pdf",
+        "food-safe-glaze.md",
+        "food-safe-glaze.md"
+      ],
+      "top1": true,
+      "topk": true,
+      "section": true
+    },
+    {
+      "id": 15,
+      "question": "What is the minimum first wholesale order?",
+      "expected_source": "wholesale-accounts.docx",
+      "expected_section": "Minimum order",
+      "top_source": "wholesale-accounts.docx",
+      "top_section": "Minimum order",
+      "top_score": 0.7773,
+      "sources": [
+        "wholesale-accounts.docx",
+        "wholesale-accounts.docx",
+        "wholesale-accounts.docx"
+      ],
+      "top1": true,
+      "topk": true,
+      "section": true
+    }
+  ],
+  "embeddings_provider": "local",
+  "llm_provider": "stub"
+}

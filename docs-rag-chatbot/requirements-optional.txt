@@ -1,0 +1,4 @@
+# Optional. The demo and the tests do not need these.
+# sentence-transformers pulls in PyTorch. Use it when you want paraphrase retrieval
+# without an API key: EMBEDDINGS_PROVIDER=sentence-transformers
+sentence-transformers>=3

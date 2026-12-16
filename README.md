@@ -1,27 +1,50 @@
 # Portfolio demos
 
-Two small projects for Waqas Nasir, a freelance AI-automation developer. They are demos you can read, run, and link from a proposal. They are not case studies. They do not describe real clients, and they do not report results from client work.
+Two small projects for Waqas Nasir, a freelance AI-automation developer. A potential client can read them, run them, and follow the link from a proposal. They are demos. They are not case studies, and they do not describe real clients, results, or past engagements.
 
-Both run without API keys or a Google account. The hosted and Google paths are wired up and documented, and they stay empty until you add credentials.
+Both run on a laptop with no API keys and no Google account. The hosted-model and Google Sheets paths are wired up and documented. They stay unused until you add credentials.
 
-| Demo | What it shows | Start here |
-| --- | --- | --- |
-| [sheets-crm-mcp](sheets-crm-mcp/README.md) | A remote MCP server so Claude can search a Google Sheet CRM and append contacts. Deletes are blocked on purpose. | `cd sheets-crm-mcp && pip install -r requirements-dev.txt && pytest && python run.py` |
-| [docs-rag-chatbot](docs-rag-chatbot/README.md) | A help-centre chatbot that answers from PDF, Word, text, and Markdown, and cites the file and section or page. | `cd docs-rag-chatbot && pip install -r requirements-dev.txt && pytest && python run.py` |
+## What each demo does
 
-The chatbot listens on port 8080. The CRM listens on port 8000. Run each in its own virtualenv, from its own folder, so the dependency sets stay separate.
+**[sheets-crm-mcp](sheets-crm-mcp/README.md)** is a remote MCP server that lets Claude use a Google Sheet as a CRM. It has two tools. `search_contacts` searches by name, email, or company. `add_contact` appends a contact and rejects a duplicate email. There is no update or delete tool. Deletes are blocked on purpose, and the server says so. A CSV stand-in runs the same tools without Google.
+
+**[docs-rag-chatbot](docs-rag-chatbot/README.md)** is a help-centre chatbot for a fictional company, Lumenfield Studio. It reads PDF, Word, text, and Markdown, and answers with the file name and the section or page. If a question is outside those documents, it says it does not know and can take an email for a person to follow up. An offline mode runs the same flow with no model API key.
+
+## Quick start
+
+Use a separate virtualenv in each folder.
+
+```bash
+cd sheets-crm-mcp
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest
+python run.py
+```
+
+The CRM listens on http://127.0.0.1:8000. The MCP endpoint is http://127.0.0.1:8000/mcp.
+
+```bash
+cd docs-rag-chatbot
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest
+python run.py
+```
+
+The chatbot listens on http://127.0.0.1:8080.
+
+From the repo root, after both `requirements-dev.txt` files are installed in the interpreter you want to use, `make test` runs both suites.
+
+## Screenshot
+
+The chatbot answering a question from the sample docs and showing its citations:
 
 ![Lumenfield Studio help chat, a fictional demo, answering with citations](docs-rag-chatbot/docs/screenshot.png)
 
-## Test both
-
-Install each project's `requirements-dev.txt` into the interpreter you want to use (one virtualenv with both files is fine; the sets do not conflict). From the repo root:
-
-```bash
-make test
-```
-
-That runs `pytest` in both folders. The chatbot check includes retrieval on the 15 sample questions. Details are in the project READMEs.
+[Open the screenshot](docs-rag-chatbot/docs/screenshot.png)
 
 ## Licence
 

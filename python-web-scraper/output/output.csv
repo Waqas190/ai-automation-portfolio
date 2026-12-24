@@ -1,0 +1,13 @@
+sku,name,category,price_eur,currency,availability,material,description,source_url
+HL-MUG-001,Stoneware Breakfast Mug,Tableware,18.5,EUR,In stock,Speckled stoneware,350 ml mug with a matte oat glaze. Dishwasher safe.,https://catalogue.example.com/products/hl-mug-001
+HL-BOWL-014,Nesting Pasta Bowl,Tableware,24.0,EUR,In stock,Porcelain,"Wide rim bowl, 20 cm. Microwave safe.",https://catalogue.example.com/products/hl-bowl-014
+HL-VASE-022,Tide Line Bud Vase,Decor,32.0,EUR,Low stock,Hand-thrown clay,Slender vase with a sea-green drip glaze.,https://catalogue.example.com/products/hl-vase-022
+HL-LAMP-008,Harbour Desk Lamp,Lighting,89.9,EUR,In stock,Brushed brass + linen,Adjustable arm lamp with a warm LED bulb included.,https://catalogue.example.com/products/hl-lamp-008
+HL-TOWEL-003,Linen Tea Towel Set,Textiles,16.0,EUR,In stock,European linen,Set of two. Soft sand and slate stripes.,https://catalogue.example.com/products/hl-towel-003
+HL-PLANTER-011,Terrace Planter — Medium,Garden,45.0,EUR,Pre-order,Unglazed terracotta,30 cm planter with drainage saucer.,https://catalogue.example.com/products/hl-planter-011
+HL-CANDLE-005,Cedar & Salt Candle,Home,14.0,EUR,In stock,Soy wax,40-hour burn. Cotton wick.,https://catalogue.example.com/products/hl-candle-005
+HL-TRAY-019,Oak Serving Tray,Tableware,38.5,EUR,In stock,Solid oak,42 × 28 cm tray with recessed handles.,https://catalogue.example.com/products/hl-tray-019
+HL-SHELF-002,Wall Shelf — 80 cm,Furniture,62.0,EUR,Out of stock,Ash wood,Floating shelf with hidden brackets.,https://catalogue.example.com/products/hl-shelf-002
+HL-SOAP-007,Olive Oil Soap Bar,Home,6.9,EUR,In stock,Cold-process soap,Gentle bar with crushed olive leaves.,https://catalogue.example.com/products/hl-soap-007
+HL-PRINT-099,Harbour Sketch Print,Art,,EUR,Enquire,Archival paper,Limited print. Price on request.,https://catalogue.example.com/products/hl-print-099
+,Evening Wheel Class Pass,Workshop,120.0,EUR,Limited,n/a,"Four Tuesday evenings, clay and firing included.",https://catalogue.example.com/workshops/evening-wheel

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Harbour Light Studio — Sample Product Catalogue</title>
+  <meta name="description" content="Fictional offline catalogue for the portfolio scraper demo." />
+</head>
+<body>
+  <header>
+    <h1>Harbour Light Studio Catalogue</h1>
+    <p class="tagline">Fictional sample listings for offline scraping demos.</p>
+  </header>
+
+  <main class="catalogue" data-currency="EUR">
+    <article class="product" data-sku="HL-MUG-001" data-category="Tableware">
+      <h2 class="name">Stoneware Breakfast Mug</h2>
+      <p class="price">€ 18,50</p>
+      <p class="availability">In stock</p>
+      <p class="material">Speckled stoneware</p>
+      <p class="description">350 ml mug with a matte oat glaze. Dishwasher safe.</p>
+      <a class="detail-link" href="https://catalogue.example.com/products/hl-mug-001">View</a>
+    </article>
+
+    <article class="product" data-sku="HL-BOWL-014" data-category="Tableware">
+      <h2 class="name">Nesting Pasta Bowl</h2>
+      <p class="price">EUR 24.00</p>
+      <p class="availability">In stock</p>
+      <p class="material">Porcelain</p>
+      <p class="description">Wide rim bowl, 20 cm. Microwave safe.</p>
+      <a class="detail-link" href="https://catalogue.example.com/products/hl-bowl-014">View</a>
+    </article>
+
+    <article class="product" data-sku="HL-VASE-022" data-category="Decor">
+      <h2 class="name">Tide Line Bud Vase</h2>
+      <p class="price">€32</p>
+      <p class="availability">Low stock</p>
+      <p class="material">Hand-thrown clay</p>
+      <p class="description">Slender vase with a sea-green drip glaze.</p>
+      <a class="detail-link" href="https://catalogue.example.com/products/hl-vase-022">View</a>
+    </article>
+
+    <article class="product" data-sku="HL-LAMP-008" data-category="Lighting">
+      <h2 class="name">Harbour Desk Lamp</h2>
+      <p class="price">€ 89,90</p>
+      <p class="availability">In stock</p>
+      <p class="material">Brushed brass + linen</p>
+      <p class="description">Adjustable arm lamp with a warm LED bulb included.</p>
+      <a class="detail-link" href="https://catalogue.example.com/products/hl-lamp-008">View</a>
+    </article>
+
+    <article class="product" data-sku="HL-TOWEL-003" data-category="Textiles">
+      <h2 class="name">Linen Tea Towel Set</h2>
+      <p class="price">€16.00</p>
+      <p class="availability">In stock</p>
+      <p class="material">European linen</p>
+      <p class="description">Set of two. Soft sand and slate stripes.</p>
+      <a class="detail-link" href="https://catalogue.example.com/products/hl-towel-003">View</a>
+    </article>
+
+    <article class="product" data-sku="HL-PLANTER-011" data-category="Garden">
+      <h2 class="name">Terrace Planter — Medium</h2>
+      <p class="price">€45,00</p>
+      <p class="availability">Pre-order</p>
+      <p class="material">Unglazed terracotta</p>
+      <p class="description">30 cm planter with drainage saucer.</p>
+      <a class="detail-link" href="https://catalogue.example.com/products/hl-planter-011">View</a>
+    </article>
+
+    <article class="product" data-sku="HL-CANDLE-005" data-category="Home">
+      <h2 class="name">Cedar & Salt Candle</h2>
+      <p class="price">€ 14</p>
+      <p class="availability">In stock</p>
+      <p class="material">Soy wax</p>
+      <p class="description">40-hour burn. Cotton wick.</p>
+      <a class="detail-link" href="https://catalogue.example.com/products/hl-candle-005">View</a>
+    </article>
+
+    <article class="product" data-sku="HL-TRAY-019" data-category="Tableware">
+      <h2 class="name">Oak Serving Tray</h2>
+      <p class="price">€38.50</p>
+      <p class="availability">In stock</p>
+      <p class="material">Solid oak</p>
+      <p class="description">42 × 28 cm tray with recessed handles.</p>
+      <a class="detail-link" href="https://catalogue.example.com/products/hl-tray-019">View</a>
+    </article>
+
+    <!-- Intentional duplicate SKU (same product listed twice in the HTML) -->
+    <article class="product" data-sku="HL-MUG-001" data-category="Tableware">
+      <h2 class="name">Stoneware Breakfast Mug</h2>
+      <p class="price">€ 18,50</p>
+      <p class="availability">In stock</p>
+      <p class="material">Speckled stoneware</p>
+      <p class="description">Duplicate listing used to exercise deduplication.</p>
+      <a class="detail-link" href="https://catalogue.example.com/products/hl-mug-001?ref=dup">View</a>
+    </article>
+
+    <article class="product" data-sku="HL-SHELF-002" data-category="Furniture">
+      <h2 class="name">Wall Shelf — 80 cm</h2>
+      <p class="price">€ 62,00</p>
+      <p class="availability">Out of stock</p>
+      <p class="material">Ash wood</p>
+      <p class="description">Floating shelf with hidden brackets.</p>
+      <a class="detail-link" href="https://catalogue.example.com/products/hl-shelf-002">View</a>
+    </article>
+
+    <article class="product" data-sku="HL-SOAP-007" data-category="Home">
+      <h2 class="name">Olive Oil Soap Bar</h2>
+      <p class="price">€6,90</p>
+      <p class="availability">In stock</p>
+      <p class="material">Cold-process soap</p>
+      <p class="description">Gentle bar with crushed olive leaves.</p>
+      <a class="detail-link" href="https://catalogue.example.com/products/hl-soap-007">View</a>
+    </article>
+
+    <!-- Edge case: missing price -->
+    <article class="product" data-sku="HL-PRINT-099" data-category="Art">
+      <h2 class="name">Harbour Sketch Print</h2>
+      <p class="price"></p>
+      <p class="availability">Enquire</p>
+      <p class="material">Archival paper</p>
+      <p class="description">Limited print. Price on request.</p>
+      <a class="detail-link" href="https://catalogue.example.com/products/hl-print-099">View</a>
+    </article>
+
+    <!-- Listing without data-sku; dedupe falls back to name+price -->
+    <article class="product" data-category="Workshop">
+      <h2 class="name">Evening Wheel Class Pass</h2>
+      <p class="price">€120.00</p>
+      <p class="availability">Limited</p>
+      <p class="material">n/a</p>
+      <p class="description">Four Tuesday evenings, clay and firing included.</p>
+      <a class="detail-link" href="https://catalogue.example.com/workshops/evening-wheel">View</a>
+    </article>
+  </main>
+
+  <footer>
+    <p>Demo catalogue only. All products and prices are fictional. Contact: catalogue@example.com · +39 333 000 0404</p>
+  </footer>
+</body>
+</html>

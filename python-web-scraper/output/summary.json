@@ -1,0 +1,36 @@
+{
+  "parsed_count": 13,
+  "kept_count": 12,
+  "duplicate_dropped": 1,
+  "categories": {
+    "Art": 1,
+    "Decor": 1,
+    "Furniture": 1,
+    "Garden": 1,
+    "Home": 2,
+    "Lighting": 1,
+    "Tableware": 3,
+    "Textiles": 1,
+    "Workshop": 1
+  },
+  "price_eur": {
+    "min": 6.9,
+    "max": 120.0,
+    "average": 42.44,
+    "priced_count": 11,
+    "missing_price_count": 1
+  },
+  "skus": [
+    "HL-MUG-001",
+    "HL-BOWL-014",
+    "HL-VASE-022",
+    "HL-LAMP-008",
+    "HL-TOWEL-003",
+    "HL-PLANTER-011",
+    "HL-CANDLE-005",
+    "HL-TRAY-019",
+    "HL-SHELF-002",
+    "HL-SOAP-007",
+    "HL-PRINT-099"
+  ]
+}

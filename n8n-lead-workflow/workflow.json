@@ -1,0 +1,426 @@
+{
+  "name": "Lead Intake — Webhook to Sheets, Confirm, Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-intake",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node_webhook_001",
+      "name": "Lead Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 320],
+      "webhookId": "lead-intake-demo"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = items[0].json;\n\nfunction firstValue(fieldData, name) {\n  if (!Array.isArray(fieldData)) return '';\n  const entry = fieldData.find((f) => String(f.name || '').toLowerCase() === name);\n  if (!entry) return '';\n  const values = entry.values || entry.value || [];\n  if (Array.isArray(values)) return String(values[0] || '').trim();\n  return String(values || '').trim();\n}\n\nfunction flatten(payload) {\n  if (Array.isArray(payload.field_data)) {\n    return {\n      lead_id: String(payload.leadgen_id || payload.lead_id || '').trim(),\n      full_name: firstValue(payload.field_data, 'full_name') || firstValue(payload.field_data, 'name'),\n      email: firstValue(payload.field_data, 'email'),\n      phone: firstValue(payload.field_data, 'phone_number') || firstValue(payload.field_data, 'phone'),\n      company: firstValue(payload.field_data, 'company'),\n      interest: firstValue(payload.field_data, 'interest'),\n      source: String(payload.source || 'facebook_lead_ads').trim(),\n      form_id: String(payload.form_id || '').trim(),\n      created_time: String(payload.created_time || new Date().toISOString()).trim(),\n    };\n  }\n  return {\n    lead_id: String(payload.lead_id || payload.leadgen_id || '').trim(),\n    full_name: String(payload.full_name || payload.name || '').trim(),\n    email: String(payload.email || '').trim(),\n    phone: String(payload.phone_number || payload.phone || '').trim(),\n    company: String(payload.company || '').trim(),\n    interest: String(payload.interest || '').trim(),\n    source: String(payload.source || 'website_form').trim(),\n    form_id: String(payload.form_id || '').trim(),\n    created_time: String(payload.created_time || new Date().toISOString()).trim(),\n  };\n}\n\nfunction normalisePhone(phone) {\n  const cleaned = String(phone || '').replace(/[^\\d+]/g, '');\n  if (!cleaned) return '';\n  if (cleaned.startsWith('+')) return cleaned;\n  return cleaned;\n}\n\nconst flat = flatten(raw);\nconst email = flat.email.toLowerCase();\nconst phone = normalisePhone(flat.phone);\n\nif (!flat.full_name || !email || !email.includes('@')) {\n  throw new Error('Lead rejected: full_name and a valid email are required.');\n}\n\nreturn [{\n  json: {\n    received_at: new Date().toISOString(),\n    lead_id: flat.lead_id || `lead_${Date.now()}`,\n    full_name: flat.full_name,\n    email,\n    phone,\n    company: flat.company,\n    interest: flat.interest,\n    source: flat.source,\n    form_id: flat.form_id,\n    created_time: flat.created_time,\n    status: 'new',\n    notes: '',\n  },\n}];"
+      },
+      "id": "node_code_normalise_002",
+      "name": "Normalise Lead Fields",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 320]
+    },
+    {
+      "parameters": {
+        "operation": "lookup",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "YOUR_SHEET_NAME",
+          "mode": "name"
+        },
+        "lookupColumn": "email",
+        "lookupValue": "={{ $json.email }}",
+        "options": {
+          "returnAllMatches": false
+        }
+      },
+      "id": "node_sheets_lookup_003",
+      "name": "Lookup Email In Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [720, 320],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ Boolean($json.email) && $json.email === $('Normalise Lead Fields').item.json.email }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "node_if_duplicate_004",
+      "name": "Is Duplicate Email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [960, 320]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"duplicate\": true, \"email\": $('Normalise Lead Fields').item.json.email, \"message\": \"Lead already logged; write skipped.\" } }}",
+        "options": {}
+      },
+      "id": "node_respond_dup_005",
+      "name": "Respond Duplicate Skipped",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1200, 160]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "YOUR_SHEET_NAME",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "received_at": "={{ $('Normalise Lead Fields').item.json.received_at }}",
+            "lead_id": "={{ $('Normalise Lead Fields').item.json.lead_id }}",
+            "full_name": "={{ $('Normalise Lead Fields').item.json.full_name }}",
+            "email": "={{ $('Normalise Lead Fields').item.json.email }}",
+            "phone": "={{ $('Normalise Lead Fields').item.json.phone }}",
+            "company": "={{ $('Normalise Lead Fields').item.json.company }}",
+            "interest": "={{ $('Normalise Lead Fields').item.json.interest }}",
+            "source": "={{ $('Normalise Lead Fields').item.json.source }}",
+            "status": "new",
+            "notes": ""
+          }
+        },
+        "options": {}
+      },
+      "id": "node_sheets_append_006",
+      "name": "Append Lead To Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1200, 480],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Normalise Lead Fields').item.json.email }}",
+        "subject": "We received your enquiry",
+        "emailType": "text",
+        "message": "=Hi {{ $('Normalise Lead Fields').item.json.full_name }},\n\nThanks for getting in touch about {{ $('Normalise Lead Fields').item.json.interest || 'our services' }}. A member of the team will call you back shortly.\n\n— Harbour Light Demo Studio\n(This is a portfolio demo confirmation. No real booking was created.)",
+        "options": {}
+      },
+      "id": "node_gmail_007",
+      "name": "Send Confirmation Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1440, 400],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YOUR_GMAIL_CREDENTIAL_ID",
+          "name": "Gmail account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v19.0/YOUR_WHATSAPP_PHONE_ID/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_WHATSAPP_TOKEN"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"{{ $('Normalise Lead Fields').item.json.phone.replace('+', '') }}\",\n  \"type\": \"text\",\n  \"text\": {\n    \"body\": \"Hi {{ $('Normalise Lead Fields').item.json.full_name }}, we received your enquiry about {{ $('Normalise Lead Fields').item.json.interest || 'our services' }}. We will call you back soon.\"\n  }\n}",
+        "options": {}
+      },
+      "id": "node_http_whatsapp_008",
+      "name": "Optional WhatsApp Confirm",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1680, 400],
+      "onError": "continueRegularOutput",
+      "disabled": true,
+      "notes": "Disabled by default. Enable after replacing YOUR_WHATSAPP_PHONE_ID and YOUR_WHATSAPP_TOKEN."
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "YOUR_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=New lead: {{ $('Normalise Lead Fields').item.json.full_name }} <{{ $('Normalise Lead Fields').item.json.email }}> — {{ $('Normalise Lead Fields').item.json.interest || 'general enquiry' }} ({{ $('Normalise Lead Fields').item.json.source }})",
+        "otherOptions": {}
+      },
+      "id": "node_slack_009",
+      "name": "Notify Slack Channel",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [1920, 400],
+      "credentials": {
+        "slackApi": {
+          "id": "YOUR_SLACK_CREDENTIAL_ID",
+          "name": "Slack account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "YOUR_REMINDERS_SHEET_NAME",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "due_at": "={{ $now.plus({ hours: 2 }).toISO() }}",
+            "lead_id": "={{ $('Normalise Lead Fields').item.json.lead_id }}",
+            "full_name": "={{ $('Normalise Lead Fields').item.json.full_name }}",
+            "email": "={{ $('Normalise Lead Fields').item.json.email }}",
+            "phone": "={{ $('Normalise Lead Fields').item.json.phone }}",
+            "task": "Callback",
+            "status": "open"
+          }
+        },
+        "options": {}
+      },
+      "id": "node_sheets_reminder_010",
+      "name": "Create Callback Reminder",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [2160, 400],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"duplicate\": false, \"lead_id\": $('Normalise Lead Fields').item.json.lead_id, \"email\": $('Normalise Lead Fields').item.json.email } }}",
+        "options": {}
+      },
+      "id": "node_respond_ok_011",
+      "name": "Respond Lead Accepted",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [2400, 400]
+    },
+    {
+      "parameters": {
+        "errorMessage": "={{ $json.message || $json.error || 'Lead intake failed' }}"
+      },
+      "id": "node_error_trigger_012",
+      "name": "On Workflow Error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [240, 640]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": false, \"error\": $json.message || 'Lead intake failed' } }}",
+        "options": {
+          "responseCode": 500
+        }
+      },
+      "id": "node_respond_err_013",
+      "name": "Respond With Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [480, 640]
+    }
+  ],
+  "connections": {
+    "Lead Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalise Lead Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalise Lead Fields": {
+      "main": [
+        [
+          {
+            "node": "Lookup Email In Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup Email In Sheet": {
+      "main": [
+        [
+          {
+            "node": "Is Duplicate Email?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Duplicate Email?": {
+      "main": [
+        [
+          {
+            "node": "Respond Duplicate Skipped",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append Lead To Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append Lead To Sheet": {
+      "main": [
+        [
+          {
+            "node": "Send Confirmation Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Confirmation Email": {
+      "main": [
+        [
+          {
+            "node": "Optional WhatsApp Confirm",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Optional WhatsApp Confirm": {
+      "main": [
+        [
+          {
+            "node": "Notify Slack Channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Slack Channel": {
+      "main": [
+        [
+          {
+            "node": "Create Callback Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Callback Reminder": {
+      "main": [
+        [
+          {
+            "node": "Respond Lead Accepted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On Workflow Error": {
+      "main": [
+        [
+          {
+            "node": "Respond With Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": ""
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "portfolio-demo-instance"
+  },
+  "pinData": {},
+  "versionId": "1.0.0",
+  "triggerCount": 1,
+  "tags": [
+    {
+      "name": "portfolio-demo"
+    },
+    {
+      "name": "lead-intake"
+    }
+  ]
+}

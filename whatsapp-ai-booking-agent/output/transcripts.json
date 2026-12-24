@@ -1,0 +1,72 @@
+[
+  {
+    "channel": "whatsapp",
+    "sender": "+393330000606",
+    "name": "Elena Rossi",
+    "user": "Hi, what are your opening hours?",
+    "assistant": "We are open Monday–Friday 10:00–18:00 (Wednesdays until 20:00) and Saturday 11:00–15:00. Closed Sundays.",
+    "intent": "faq",
+    "handoff": false,
+    "at": "2026-12-24T16:28:27+00:00"
+  },
+  {
+    "channel": "telegram",
+    "sender": "tg_user_4421",
+    "name": "Marco Conti",
+    "user": "I want to book an intro wheel class",
+    "assistant": "Here are open slots for Intro Wheel Throwing:\n- slot_2026_04_01_10: Intro Wheel Throwing at 2026-04-01T10:00:00+02:00\n- slot_2026_04_01_14: Intro Wheel Throwing at 2026-04-01T14:00:00+02:00\nReply with a slot id (for example slot_2026_04_01_10) and your email to confirm.",
+    "intent": "offer_slots",
+    "handoff": false,
+    "at": "2026-12-24T16:28:27+00:00"
+  },
+  {
+    "channel": "telegram",
+    "sender": "tg_user_4421",
+    "name": "Marco Conti",
+    "user": "Book slot_2026_04_01_10 please. My email is marco.conti@example.com",
+    "assistant": "Booked Intro Wheel Throwing on 2026-04-01T10:00:00+02:00 (booking bk_0001, slot slot_2026_04_01_10). A confirmation will go to marco.conti@example.com.",
+    "intent": "booked",
+    "handoff": false,
+    "at": "2026-12-24T16:28:27+00:00"
+  },
+  {
+    "channel": "whatsapp",
+    "sender": "+393330000707",
+    "name": "Giulia Ferri",
+    "user": "I need a wholesale invoice and to speak to a manager",
+    "assistant": "I will pass this to a human on the Harbour Light Studio team. Someone will follow up on this chat shortly. If you have not already, share your email so we can reach you.",
+    "intent": "handoff",
+    "handoff": true,
+    "at": "2026-12-24T16:28:27+00:00"
+  },
+  {
+    "channel": "web",
+    "sender": "web_guest_9",
+    "name": "Alex Guest",
+    "user": "Book the wheel slot on 4 April morning, alex.guest@example.com",
+    "assistant": "Sorry, slot_2026_04_04_10 is not available — it is already booked. Pick another open slot.",
+    "intent": "unavailable",
+    "handoff": false,
+    "at": "2026-12-24T16:28:27+00:00"
+  },
+  {
+    "channel": "whatsapp",
+    "sender": "393330000808",
+    "name": "Demo WhatsApp",
+    "user": "What are your prices?",
+    "assistant": "Intro Wheel Throwing is €55 (90 min). Glaze Clinic is €40 (60 min). Membership tours are free. Clay kits start at €28.",
+    "intent": "faq",
+    "handoff": false,
+    "at": "2026-12-24T16:28:27+00:00"
+  },
+  {
+    "channel": "telegram",
+    "sender": "tg_9001",
+    "name": "Demo Telegram",
+    "user": "Where are you located?",
+    "assistant": "We are at 12 Via del Porto, 00153 Roma. Ring the Harbour Light buzzer on arrival.",
+    "intent": "faq",
+    "handoff": false,
+    "at": "2026-12-24T16:28:27+00:00"
+  }
+]

@@ -1,10 +1,20 @@
-# Run both demo test suites. Install each project's requirements-dev.txt first.
-.PHONY: test test-crm test-rag
+# Run all demo test suites. Prefer each folder's .venv when present;
+# otherwise use the active interpreter (install requirements-dev.txt first).
+.PHONY: test test-crm test-rag test-n8n test-scraper test-booking
 
-test: test-crm test-rag
+test: test-crm test-rag test-n8n test-scraper test-booking
 
 test-crm:
-	cd sheets-crm-mcp && python -m pytest
+	cd sheets-crm-mcp && (test -x .venv/bin/python && .venv/bin/python -m pytest || python -m pytest)
 
 test-rag:
-	cd docs-rag-chatbot && python -m pytest
+	cd docs-rag-chatbot && (test -x .venv/bin/python && .venv/bin/python -m pytest || python -m pytest)
+
+test-n8n:
+	cd n8n-lead-workflow && (test -x .venv/bin/python && .venv/bin/python -m pytest || python -m pytest)
+
+test-scraper:
+	cd python-web-scraper && (test -x .venv/bin/python && .venv/bin/python -m pytest || python -m pytest)
+
+test-booking:
+	cd whatsapp-ai-booking-agent && (test -x .venv/bin/python && .venv/bin/python -m pytest || python -m pytest)

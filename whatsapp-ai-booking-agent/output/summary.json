@@ -1,0 +1,15 @@
+{
+  "business": "Harbour Light Studio",
+  "mode": "offline_mock",
+  "bookings": 1,
+  "leads": 2,
+  "handoffs": 1,
+  "transcript_turns": 7,
+  "open_slots_remaining": 5,
+  "generated_at": "2026-12-24T16:28:27+00:00",
+  "scripted_conversations": 4,
+  "webhook_smoke": {
+    "whatsapp_intent": "faq",
+    "telegram_intent": "faq"
+  }
+}

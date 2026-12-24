@@ -1,0 +1,3 @@
+captured_at,name,email,channel,sender,intent,handoff,booking_id
+2026-12-24T16:28:27+00:00,Marco Conti,marco.conti@example.com,telegram,tg_user_4421,booked,False,bk_0001
+2026-12-24T16:28:27+00:00,Giulia Ferri,,whatsapp,+393330000707,handoff,True,

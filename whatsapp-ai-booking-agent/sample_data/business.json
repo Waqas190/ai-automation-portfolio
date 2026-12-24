@@ -1,0 +1,77 @@
+{
+  "name": "Harbour Light Studio",
+  "tagline": "Pottery classes, kiln firings, and studio memberships",
+  "timezone": "Europe/Rome",
+  "phone": "+39 333 000 0505",
+  "email": "bookings@harbourlight.example",
+  "address": "12 Via del Porto, 00153 Roma, Italy",
+  "hours": {
+    "monday": "10:00–18:00",
+    "tuesday": "10:00–18:00",
+    "wednesday": "10:00–20:00",
+    "thursday": "10:00–18:00",
+    "friday": "10:00–18:00",
+    "saturday": "11:00–15:00",
+    "sunday": "Closed"
+  },
+  "services": [
+    {
+      "id": "wheel-intro",
+      "name": "Intro Wheel Throwing",
+      "duration_minutes": 90,
+      "price_eur": 55,
+      "description": "First lesson on the wheel. Clay and firing of one piece included."
+    },
+    {
+      "id": "glaze-clinic",
+      "name": "Glaze Clinic",
+      "duration_minutes": 60,
+      "price_eur": 40,
+      "description": "Bring bisque-ware; we help you choose and apply food-safe glazes."
+    },
+    {
+      "id": "membership-tour",
+      "name": "Studio Membership Tour",
+      "duration_minutes": 30,
+      "price_eur": 0,
+      "description": "Short tour of the open studio and membership options."
+    }
+  ],
+  "faqs": [
+    {
+      "id": "hours",
+      "questions": ["hours", "open", "opening times", "when are you open"],
+      "answer": "We are open Monday–Friday 10:00–18:00 (Wednesdays until 20:00) and Saturday 11:00–15:00. Closed Sundays."
+    },
+    {
+      "id": "prices",
+      "questions": ["price", "prices", "cost", "how much", "fees"],
+      "answer": "Intro Wheel Throwing is €55 (90 min). Glaze Clinic is €40 (60 min). Membership tours are free. Clay kits start at €28."
+    },
+    {
+      "id": "location",
+      "questions": ["where", "address", "location", "find you", "directions"],
+      "answer": "We are at 12 Via del Porto, 00153 Roma. Ring the Harbour Light buzzer on arrival."
+    },
+    {
+      "id": "parking",
+      "questions": ["parking", "park", "car"],
+      "answer": "Street parking is limited. The Porta Portese garage is a five-minute walk."
+    },
+    {
+      "id": "cancellation",
+      "questions": ["cancel", "cancellation", "reschedule", "refund"],
+      "answer": "Cancel or reschedule at least 24 hours ahead for a full refund or credit. Later cancellations are charged in full."
+    }
+  ],
+  "handoff_keywords": [
+    "speak to someone",
+    "human",
+    "manager",
+    "complaint",
+    "invoice",
+    "wholesale",
+    "custom order",
+    "urgent"
+  ]
+}

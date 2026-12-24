@@ -1,0 +1,46 @@
+{
+  "conversations": [
+    {
+      "id": "conv_faq_hours",
+      "channel": "whatsapp",
+      "from": "+393330000606",
+      "name": "Elena Rossi",
+      "turns": [
+        {"role": "user", "text": "Hi, what are your opening hours?"},
+        {"role": "assistant", "expect": "faq", "contains": ["Monday", "Saturday"]}
+      ]
+    },
+    {
+      "id": "conv_book_wheel",
+      "channel": "telegram",
+      "from": "tg_user_4421",
+      "name": "Marco Conti",
+      "turns": [
+        {"role": "user", "text": "I want to book an intro wheel class"},
+        {"role": "assistant", "expect": "offer_slots", "contains": ["wheel", "slot"]},
+        {"role": "user", "text": "Book slot_2026_04_01_10 please. My email is marco.conti@example.com"},
+        {"role": "assistant", "expect": "booked", "contains": ["booked", "slot_2026_04_01_10"]}
+      ]
+    },
+    {
+      "id": "conv_handoff",
+      "channel": "whatsapp",
+      "from": "+393330000707",
+      "name": "Giulia Ferri",
+      "turns": [
+        {"role": "user", "text": "I need a wholesale invoice and to speak to a manager"},
+        {"role": "assistant", "expect": "handoff", "contains": ["human", "team"]}
+      ]
+    },
+    {
+      "id": "conv_double_book",
+      "channel": "web",
+      "from": "web_guest_9",
+      "name": "Alex Guest",
+      "turns": [
+        {"role": "user", "text": "Book the wheel slot on 4 April morning, alex.guest@example.com"},
+        {"role": "assistant", "expect": "unavailable", "contains": ["not available", "already"]}
+      ]
+    }
+  ]
+}

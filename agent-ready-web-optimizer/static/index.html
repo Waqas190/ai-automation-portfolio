@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent-Ready Web Optimizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1c1a;
+      --bg-2: #162824;
+      --panel: #1c332e;
+      --ink: #e8f2ef;
+      --muted: #9bb5ad;
+      --accent: #3ecf8e;
+      --accent-2: #f0b429;
+      --danger: #ef6b6b;
+      --line: rgba(232, 242, 239, 0.12);
+      --radius: 12px;
+      --font: "IBM Plex Sans", "Segoe UI", sans-serif;
+      --display: "IBM Plex Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 80% 50% at 10% -10%, rgba(62, 207, 142, 0.18), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(240, 180, 41, 0.12), transparent 50%),
+        linear-gradient(180deg, var(--bg), #0b1412 70%);
+      min-height: 100vh;
+    }
+    header.app-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    header .brand {
+      font-family: var(--display);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    header p { margin: 0.35rem 0 0; color: var(--muted); max-width: 42rem; line-height: 1.45; }
+    main { padding: 1.25rem clamp(1rem, 3vw, 2.5rem) 3rem; }
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .tabs button {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.55rem 1rem;
+      font: inherit;
+      cursor: pointer;
+    }
+    .tabs button.active {
+      color: var(--bg);
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .panel {
+      display: none;
+      animation: rise 0.35s ease;
+    }
+    .panel.active { display: block; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .box {
+      background: color-mix(in srgb, var(--panel) 88%, black);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+    }
+    .box h2 {
+      font-family: var(--display);
+      font-size: 1.15rem;
+      margin: 0 0 0.75rem;
+    }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 0.6rem 0 0.3rem; }
+    textarea, input, select {
+      width: 100%;
+      background: var(--bg-2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.65rem 0.75rem;
+      font: inherit;
+    }
+    textarea { min-height: 160px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
+    button.primary, button.secondary, button.ghost {
+      border: none;
+      border-radius: 8px;
+      padding: 0.65rem 0.95rem;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary { background: var(--accent); color: #062016; }
+    button.secondary { background: #2a4a41; color: var(--ink); }
+    button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .score {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .score strong {
+      font-family: var(--display);
+      font-size: 3rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .cats { list-style: none; padding: 0; margin: 0; }
+    .cats li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+    .fixes { margin: 0.75rem 0 0; padding-left: 1.1rem; color: var(--muted); }
+    .fixes li { margin: 0.35rem 0; }
+    pre.out {
+      background: #0a1512;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.85rem;
+      overflow: auto;
+      max-height: 280px;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+    }
+    .pill {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .pill.ok { background: rgba(62, 207, 142, 0.2); color: var(--accent); }
+    .pill.deny { background: rgba(239, 107, 107, 0.2); color: var(--danger); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 0.45rem 0.35rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 500; }
+    .note { color: var(--muted); font-size: 0.85rem; margin-top: 0.75rem; }
+    .status { min-height: 1.25rem; color: var(--accent-2); font-size: 0.9rem; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <header class="app-bar">
+    <div>
+      <h1 class="brand">Agent-Ready Web Optimizer</h1>
+      <p>
+        Audit how ready a small-business site is for AI agents, generate <code>llms.txt</code>,
+        and try scoped Agent Identity &amp; Permissions on a fictional dental booking surface.
+      </p>
+    </div>
+  </header>
+  <main>
+    <div class="tabs" role="tablist">
+      <button type="button" class="active" data-tab="audit">Agent-Native Audit</button>
+      <button type="button" data-tab="generate">Generate artifacts</button>
+      <button type="button" data-tab="agent">Agent Dual Interface</button>
+    </div>
+
+    <section id="tab-audit" class="panel active">
+      <div class="grid">
+        <div class="box">
+          <h2>Input</h2>
+          <div class="actions">
+            <button type="button" class="secondary" id="sample-dental">1-click: Dental clinic</button>
+            <button type="button" class="secondary" id="sample-agency">1-click: Local agency</button>
+            <button type="button" class="ghost" id="sample-poor">Weak sample</button>
+          </div>
+          <label for="html">Paste HTML (or load a sample)</label>
+          <textarea id="html" placeholder="Paste page HTML…"></textarea>
+          <label for="robots">robots.txt (optional)</label>
+          <textarea id="robots" style="min-height:90px"></textarea>
+          <label for="llms">llms.txt (optional)</label>
+          <textarea id="llms" style="min-height:90px"></textarea>
+          <label for="llms-full">llms-full.txt (optional)</label>
+          <textarea id="llms-full" style="min-height:70px"></textarea>
+          <label for="sitemap">sitemap.xml (optional)</label>
+          <textarea id="sitemap" style="min-height:70px"></textarea>
+          <div class="actions">
+            <button type="button" class="primary" id="run-audit">Run readiness audit</button>
+          </div>
+          <div class="status" id="audit-status"></div>
+          <p class="note">Samples are fictional fixture businesses for demos — not real clients.</p>
+        </div>
+        <div class="box">
+          <h2>Score</h2>
+          <div class="score">
+            <strong id="score-value">—</strong>
+            <span id="score-grade"></span>
+          </div>
+          <p id="score-summary" class="note">Load a sample and run the audit.</p>
+          <ul class="cats" id="cats"></ul>
+          <ol class="fixes" id="fixes"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-generate" class="panel">
+      <div class="grid">
+        <div class="box">
+          <h2>Generator</h2>
+          <label for="gen-name">Site name</label>
+          <input id="gen-name" value="Northbridge Dental">
+          <label for="gen-url">Site URL</label>
+          <input id="gen-url" value="https://northbridge-dental.example">
+          <label for="gen-email">Contact email</label>
+          <input id="gen-email" value="hello@northbridge-dental.example">
+          <div class="actions">
+            <button type="button" class="primary" id="run-generate">Generate from current HTML</button>
+            <button type="button" class="secondary" id="gen-from-dental">Use dental sample</button>
+          </div>
+          <div class="status" id="gen-status"></div>
+        </div>
+        <div class="box">
+          <h2>Artifacts</h2>
+          <div class="actions">
+            <button type="button" class="ghost" data-copy="out-llms">Copy llms.txt</button>
+            <button type="button" class="ghost" data-dl="out-llms" data-name="llms.txt">Download</button>
+          </div>
+          <pre class="out" id="out-llms"></pre>
+          <div class="actions">
+            <button type="button" class="ghost" data-copy="out-full">Copy llms-full.txt</button>
+            <button type="button" class="ghost" data-dl="out-full" data-name="llms-full.txt">Download</button>
+          </div>
+          <pre class="out" id="out-full"></pre>
+          <div class="actions">
+            <button type="button" class="ghost" data-copy="out-jsonld">Copy JSON-LD</button>
+            <button type="button" class="ghost" data-dl="out-jsonld" data-name="schema.jsonld">Download</button>
+          </div>
+          <pre class="out" id="out-jsonld"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-agent" class="panel">
+      <div class="grid">
+        <div class="box">
+          <h2>Scoped Agent Identity</h2>
+          <p class="note">Demo tokens for a fictional clinic. Writer may book; refunds and cancels are denied.</p>
+          <label for="agent-token">Agent token</label>
+          <select id="agent-token">
+            <option value="agent_booking_writer">agent_booking_writer (check + create)</option>
+            <option value="agent_booking_reader">agent_booking_reader (check only)</option>
+            <option value="agent_admin_denied">agent_admin_denied (check only)</option>
+          </select>
+          <label for="agent-action">Action</label>
+          <select id="agent-action">
+            <option value="check_availability">check_availability</option>
+            <option value="create_booking">create_booking</option>
+            <option value="cancel_booking">cancel_booking (expect 403)</option>
+            <option value="issue_refund">issue_refund (expect 403)</option>
+          </select>
+          <label for="agent-params">Params (JSON)</label>
+          <textarea id="agent-params" style="min-height:100px">{
+  "slot_id": "slot_tue_0900",
+  "guest_name": "Alex Example",
+  "guest_email": "alex@example.com"
+}</textarea>
+          <div class="actions">
+            <button type="button" class="primary" id="run-agent">Execute as agent</button>
+            <button type="button" class="ghost" id="load-manifest">Refresh manifest</button>
+            <button type="button" class="ghost" id="refresh-prov">Refresh provenance</button>
+          </div>
+          <div class="status" id="agent-status"></div>
+          <pre class="out" id="manifest-out"></pre>
+        </div>
+        <div class="box">
+          <h2>Provenance audit log</h2>
+          <table>
+            <thead>
+              <tr><th>When</th><th>Agent</th><th>Action</th><th>Result</th></tr>
+            </thead>
+            <tbody id="prov-body"></tbody>
+          </table>
+          <pre class="out" id="agent-result" style="margin-top:1rem"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const tabs = document.querySelectorAll(".tabs button");
+    tabs.forEach((btn) => btn.addEventListener("click", () => {
+      tabs.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+      $("tab-" + btn.dataset.tab).classList.add("active");
+    }));
+
+    async function loadSample(name) {
+      const res = await fetch("/samples/" + name);
+      const data = await res.json();
+      const p = data.payload;
+      $("html").value = p.html || "";
+      $("robots").value = p.robots_txt || "";
+      $("llms").value = p.llms_txt || "";
+      $("llms-full").value = p.llms_full_txt || "";
+      $("sitemap").value = p.sitemap_xml || "";
+      $("audit-status").textContent = "Loaded sample: " + name + " (example fixture).";
+    }
+    $("sample-dental").onclick = () => loadSample("dental");
+    $("sample-agency").onclick = () => loadSample("agency");
+    $("sample-poor").onclick = () => loadSample("poor");
+
+    $("run-audit").onclick = async () => {
+      $("audit-status").textContent = "Auditing…";
+      const res = await fetch("/audit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          html: $("html").value,
+          robots_txt: $("robots").value,
+          llms_txt: $("llms").value,
+          llms_full_txt: $("llms-full").value,
+          sitemap_xml: $("sitemap").value,
+        }),
+      });
+      const data = await res.json();
+      const report = data.report;
+      $("score-value").textContent = report.score;
+      $("score-grade").textContent = "Grade " + report.grade;
+      $("score-summary").textContent = report.summary;
+      $("cats").innerHTML = report.categories.map((c) =>
+        `<li><span>${c.category}</span><span>${c.score}/100</span></li>`
+      ).join("");
+      $("fixes").innerHTML = (report.prioritized_fixes || []).map((f) =>
+        `<li><strong>${f.title}</strong> — ${f.fix || f.detail}</li>`
+      ).join("");
+      $("audit-status").textContent = "Audit complete.";
+    };
+
+    async function generate(payload) {
+      $("gen-status").textContent = "Generating…";
+      const res = await fetch("/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      $("out-llms").textContent = data.llms_txt || "";
+      $("out-full").textContent = data.llms_full_txt || "";
+      $("out-jsonld").textContent = JSON.stringify(data.json_ld || {}, null, 2);
+      $("gen-status").textContent = "Artifacts ready — copy or download below.";
+    }
+    $("run-generate").onclick = () => generate({
+      html: $("html").value,
+      site_name: $("gen-name").value,
+      site_url: $("gen-url").value,
+      contact_email: $("gen-email").value,
+    });
+    $("gen-from-dental").onclick = async () => {
+      await loadSample("dental");
+      $("gen-name").value = "Northbridge Dental";
+      $("gen-url").value = "https://northbridge-dental.example";
+      $("gen-email").value = "hello@northbridge-dental.example";
+      generate({ sample: "dental" });
+    };
+
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.onclick = async () => {
+        const text = $(btn.dataset.copy).textContent;
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = btn.textContent.replace("Copied", "Copy"); }, 1200);
+      };
+    });
+    document.querySelectorAll("[data-dl]").forEach((btn) => {
+      btn.onclick = () => {
+        const text = $(btn.dataset.dl).textContent;
+        const blob = new Blob([text], { type: "text/plain" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = btn.dataset.name;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      };
+    });
+
+    async function refreshProvenance() {
+      const res = await fetch("/agent/provenance");
+      const data = await res.json();
+      const rows = (data.entries || []).slice().reverse();
+      $("prov-body").innerHTML = rows.map((e) => `
+        <tr>
+          <td>${e.timestamp.replace("T", " ").slice(0, 19)}</td>
+          <td>${e.agent_name}</td>
+          <td>${e.action}</td>
+          <td><span class="pill ${e.allowed ? "ok" : "deny"}">${e.status}</span></td>
+        </tr>
+      `).join("") || `<tr><td colspan="4">No agent calls yet.</td></tr>`;
+    }
+    $("refresh-prov").onclick = refreshProvenance;
+    $("load-manifest").onclick = async () => {
+      const res = await fetch("/agent/manifest");
+      $("manifest-out").textContent = JSON.stringify(await res.json(), null, 2);
+    };
+    $("run-agent").onclick = async () => {
+      let params = {};
+      try { params = JSON.parse($("agent-params").value || "{}"); }
+      catch (err) { $("agent-status").textContent = "Params must be valid JSON."; return; }
+      $("agent-status").textContent = "Executing…";
+      const res = await fetch("/agent/execute", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          token: $("agent-token").value,
+          action: $("agent-action").value,
+          params,
+        }),
+      });
+      const data = await res.json();
+      $("agent-result").textContent = JSON.stringify(data, null, 2);
+      $("agent-status").textContent = "HTTP " + res.status;
+      await refreshProvenance();
+    };
+    $("load-manifest").click();
+    refreshProvenance();
+  </script>
+</body>
+</html>

@@ -13,6 +13,10 @@ build/
 # Generated indexes and follow-up inbox. Sample documents stay in git.
 docs-rag-chatbot/data/
 
+# Runtime checkpoints / generated artifacts from new demos
+multi-agent-lead-researcher/output/checkpoints/*.json
+agent-ready-web-optimizer/output/
+
 # Editor and OS noise
 .DS_Store
 .idea/

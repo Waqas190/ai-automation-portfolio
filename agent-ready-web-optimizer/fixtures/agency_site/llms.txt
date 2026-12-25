@@ -1,0 +1,13 @@
+# Cedar Lane Agency
+
+> Fictional local marketing agency fixture for small-business Agent-Native demos.
+
+## About
+
+- [Home](https://cedarlane.example/)
+- Contact: hello@cedarlane.example
+
+## Key pages
+
+- [Services](https://cedarlane.example/services)
+- [Contact](https://cedarlane.example/contact)

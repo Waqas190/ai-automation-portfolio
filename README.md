@@ -1,10 +1,28 @@
-# Portfolio demos
+# Portfolio demos for small businesses
 
-Five small projects for Waqas Nasir, a freelance AI-automation developer. A potential client can read them, run them, and follow the link from a proposal. They are demos. They are not case studies, and they do not describe real clients, results, or past engagements.
+Seven small, **working, tested apps** for Waqas Nasir, a freelance AI-automation developer helping **small businesses worldwide**. A potential client can read them, run them, and follow the link from a proposal. They are demos. They are not case studies, and they do not describe real clients, ratings, results, or past engagements.
 
-Each demo runs on a laptop with no API keys and no paid accounts. Hosted-model, Google Sheets, Slack, WhatsApp, and Telegram paths are wired up and documented where relevant. They stay unused until you add credentials.
+Each demo runs on a laptop with no API keys and no paid accounts (unless you optionally wire a live provider later). Hosted-model, Google Sheets, Slack, WhatsApp, and Telegram paths are documented where relevant and stay unused until you add credentials.
+
+## 2027 practical AI trends covered
+
+These apps map to the agent trends small businesses can actually use — Agent-Native Web, scoped Agent Identity & Permissions, multi-agent swarms with checkpoints, Human–AI pairing, messaging booking agents, RAG help desks, MCP tool servers, and n8n automation:
+
+| Demo | Trend focus |
+| --- | --- |
+| [agent-ready-web-optimizer](agent-ready-web-optimizer/README.md) | Agent-Native Web + scoped Agent Identity & Permissions (interactive auditor + dual interface) |
+| [multi-agent-lead-researcher](multi-agent-lead-researcher/README.md) | Agent swarm + long-horizon checkpoints + Human–AI pairing workspace |
+| [whatsapp-ai-booking-agent](whatsapp-ai-booking-agent/README.md) | Messaging agent for bookings and hand-off |
+| [docs-rag-chatbot](docs-rag-chatbot/README.md) | Grounded RAG help centre |
+| [sheets-crm-mcp](sheets-crm-mcp/README.md) | MCP tools over a Sheet CRM |
+| [n8n-lead-workflow](n8n-lead-workflow/README.md) | Importable lead automation workflow |
+| [python-web-scraper](python-web-scraper/README.md) | Reliable HTML → clean tabular export |
 
 ## What each demo does
+
+**[agent-ready-web-optimizer](agent-ready-web-optimizer/README.md)** is an interactive FastAPI app that audits how ready a small-business website is for AI agents (GEO/AEO), generates `llms.txt` / `llms-full.txt` / Schema.org JSON-LD, and demonstrates a scoped Agent Dual Interface (`/agent/manifest`, `/agent/execute`) where booking is allowed and refunds/cancels are denied with a visible provenance log.
+
+**[multi-agent-lead-researcher](multi-agent-lead-researcher/README.md)** is an interactive FastAPI Human–AI pairing workspace. A four-agent swarm researches, qualifies, and drafts outreach for example small-business leads, saves checkpoints after each stage, enforces step/token/cost budgets, and never sends a message without an explicit human approve/reject/revise decision.
 
 **[sheets-crm-mcp](sheets-crm-mcp/README.md)** is a remote MCP server that lets Claude use a Google Sheet as a CRM. It has two tools. `search_contacts` searches by name, email, or company. `add_contact` appends a contact and rejects a duplicate email. There is no update or delete tool. Deletes are blocked on purpose, and the server says so. A CSV stand-in runs the same tools without Google.
 
@@ -19,6 +37,28 @@ Each demo runs on a laptop with no API keys and no paid accounts. Hosted-model, 
 ## Quick start
 
 Use a separate virtualenv in each folder.
+
+```bash
+cd agent-ready-web-optimizer
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest
+python run.py
+```
+
+The Agent-Ready Web Optimizer listens on http://127.0.0.1:8100/.
+
+```bash
+cd multi-agent-lead-researcher
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest
+python run.py
+```
+
+The Multi-Agent Lead Researcher workspace listens on http://127.0.0.1:8110/.
 
 ```bash
 cd sheets-crm-mcp
@@ -73,7 +113,7 @@ python server.py
 
 The booking chat widget listens on http://127.0.0.1:8090.
 
-From the repo root, after each project's `requirements-dev.txt` is installed in the interpreter you want to use, `make test` runs all five suites.
+From the repo root, after each project's `requirements-dev.txt` is installed in the interpreter you want to use, `make test` runs all seven suites (**76** pytest cases at last count: 17 CRM + 7 RAG + 11 n8n + 8 scraper + 10 booking + 12 agent-ready optimizer + 11 multi-agent swarm).
 
 ## Screenshot
 

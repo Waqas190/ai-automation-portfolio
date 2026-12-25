@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /llms.txt
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://cedarlane.example/sitemap.xml

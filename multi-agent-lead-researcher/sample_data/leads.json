@@ -1,0 +1,38 @@
+[
+  {
+    "id": "lead_dental_01",
+    "company": "Northbridge Dental",
+    "contact_name": "Dr. Maya Chen",
+    "contact_email": "maya@northbridge-dental.example",
+    "industry": "local dental clinic",
+    "location": "Example City",
+    "website": "https://northbridge-dental.example",
+    "raw_notes": "Owner still handles booking follow-ups manually after web form and WhatsApp inquiries. Wants faster lead response without auto-sending messages.",
+    "channels_hint": ["website", "whatsapp", "email"],
+    "note": "Example fixture lead — not a real prospect."
+  },
+  {
+    "id": "lead_salon_02",
+    "company": "Harbour Comb Salon",
+    "contact_name": "Luca Bianchi",
+    "contact_email": "luca@harbourcomb.example",
+    "industry": "neighbourhood salon",
+    "location": "Example Harbour",
+    "website": "https://harbourcomb.example",
+    "raw_notes": "Small salon with no-show reminders done by hand. Interested in a human-approved reminder draft workflow.",
+    "channels_hint": ["instagram", "whatsapp", "email"],
+    "note": "Example fixture lead — not a real prospect."
+  },
+  {
+    "id": "lead_agency_03",
+    "company": "Cedar Lane Agency",
+    "contact_name": "Priya Nair",
+    "contact_email": "priya@cedarlane.example",
+    "industry": "local marketing agency",
+    "location": "Example Lane",
+    "website": "https://cedarlane.example",
+    "raw_notes": "Agency helps independent shops. Looking for an agent-swarm demo with checkpoints they can show clients.",
+    "channels_hint": ["email", "linkedin", "website"],
+    "note": "Example fixture lead — not a real prospect."
+  }
+]

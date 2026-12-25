@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Agent Lead Researcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #14110f;
+      --panel: #221c18;
+      --ink: #f4ece4;
+      --muted: #b9a99a;
+      --accent: #e07a3d;
+      --ok: #6fbf8a;
+      --warn: #e0b84a;
+      --line: rgba(244, 236, 228, 0.12);
+      --font: "Source Sans 3", "Segoe UI", sans-serif;
+      --display: "Source Serif 4", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 70% 45% at 0% 0%, rgba(224, 122, 61, 0.2), transparent 55%),
+        radial-gradient(ellipse 50% 35% at 100% 10%, rgba(111, 191, 138, 0.12), transparent 50%),
+        linear-gradient(180deg, #1a1512, var(--bg));
+      min-height: 100vh;
+    }
+    header {
+      padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    header h1 {
+      font-family: var(--display);
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    header p { color: var(--muted); max-width: 48rem; line-height: 1.45; margin: 0.4rem 0 0; }
+    main { padding: 1.25rem clamp(1rem, 3vw, 2.5rem) 3rem; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: 0.95fr 1.05fr; }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+    .box {
+      background: color-mix(in srgb, var(--panel) 92%, black);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+    }
+    .box h2 { font-family: var(--display); font-size: 1.15rem; margin: 0 0 0.75rem; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 0.55rem 0 0.25rem; }
+    select, textarea, input {
+      width: 100%;
+      background: #181310;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.6rem 0.7rem;
+      font: inherit;
+    }
+    textarea { min-height: 180px; resize: vertical; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 0.9rem;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.primary { background: var(--accent); color: #1a100a; }
+    button.ok { background: var(--ok); color: #0f1a12; }
+    button.warn { background: var(--warn); color: #1a1408; }
+    button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+    button.danger { background: #8b3a3a; color: #fff; }
+    .meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.55rem 0.65rem;
+      background: #181310;
+    }
+    .stat span { display: block; color: var(--muted); font-size: 0.75rem; }
+    .stat strong { font-size: 1.05rem; }
+    .stages { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.75rem 0; }
+    .stages .s {
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .stages .s.on { background: rgba(224, 122, 61, 0.2); color: var(--accent); border-color: transparent; }
+    .stages .s.done { background: rgba(111, 191, 138, 0.15); color: var(--ok); border-color: transparent; }
+    ul.plain { list-style: none; padding: 0; margin: 0; }
+    ul.plain li { padding: 0.35rem 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+    .note { color: var(--muted); font-size: 0.85rem; margin-top: 0.7rem; }
+    .status { min-height: 1.2rem; color: var(--warn); margin-top: 0.5rem; }
+    pre {
+      background: #120e0c;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.75rem;
+      overflow: auto;
+      max-height: 220px;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Multi-Agent Lead Researcher</h1>
+    <p>
+      Run a 4-agent swarm on example small-business leads, save checkpoints after each stage,
+      and pair with the AI inline — edit, approve, reject, or request a revision.
+      Messages are <strong>never</strong> sent automatically.
+    </p>
+  </header>
+  <main>
+    <div class="grid">
+      <section class="box">
+        <h2>Start a swarm run</h2>
+        <label for="lead">Sample lead (fictional fixtures)</label>
+        <select id="lead"></select>
+        <div class="actions">
+          <button type="button" class="primary" id="start">Run Research → Qualify → Draft</button>
+          <button type="button" class="ghost" id="reload-leads">Reload leads</button>
+        </div>
+        <div class="status" id="status"></div>
+        <p class="note">Leads are example data for portfolio demos — not real prospects or clients.</p>
+        <h2 style="margin-top:1.2rem">Budget guardrails</h2>
+        <div class="meta" id="budget">
+          <div class="stat"><span>Steps</span><strong id="b-steps">—</strong></div>
+          <div class="stat"><span>Tokens</span><strong id="b-tokens">—</strong></div>
+          <div class="stat"><span>Cost USD</span><strong id="b-cost">—</strong></div>
+          <div class="stat"><span>Run status</span><strong id="b-status">—</strong></div>
+        </div>
+        <div class="stages" id="stages">
+          <span class="s" data-s="research">1 Research</span>
+          <span class="s" data-s="qualification">2 Qualify</span>
+          <span class="s" data-s="outreach">3 Outreach draft</span>
+          <span class="s" data-s="approval">4 Human gate</span>
+        </div>
+        <h2>Checkpoints</h2>
+        <ul class="plain" id="checkpoints"><li>No checkpoints yet.</li></ul>
+        <div class="actions">
+          <button type="button" class="ghost" id="resume" disabled>Resume selected checkpoint</button>
+        </div>
+        <input type="hidden" id="selected-cp">
+      </section>
+
+      <section class="box">
+        <h2>Human–AI pairing</h2>
+        <label>Subject</label>
+        <input id="subject" placeholder="Draft subject appears here">
+        <label>Draft body (edit freely)</label>
+        <textarea id="draft" placeholder="Outreach draft appears here after the swarm runs…"></textarea>
+        <label>Revision notes (for request revision)</label>
+        <input id="revision" placeholder="e.g. shorter, more local tone">
+        <div class="actions">
+          <button type="button" class="ghost" id="edit">Save human edit</button>
+          <button type="button" class="warn" id="revise">Request revision</button>
+          <button type="button" class="ok" id="approve">Approve (no auto-send)</button>
+          <button type="button" class="danger" id="reject">Reject</button>
+        </div>
+        <p class="note" id="message">Start a run to open the approval gate.</p>
+        <h2 style="margin-top:1rem">Profile &amp; score</h2>
+        <pre id="profile">—</pre>
+        <h2>Audit log</h2>
+        <pre id="audit">—</pre>
+      </section>
+    </div>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let runId = null;
+    let selectedCp = null;
+
+    async function loadLeads() {
+      const res = await fetch("/leads");
+      const data = await res.json();
+      $("lead").innerHTML = data.leads.map((l) =>
+        `<option value="${l.id}">${l.company} — ${l.industry}</option>`
+      ).join("");
+    }
+
+    function paint(state) {
+      runId = state.run_id;
+      const b = state.budget;
+      $("b-steps").textContent = `${b.steps_used}/${b.steps_max}`;
+      $("b-tokens").textContent = `${b.tokens_used}/${b.tokens_max}`;
+      $("b-cost").textContent = `${b.cost_usd_used.toFixed(4)}/${b.cost_usd_max.toFixed(2)}`;
+      $("b-status").textContent = `${state.status} / ${state.approval_state}`;
+      $("message").textContent = state.message || "";
+      document.querySelectorAll("#stages .s").forEach((el) => {
+        el.classList.remove("on", "done");
+        const order = ["research", "qualification", "outreach", "approval"];
+        const cur = order.indexOf(state.stage);
+        const mine = order.indexOf(el.dataset.s);
+        if (mine < cur) el.classList.add("done");
+        if (mine === cur) el.classList.add("on");
+        if (state.status === "completed" || state.status === "awaiting_human") {
+          if (mine <= cur) el.classList.add(mine < cur ? "done" : "on");
+        }
+      });
+      if (state.draft) {
+        $("subject").value = state.draft.subject;
+        $("draft").value = state.draft.body;
+      }
+      $("profile").textContent = JSON.stringify({
+        profile: state.profile,
+        qualification: state.qualification,
+      }, null, 2);
+      $("audit").textContent = (state.audit_log || []).map((e) =>
+        `${e.timestamp} [${e.stage}/${e.event}] ${e.detail}`
+      ).join("\n") || "—";
+      refreshCheckpoints();
+    }
+
+    async function refreshCheckpoints() {
+      if (!runId) return;
+      const res = await fetch(`/runs/${runId}/checkpoints`);
+      const data = await res.json();
+      const rows = data.checkpoints || [];
+      if (!rows.length) {
+        $("checkpoints").innerHTML = "<li>No checkpoints yet.</li>";
+        $("resume").disabled = true;
+        return;
+      }
+      $("checkpoints").innerHTML = rows.map((c) =>
+        `<li><button type="button" class="ghost" data-cp="${c.checkpoint_id}">${c.stage_completed} · ${c.checkpoint_id}</button></li>`
+      ).join("");
+      $("checkpoints").querySelectorAll("button").forEach((btn) => {
+        btn.onclick = () => {
+          selectedCp = btn.dataset.cp;
+          $("selected-cp").value = selectedCp;
+          $("resume").disabled = false;
+          $("status").textContent = "Selected " + selectedCp;
+        };
+      });
+    }
+
+    $("start").onclick = async () => {
+      $("status").textContent = "Running swarm…";
+      const res = await fetch("/runs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lead_id: $("lead").value }),
+      });
+      const data = await res.json();
+      paint(data.state);
+      $("status").textContent = "Awaiting human decision.";
+    };
+
+    async function decide(action) {
+      if (!runId) { $("status").textContent = "Start a run first."; return; }
+      const res = await fetch(`/runs/${runId}/decide`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action,
+          edited_body: $("draft").value,
+          edited_subject: $("subject").value,
+          revision_notes: $("revision").value,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        $("status").textContent = data.detail || "Decision failed";
+        return;
+      }
+      paint(data.state);
+      $("status").textContent = "Decision applied: " + action;
+    }
+
+    $("edit").onclick = () => decide("edit_draft");
+    $("revise").onclick = () => decide("request_revision");
+    $("approve").onclick = () => decide("approve");
+    $("reject").onclick = () => decide("reject");
+    $("resume").onclick = async () => {
+      if (!selectedCp) return;
+      const res = await fetch(`/checkpoints/${selectedCp}/resume`, { method: "POST" });
+      const data = await res.json();
+      paint(data.state);
+      $("status").textContent = "Resumed from " + selectedCp;
+    };
+    $("reload-leads").onclick = loadLeads;
+    loadLeads();
+  </script>
+</body>
+</html>

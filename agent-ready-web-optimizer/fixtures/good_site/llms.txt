@@ -1,0 +1,19 @@
+# Northbridge Dental
+
+> Example small-business dental clinic site used to demonstrate Agent-Native readiness. Fictional fixture data only.
+
+## About
+
+- [Home](https://northbridge-dental.example/)
+- Contact: hello@northbridge-dental.example
+
+## Key pages
+
+- [Services](https://northbridge-dental.example/services)
+- [Pricing](https://northbridge-dental.example/pricing)
+- [Contact](https://northbridge-dental.example/contact)
+- [Agent manifest](https://northbridge-dental.example/agent/manifest)
+
+## Optional
+
+- [llms-full.txt](https://northbridge-dental.example/llms-full.txt)

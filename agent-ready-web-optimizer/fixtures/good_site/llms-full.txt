@@ -1,0 +1,24 @@
+# Northbridge Dental
+
+Example small-business dental clinic site used to demonstrate Agent-Native readiness. Fictional fixture data only.
+
+Site: https://northbridge-dental.example/
+Contact: hello@northbridge-dental.example
+
+## Contents
+
+### Calm, clear dental care for busy families
+
+This page is example fixture HTML for a fictional clinic. It is not a real practice.
+
+### Services
+
+Hygiene checks, consultations, and whitening packages for small-business demo traffic.
+
+### Book online
+
+Agents can discover availability through our dual interface at /agent/manifest.
+
+### Hours
+
+Monday–Friday 09:00–17:00. Emergency triage notes are handled by a human receptionist.

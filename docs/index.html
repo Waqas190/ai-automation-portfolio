@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waqas Nasir — Software Engineer &amp; Practical Automation Developer</title>
+  <meta name="description" content="Personal portfolio of Waqas Nasir: working demos for WhatsApp booking assistants, workflow automation, and practical AI tools that help small businesses save time.">
+  <meta name="author" content="Waqas Nasir">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top">Waqas Nasir</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="site-nav">
+        <li><a href="#demos">Demos</a></li>
+        <li><a href="#what-i-build">What I Build</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="nav-cta" href="#contact">Get in Touch</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>
+            Waqas Nasir
+            <span>Software Engineer &amp; Practical Automation Developer</span>
+          </h1>
+          <p class="hero-lead">
+            I build lightweight WhatsApp booking assistants, workflow automations,
+            and AI tools that save small businesses hours every week — clear,
+            maintainable systems you can actually run and trust.
+          </p>
+          <p class="hero-meta">
+            MSc Computer Science, Università degli Studi di Siena · Based in Italy, working remotely worldwide
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:waqaskhan190@gmail.com">Email Me</a>
+            <a class="btn btn-secondary" href="#demos">Explore Working Demos</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="portrait-wrap">
+            <img
+              class="portrait"
+              src="./assets/waqas-headshot.jpg"
+              alt="Portrait of Waqas Nasir"
+              width="1000"
+              height="1000"
+              fetchpriority="high"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="demos" aria-labelledby="demos-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="demos-title">Featured Visual Demos</h2>
+          <p>
+            Open-source projects you can run on your own laptop. Screenshots and
+            sample businesses are <strong>example data for demos</strong> — not
+            real clients or case studies.
+          </p>
+          <p class="trust-note" role="status">76 / 76 automated tests passing in this repository</p>
+        </div>
+
+        <div class="demo-showcase">
+          <div class="shot-grid">
+            <figure class="shot-card">
+              <button type="button" data-lightbox-src="./screenshots/website-readiness-checker.png" data-lightbox-alt="Website readiness checker showing a score and generated files for an example dental clinic">
+                <img src="./screenshots/website-readiness-checker.png" alt="Website readiness checker showing a score and generated files for an example dental clinic" width="1200" height="750" loading="lazy">
+              </button>
+              <figcaption>Website readiness check — sample dental clinic page (demo data)</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button type="button" data-lightbox-src="./screenshots/website-permission-safety.png" data-lightbox-alt="Permission safety screen: booking allowed, cancel and refund blocked">
+                <img src="./screenshots/website-permission-safety.png" alt="Permission safety screen: booking allowed, cancel and refund blocked" width="1200" height="750" loading="lazy">
+              </button>
+              <figcaption>Safe permissions — what an assistant may and may not do alone</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button type="button" data-lightbox-src="./screenshots/lead-research-draft.png" data-lightbox-alt="Lead research workspace with a drafted outreach message waiting for human review">
+                <img src="./screenshots/lead-research-draft.png" alt="Lead research workspace with a drafted outreach message waiting for human review" width="1200" height="750" loading="lazy">
+              </button>
+              <figcaption>Lead research draft — waits for a person before anything goes out</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button type="button" data-lightbox-src="./screenshots/lead-research-approved.png" data-lightbox-alt="Lead research after human approval, with a clear note that nothing is sent automatically">
+                <img src="./screenshots/lead-research-approved.png" alt="Lead research after human approval, with a clear note that nothing is sent automatically" width="1200" height="750" loading="lazy">
+              </button>
+              <figcaption>Human approval recorded — the demo does not send messages by itself</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="demo-grid">
+          <article class="demo-card">
+            <div class="demo-meta"><span class="badge">Sample data demo</span></div>
+            <h3>Website readiness checker</h3>
+            <p>Checks whether a business website is easy for AI tools and search assistants to understand, then prepares the helpful files.</p>
+            <a class="demo-link" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/agent-ready-web-optimizer" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+          </article>
+          <article class="demo-card">
+            <div class="demo-meta"><span class="badge">Sample data demo</span></div>
+            <h3>Lead research with human approval</h3>
+            <p>Researches an example lead, drafts a short message, and stops until a person edits, approves, or rejects it.</p>
+            <a class="demo-link" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/multi-agent-lead-researcher" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+          </article>
+          <article class="demo-card">
+            <div class="demo-meta"><span class="badge">Sample data demo</span></div>
+            <h3>WhatsApp booking assistant</h3>
+            <p>Answers common questions, books open slots, blocks double-booking, and hands tricky requests to a person.</p>
+            <a class="demo-link" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/whatsapp-ai-booking-agent" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+          </article>
+          <article class="demo-card">
+            <div class="demo-meta"><span class="badge">Sample data demo</span></div>
+            <h3>New-lead workflow (n8n)</h3>
+            <p>Receives a lead, cleans the details, logs them, sends a confirmation, and nudges the team — ready to import into n8n.</p>
+            <a class="demo-link" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/n8n-lead-workflow" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+          </article>
+          <article class="demo-card">
+            <div class="demo-meta"><span class="badge">Sample data demo</span></div>
+            <h3>Document Q&amp;A chatbot</h3>
+            <p>Answers staff questions from your PDFs and guides, shows which file it used, and says so when it does not know.</p>
+            <a class="demo-link" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/docs-rag-chatbot" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+          </article>
+          <article class="demo-card">
+            <div class="demo-meta"><span class="badge">Sample data demo</span></div>
+            <h3>Spreadsheet contact helper</h3>
+            <p>Lets an AI assistant look up and add contacts in a spreadsheet — search and add only, never delete.</p>
+            <a class="demo-link" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/sheets-crm-mcp" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+          </article>
+          <article class="demo-card">
+            <div class="demo-meta"><span class="badge">Sample data demo</span></div>
+            <h3>Product catalogue scraper</h3>
+            <p>Turns a local HTML catalogue into clean CSV and Excel files you can open in your everyday tools.</p>
+            <a class="demo-link" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/python-web-scraper" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="what-i-build" aria-labelledby="build-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="build-title">What I Build</h2>
+          <p>
+            Technical capabilities I use on real small-business problems — not
+            priced packages. Tell me your workflow, and we can see what fits.
+          </p>
+        </div>
+        <div class="capability-grid">
+          <article class="capability">
+            <h3>WhatsApp &amp; web enquiry assistants</h3>
+            <p>Helpers that answer common questions, collect the right details, and book open slots without double-booking — with a clear handoff to a person when needed.</p>
+          </article>
+          <article class="capability">
+            <h3>Workflow automation (n8n / Make / Zapier)</h3>
+            <p>Connect forms, sheets, email, and chat so new leads are logged, confirmed, and followed up without copy-pasting between tools.</p>
+          </article>
+          <article class="capability">
+            <h3>Document Q&amp;A chatbots</h3>
+            <p>Chat that answers from your own PDFs, Word files, and guides — with sources shown — so staff stop hunting through folders.</p>
+          </article>
+          <article class="capability">
+            <h3>Fixing &amp; securing web / AI prototypes</h3>
+            <p>Tighten permissions, add tests, and make early prototypes safer and easier to maintain before they go further.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="about-title">About</h2>
+          <p>A short, honest introduction — no padded claims.</p>
+        </div>
+        <div class="about-panel">
+          <div class="about-copy">
+            <p>
+              I’m Waqas Nasir, a software engineer with an MSc in Computer Science
+              from Università degli Studi di Siena. I work remotely from Italy in
+              English and Italian.
+            </p>
+            <p>
+              I focus on small, maintainable, tested systems: booking helpers,
+              lead workflows, document chat, and practical automations that
+              reduce repetitive admin for clinics, agencies, and local businesses.
+            </p>
+            <p>
+              Everything showcased here is working open-source demo code with
+              sample data. If you have a concrete problem, email me — I’m looking
+              for my first clients and happy to start with a clear, scoped piece of work.
+            </p>
+          </div>
+          <aside class="about-aside" aria-label="Quick facts">
+            <ul>
+              <li>MSc Computer Science — Università degli Studi di Siena</li>
+              <li>Based in Italy · remote worldwide</li>
+              <li>English and Italian</li>
+              <li>Working demos with automated tests (76 / 76)</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel">
+          <h2 id="contact-title">Get in Touch</h2>
+          <p>
+            Have a booking, lead, or admin problem that eats your week?
+            Send a short note — I reply personally.
+          </p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:waqaskhan190@gmail.com">Email waqaskhan190@gmail.com</a>
+            <button class="btn btn-secondary" type="button" id="copy-email" data-email="waqaskhan190@gmail.com">
+              Copy email
+              <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+            </button>
+          </div>
+          <div class="profile-links">
+            <a href="https://www.fiverr.com/waqasnasir190" target="_blank" rel="noopener noreferrer">Fiverr</a>
+            <a href="https://www.upwork.com/freelancers/~01efe8fca8215cae8d" target="_blank" rel="noopener noreferrer">Upwork</a>
+            <a href="https://github.com/Waqas190" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Waqas Nasir · Personal Software Engineering Portfolio · Italy (Remote)</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" aria-label="Close image">&times;</button>
+      <img id="lightbox-image" alt="" hidden>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector(".nav-toggle");
+      var nav = document.getElementById("site-nav");
+      if (toggle && nav) {
+        toggle.addEventListener("click", function () {
+          var open = nav.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            nav.classList.remove("is-open");
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.setAttribute("aria-label", "Open menu");
+          });
+        });
+      }
+
+      function fallbackCopy(text) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.top = "0";
+        area.style.left = "0";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.focus();
+        area.select();
+        area.setSelectionRange(0, text.length);
+        var ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(area);
+        return ok;
+      }
+
+      var copyBtn = document.getElementById("copy-email");
+      var feedback = document.getElementById("copy-feedback");
+      if (copyBtn && feedback) {
+        copyBtn.addEventListener("click", function () {
+          var email = copyBtn.getAttribute("data-email") || "waqaskhan190@gmail.com";
+          var done = function (ok) {
+            feedback.textContent = ok ? "Copied!" : "Copy failed";
+            feedback.classList.add("is-visible");
+            window.setTimeout(function () {
+              feedback.classList.remove("is-visible");
+              feedback.textContent = "";
+            }, 1800);
+          };
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () {
+              done(true);
+            }).catch(function () {
+              done(fallbackCopy(email));
+            });
+            return;
+          }
+          done(fallbackCopy(email));
+        });
+      }
+
+      var lightbox = document.getElementById("lightbox");
+      var lightboxImage = document.getElementById("lightbox-image");
+      var closeBtn = lightbox && lightbox.querySelector(".lightbox-close");
+
+      function openLightbox(src, alt) {
+        if (!lightbox || !lightboxImage) return;
+        lightboxImage.hidden = false;
+        lightboxImage.src = src;
+        lightboxImage.alt = alt || "";
+        lightbox.hidden = false;
+        lightbox.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        if (!lightbox || !lightboxImage) return;
+        lightbox.classList.remove("is-open");
+        lightbox.hidden = true;
+        lightboxImage.removeAttribute("src");
+        lightboxImage.alt = "";
+        lightboxImage.hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-lightbox-src]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openLightbox(btn.getAttribute("data-lightbox-src"), btn.getAttribute("data-lightbox-alt"));
+        });
+      });
+
+      if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener("click", function (event) {
+          if (event.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>

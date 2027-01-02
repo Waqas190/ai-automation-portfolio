@@ -257,12 +257,32 @@
         "<td>" + escapeHtml(l.source) + "</td>" +
         "<td>" + escapeHtml(l.interest || "—") + "</td>" +
         "<td>" + escapeHtml(l.assigned_agent_name) + "</td>" +
-        "<td>D0 " + l.followup_day0 + "<br>D2 " + l.followup_day2 + "<br>D5 " + l.followup_day5 + "</td>" +
+        '<td class="dates">D0 ' + l.followup_day0 + " · D2 " + l.followup_day2 + " · D5 " + l.followup_day5 + "</td>" +
         "<td>" + (l.overdue_alerts ? '<span class="alert">' + escapeHtml(l.overdue_alerts) + "</span>" : "—") + "</td>" +
-        '<td class="draft">' + escapeHtml(l.draft_reply) + "</td>" +
+        '<td class="draft" title="' + escapeHtml(l.draft_reply) + '">' + escapeHtml(l.draft_reply) + "</td>" +
         "</tr>"
       );
     }).join("");
+
+    var cards = document.getElementById("leads-cards");
+    if (cards) {
+      cards.innerHTML = result.leads.map(function (l) {
+        return '<article class="lead-card">' +
+          '<div class="lead-card-top">' +
+          "<h3>" + escapeHtml(l.name) + "</h3>" +
+          '<span class="badge ' + l.priority + '">' + l.priority + " · " + l.score + "</span>" +
+          "</div>" +
+          "<dl>" +
+          "<div><dt>Contact</dt><dd>" + escapeHtml(l.email || l.phone || "—") + "</dd></div>" +
+          "<div><dt>Source</dt><dd>" + escapeHtml(l.source) + "</dd></div>" +
+          "<div><dt>Interest</dt><dd>" + escapeHtml(l.interest || "—") + "</dd></div>" +
+          "<div><dt>Agent</dt><dd>" + escapeHtml(l.assigned_agent_name) + "</dd></div>" +
+          "<div><dt>Follow-ups</dt><dd class='dates'>D0 " + l.followup_day0 + "<br>D2 " + l.followup_day2 + "<br>D5 " + l.followup_day5 + "</dd></div>" +
+          "<div><dt>Overdue</dt><dd>" + (l.overdue_alerts ? '<span class="alert">' + escapeHtml(l.overdue_alerts) + "</span>" : "—") + "</dd></div>" +
+          "<div><dt>Draft reply</dt><dd>" + escapeHtml(l.draft_reply) + "</dd></div>" +
+          "</dl></article>";
+      }).join("");
+    }
 
     status.textContent =
       "Pipeline complete for fictional Palm Grove Properties (as-of 2026-03-15). Nothing was emailed or messaged.";

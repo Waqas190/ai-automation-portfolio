@@ -1,9 +1,9 @@
 # Run all demo test suites. Prefer each folder's .venv when present;
 # otherwise use the active interpreter (install requirements-dev.txt first).
 # Flagship folders added by parallel work are tested only when present.
-.PHONY: test test-crm test-rag test-n8n test-scraper test-booking test-optimizer test-swarm test-lead-followup test-bilingual test-lead-to-crm test-invoice-pdf test-ai-receptionist
+.PHONY: test test-crm test-rag test-n8n test-scraper test-booking test-optimizer test-swarm test-lead-followup test-bilingual test-lead-to-crm test-invoice-pdf test-ai-receptionist test-ui
 
-test: test-crm test-rag test-n8n test-scraper test-booking test-optimizer test-swarm test-lead-followup test-bilingual test-lead-to-crm test-invoice-pdf test-ai-receptionist
+test: test-crm test-rag test-n8n test-scraper test-booking test-optimizer test-swarm test-lead-followup test-bilingual test-lead-to-crm test-invoice-pdf test-ai-receptionist test-ui
 
 define run_pytest
 	cd $(1) && (test -x .venv/bin/python && .venv/bin/python -m pytest || python3 -m pytest || python -m pytest)
@@ -53,3 +53,6 @@ test-invoice-pdf:
 
 test-ai-receptionist:
 	$(call run_pytest_if_present,ai-receptionist)
+
+test-ui:
+	python3 scripts/check_portfolio_ui.py

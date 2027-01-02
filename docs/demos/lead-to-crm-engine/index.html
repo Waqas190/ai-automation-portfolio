@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lead-to-CRM &amp; Follow-Up Engine — Cedar &amp; Key (demo)</title>
   <meta name="description" content="Live browser demo: normalise, dedupe, score, assign and schedule multi-channel home-services leads. Invented example data only.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon.png" type="image/png" sizes="64x64">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Libre+Franklin:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../_chrome.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -18,7 +21,7 @@
         <p class="eyebrow">Invented example data · not a real client</p>
         <h1>Lead-to-CRM &amp; Follow-Up Engine</h1>
       </div>
-      <a class="back" href="https://waqas190.github.io/ai-automation-portfolio/">← Portfolio home</a>
+      <a class="back" href="../../">← Portfolio home</a>
     </div>
   </header>
 
@@ -85,13 +88,14 @@
       <div class="actions">
         <button type="button" id="import-btn" class="btn">Import &amp; run</button>
       </div>
+      <p class="import-status" id="import-status" role="status"></p>
     </section>
 
     <section class="stats" id="stats" hidden aria-live="polite"></section>
 
     <section class="table-wrap" aria-labelledby="table-title">
       <h2 id="table-title">Scored lead sheet</h2>
-      <div class="scroll">
+      <div class="scroll desktop-table" tabindex="0" role="region" aria-label="Scored leads table">
         <table id="leads-table">
           <thead>
             <tr>
@@ -111,6 +115,7 @@
           </tbody>
         </table>
       </div>
+      <div class="lead-cards" id="leads-cards" aria-live="polite"></div>
     </section>
   </main>
 

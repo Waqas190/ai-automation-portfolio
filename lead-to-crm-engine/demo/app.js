@@ -251,11 +251,13 @@
   function render(result) {
     lastLeads = result.leads;
     var body = document.getElementById("leads-body");
+    var cards = document.getElementById("leads-cards");
     var stats = document.getElementById("stats");
     var status = document.getElementById("status");
     var exportBtn = document.getElementById("export-btn");
     if (!result.leads.length) {
       body.innerHTML = '<tr><td colspan="9">No leads yet — add a form entry, import data, or load the sample set.</td></tr>';
+      if (cards) cards.innerHTML = "<p class='muted'>No leads yet — add a form entry, import data, or load the sample set.</p>";
       stats.hidden = true;
       exportBtn.disabled = true;
       status.textContent = "No leads to show.";
@@ -269,11 +271,29 @@
         "<td>" + escapeHtml(l.source) + (l.region ? " · " + l.region.toUpperCase() : "") + "</td>" +
         "<td>" + escapeHtml(l.interest || "—") + "</td>" +
         "<td>" + escapeHtml(l.assigned_owner_name) + "</td>" +
-        "<td>" + l.followup_day0 + " / " + l.followup_day2 + " / " + l.followup_day5 + "</td>" +
+        '<td class="dates">' + l.followup_day0 + " · " + l.followup_day2 + " · " + l.followup_day5 + "</td>" +
         "<td>" + (l.overdue_alerts ? '<span class="warn">' + escapeHtml(l.overdue_alerts) + "</span>" : "—") + "</td>" +
-        "<td class='reply'>" + escapeHtml(l.draft_reply) + "</td>" +
+        "<td class='reply' title=\"" + escapeHtml(l.draft_reply) + "\">" + escapeHtml(l.draft_reply) + "</td>" +
         "</tr>";
     }).join("");
+    if (cards) {
+      cards.innerHTML = result.leads.map(function (l) {
+        return '<article class="lead-card">' +
+          '<div class="lead-card-top">' +
+          "<h3>" + escapeHtml(l.name) + "</h3>" +
+          '<span class="pill ' + l.priority + '">' + l.priority + " · " + l.score + "</span>" +
+          "</div>" +
+          "<dl>" +
+          "<div><dt>Contact</dt><dd>" + escapeHtml(l.email || l.phone || "—") + "</dd></div>" +
+          "<div><dt>Source</dt><dd>" + escapeHtml(l.source) + (l.region ? " · " + l.region.toUpperCase() : "") + "</dd></div>" +
+          "<div><dt>Interest</dt><dd>" + escapeHtml(l.interest || "—") + "</dd></div>" +
+          "<div><dt>Owner</dt><dd>" + escapeHtml(l.assigned_owner_name) + "</dd></div>" +
+          "<div><dt>Follow-ups</dt><dd class='dates'>D0 " + l.followup_day0 + "<br>D2 " + l.followup_day2 + "<br>D5 " + l.followup_day5 + "</dd></div>" +
+          "<div><dt>Overdue</dt><dd>" + (l.overdue_alerts ? '<span class="warn">' + escapeHtml(l.overdue_alerts) + "</span>" : "—") + "</dd></div>" +
+          "<div><dt>Draft reply</dt><dd>" + escapeHtml(l.draft_reply) + "</dd></div>" +
+          "</dl></article>";
+      }).join("");
+    }
     stats.hidden = false;
     stats.innerHTML =
       '<div class="stat"><strong>' + result.leads.length + "</strong><span>Leads kept</span></div>" +
@@ -321,8 +341,13 @@
   function onImport() {
     var raw = document.getElementById("import-area").value;
     var status = document.getElementById("status");
+    var importStatus = document.getElementById("import-status");
+    function setImportMessage(msg) {
+      if (importStatus) importStatus.textContent = msg;
+      status.textContent = msg;
+    }
     if (!clean(raw)) {
-      status.textContent = "Paste CSV or JSON first.";
+      setImportMessage("Paste CSV or JSON first.");
       return;
     }
     var rows;
@@ -334,16 +359,16 @@
         rows = parseCsv(raw);
       }
     } catch (err) {
-      status.textContent = "Could not parse import: " + err.message;
+      setImportMessage("Could not parse import: " + err.message);
       return;
     }
     if (!rows.length) {
-      status.textContent = "Import contained no rows.";
+      setImportMessage("Import contained no rows.");
       return;
     }
     rows.forEach(function (r) { inbox.push(r); });
     runPipeline();
-    status.textContent = "Imported " + rows.length + " row(s) and re-ran the pipeline.";
+    setImportMessage("Imported " + rows.length + " row(s) and re-ran the pipeline.");
   }
 
   function onExport() {

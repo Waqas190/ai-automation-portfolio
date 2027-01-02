@@ -418,6 +418,13 @@
 
       var toggle = document.querySelector(".nav-toggle");
       var nav = document.getElementById("site-nav");
+      function closeNav() {
+        if (!toggle || !nav) return;
+        nav.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open menu");
+      }
+
       if (toggle && nav) {
         toggle.addEventListener("click", function () {
           var open = nav.classList.toggle("is-open");
@@ -425,11 +432,7 @@
           toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
         });
         nav.querySelectorAll("a").forEach(function (link) {
-          link.addEventListener("click", function () {
-            nav.classList.remove("is-open");
-            toggle.setAttribute("aria-expanded", "false");
-            toggle.setAttribute("aria-label", "Open menu");
-          });
+          link.addEventListener("click", closeNav);
         });
       }
 
@@ -518,7 +521,10 @@
         });
       }
       document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") closeLightbox();
+        if (event.key === "Escape") {
+          closeLightbox();
+          closeNav();
+        }
       });
     })();
   </script>

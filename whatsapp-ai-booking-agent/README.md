@@ -1,6 +1,6 @@
 # WhatsApp & Telegram AI lead & booking agent
 
-A portfolio demo of a messaging agent that answers FAQs, qualifies leads, books appointment slots, hands complex requests to a human, and logs leads/bookings to CSV and JSON. It is built for Waqas Nasir, a freelance AI-automation developer. **Harbour Light Studio is fictional.** Every phone number and email uses dummy values (`example.com`, `+39 333 000 0xxx`). This is not a case study.
+I built this messaging agent to answer FAQs, qualify leads, book open slots, hand complex requests to a human, and log leads/bookings to CSV and JSON. **Harbour Light Studio is fictional.** Phone numbers and emails use dummy values (`example.com`, `+39 333 000 0xxx`).
 
 The demo runs in an **offline deterministic mock mode** with **zero API keys**. WhatsApp and Telegram webhooks are accepted and answered in-process; nothing is sent to Meta or Telegram.
 

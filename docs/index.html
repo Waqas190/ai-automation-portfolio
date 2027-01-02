@@ -1,11 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Waqas Nasir — Software Engineer &amp; Practical Automation Developer</title>
-  <meta name="description" content="Personal portfolio of Waqas Nasir: working demos for WhatsApp booking assistants, workflow automation, and practical AI tools that help small businesses save time.">
+  <title>Waqas Nasir — AI automation for service businesses</title>
+  <meta name="description" content="Reliable automations that capture, follow up and process work for small service businesses and agencies. Lead handling, document processing, reporting and AI receptionist workflows. Italy · working remotely worldwide.">
   <meta name="author" content="Waqas Nasir">
+  <link rel="canonical" href="https://waqas190.github.io/ai-automation-portfolio/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://waqas190.github.io/ai-automation-portfolio/">
+  <meta property="og:title" content="Waqas Nasir — AI automation for service businesses">
+  <meta property="og:description" content="Reliable automations that capture, follow up and process work — lead handling, document processing, reporting and AI receptionist workflows for small service businesses and agencies.">
+  <meta property="og:image" content="https://waqas190.github.io/ai-automation-portfolio/assets/og-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Waqas Nasir — AI automation for service businesses">
+  <meta name="twitter:description" content="Reliable automations that capture, follow up and process work for small service businesses and agencies. Italy · remote worldwide.">
+  <meta name="twitter:image" content="https://waqas190.github.io/ai-automation-portfolio/assets/og-share.png">
+
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="./assets/favicon.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -21,11 +41,11 @@
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="site-nav">
-        <li><a href="#demos">Demos</a></li>
-        <li><a href="#what-i-build">What I Build</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#what-i-build">What I build</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a class="nav-cta" href="#contact">Get in Touch</a></li>
+        <li><a class="nav-cta" href="#contact">Tell me a task</a></li>
       </ul>
     </div>
   </header>
@@ -34,21 +54,17 @@
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1>
-            Waqas Nasir
-            <span>Software Engineer &amp; Practical Automation Developer</span>
-          </h1>
+          <p class="hero-brand">Waqas Nasir</p>
+          <h1>Reliable automations that capture, follow up and process work</h1>
           <p class="hero-lead">
-            I build lightweight WhatsApp booking assistants, workflow automations,
-            and AI tools that save small businesses hours every week — clear,
-            maintainable systems you can actually run and trust.
+            For small service businesses and agencies in the UK, Ireland, Singapore
+            and Australia — lead handling, document processing, reporting and AI
+            receptionist workflows that keep enquiries moving without the copy-paste.
           </p>
-          <p class="hero-meta">
-            MSc Computer Science, Università degli Studi di Siena · Based in Italy, working remotely worldwide
-          </p>
+          <p class="hero-meta">Italy · working remotely worldwide · MSc Computer Science, Università di Siena</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="mailto:waqaskhan190@gmail.com">Email Me</a>
-            <a class="btn btn-secondary" href="#demos">Explore Working Demos</a>
+            <a class="btn btn-primary" href="mailto:waqaskhan190@gmail.com?subject=Automation%20idea">Tell me about a repetitive task</a>
+            <a class="btn btn-secondary" href="#work">See working demos</a>
           </div>
         </div>
         <div class="hero-visual">
@@ -66,25 +82,26 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="demos" aria-labelledby="demos-title">
+    <section class="section section-alt" id="work" aria-labelledby="work-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="demos-title">Featured Visual Demos</h2>
+          <h2 id="work-title">Selected work</h2>
           <p>
-            Open-source projects you can run on your own laptop. Screenshots and
-            sample businesses are <strong>example data for demos</strong> — not
-            real clients or case studies.
+            Open-source demos you can open in the browser or run locally.
+            Buyer-facing outcomes first — the stack is documented in each project.
           </p>
-          <p class="trust-note" role="status">102 / 102 automated tests passing in this repository</p>
+          <p class="sitewide-note" role="note">
+            All demos use invented example data, never client data.
+          </p>
         </div>
 
-        <div class="demo-showcase">
+        <div class="demo-showcase" aria-label="Demo screenshots">
           <div class="shot-grid">
             <figure class="shot-card">
               <button type="button" data-lightbox-src="./screenshots/website-readiness-checker.png" data-lightbox-alt="Website readiness checker showing a score and generated files for an example dental clinic">
                 <img src="./screenshots/website-readiness-checker.png" alt="Website readiness checker showing a score and generated files for an example dental clinic" width="1200" height="750" loading="lazy">
               </button>
-              <figcaption>Website readiness check — sample dental clinic page (demo data)</figcaption>
+              <figcaption>Website readiness check — example clinic page</figcaption>
             </figure>
             <figure class="shot-card">
               <button type="button" data-lightbox-src="./screenshots/website-permission-safety.png" data-lightbox-alt="Permission safety screen: booking allowed, cancel and refund blocked">
@@ -102,72 +119,190 @@
               <button type="button" data-lightbox-src="./screenshots/lead-research-approved.png" data-lightbox-alt="Lead research after human approval, with a clear note that nothing is sent automatically">
                 <img src="./screenshots/lead-research-approved.png" alt="Lead research after human approval, with a clear note that nothing is sent automatically" width="1200" height="750" loading="lazy">
               </button>
-              <figcaption>Human approval recorded — the demo does not send messages by itself</figcaption>
+              <figcaption>Human approval recorded — nothing is sent automatically</figcaption>
             </figure>
           </div>
         </div>
 
-        <div class="demo-grid">
-          <article class="demo-card">
-            <div class="demo-meta"><span class="badge">Sample data demo</span><span class="badge">Live demo</span></div>
-            <h3>Lead follow-up automation</h3>
-            <p>Normalises website, WhatsApp-style, and Instagram enquiries, scores them, assigns an agent, drafts a reply, and builds a day 0 / 2 / 5 follow-up sheet.</p>
+        <h3 class="subsection-title" id="flagship-title">Flagship projects</h3>
+        <div class="demo-grid flagship-grid" aria-labelledby="flagship-title">
+          <article class="demo-card demo-card-flagship">
+            <div class="demo-meta">
+              <span class="badge badge-flagship">Flagship</span>
+              <span class="badge badge-subtle">Example data</span>
+              <span class="badge">n8n · Sheets · HubSpot</span>
+            </div>
+            <h3>Lead-to-CRM &amp; Follow-Up Engine</h3>
+            <p>
+              Capture enquiries from multiple channels, clean them into one CRM
+              record, and schedule calm follow-ups so nothing sits in an inbox.
+            </p>
             <p class="demo-links">
-              <a class="demo-link" href="./demos/lead-followup-automation/">Open live demo →</a>
-              <a class="demo-link" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/lead-followup-automation" target="_blank" rel="noopener noreferrer">View source →</a>
+              <a class="demo-link" href="./demos/lead-to-crm-engine/">Open demo →</a>
+              <a class="demo-link demo-link-secondary" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/lead-to-crm-engine" target="_blank" rel="noopener noreferrer">Source</a>
             </p>
           </article>
+
+          <article class="demo-card demo-card-flagship">
+            <div class="demo-meta">
+              <span class="badge badge-flagship">Flagship</span>
+              <span class="badge badge-subtle">Example data</span>
+              <span class="badge">PDF · Xero / QuickBooks CSV</span>
+            </div>
+            <h3>Invoice &amp; Quote PDF Extractor with Human Review</h3>
+            <p>
+              Pull totals, dates and line items from invoice and quote PDFs into
+              tidy CSV for accounting tools — with a human review step before export.
+            </p>
+            <p class="demo-links">
+              <a class="demo-link" href="./demos/invoice-pdf-extractor/">Open demo →</a>
+              <a class="demo-link demo-link-secondary" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/invoice-pdf-extractor" target="_blank" rel="noopener noreferrer">Source</a>
+            </p>
+          </article>
+
+          <article class="demo-card demo-card-flagship">
+            <div class="demo-meta">
+              <span class="badge badge-flagship">Flagship</span>
+              <span class="badge badge-subtle">Example data</span>
+              <span class="badge">Twilio · booking · n8n</span>
+            </div>
+            <h3>AI Receptionist + Missed-Call Text-Back</h3>
+            <p>
+              Answer common calls with booking help, then text back missed callers
+              quickly so the phone stops being a black hole for new work.
+            </p>
+            <p class="demo-links">
+              <a class="demo-link" href="./demos/ai-receptionist/">Open demo →</a>
+              <a class="demo-link demo-link-secondary" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/ai-receptionist" target="_blank" rel="noopener noreferrer">Source</a>
+            </p>
+          </article>
+        </div>
+
+        <h3 class="subsection-title" id="more-work-title">More working demos</h3>
+        <div class="demo-grid" aria-labelledby="more-work-title">
           <article class="demo-card">
-            <div class="demo-meta"><span class="badge">Sample data demo</span><span class="badge">Live demo</span></div>
+            <div class="demo-meta">
+              <span class="badge badge-subtle">Example data</span>
+              <span class="badge">Live demo</span>
+            </div>
             <h3>Bilingual enquiry assistant</h3>
-            <p>Answers prices, documents, and booking FAQs in Arabic or English from a small offline knowledge base — no API keys required.</p>
+            <p>
+              Answers prices, documents and booking FAQs in Arabic or English from
+              a small offline knowledge base — useful wherever you serve both languages.
+            </p>
             <p class="demo-links">
-              <a class="demo-link" href="./demos/bilingual-enquiry-assistant/">Open live demo →</a>
-              <a class="demo-link" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/bilingual-enquiry-assistant" target="_blank" rel="noopener noreferrer">View source →</a>
+              <a class="demo-link" href="./demos/bilingual-enquiry-assistant/">Open demo →</a>
+              <a class="demo-link demo-link-secondary" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/bilingual-enquiry-assistant" target="_blank" rel="noopener noreferrer">Source</a>
             </p>
           </article>
+
           <article class="demo-card">
-            <div class="demo-meta"><span class="badge">Sample data demo</span></div>
+            <div class="demo-meta"><span class="badge badge-subtle">Example data</span></div>
             <h3>Website readiness checker</h3>
-            <p>Checks whether a business website is easy for AI tools and search assistants to understand, then prepares the helpful files.</p>
-            <a class="demo-link" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/agent-ready-web-optimizer" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+            <p>
+              Checks whether a business website is easy for AI tools and search
+              assistants to understand, then prepares the helpful files.
+            </p>
+            <p class="demo-links">
+              <a class="demo-link" href="./demos/agent-ready-web-optimizer/">Read the walkthrough →</a>
+              <a class="demo-link demo-link-secondary" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/agent-ready-web-optimizer" target="_blank" rel="noopener noreferrer">Source</a>
+            </p>
           </article>
+
           <article class="demo-card">
-            <div class="demo-meta"><span class="badge">Sample data demo</span></div>
+            <div class="demo-meta"><span class="badge badge-subtle">Example data</span></div>
             <h3>Lead research with human approval</h3>
-            <p>Researches an example lead, drafts a short message, and stops until a person edits, approves, or rejects it.</p>
-            <a class="demo-link" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/multi-agent-lead-researcher" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+            <p>
+              Researches an example lead, drafts a short message, and stops until
+              a person edits, approves or rejects it.
+            </p>
+            <p class="demo-links">
+              <a class="demo-link" href="./demos/multi-agent-lead-researcher/">Read the walkthrough →</a>
+              <a class="demo-link demo-link-secondary" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/multi-agent-lead-researcher" target="_blank" rel="noopener noreferrer">Source</a>
+            </p>
           </article>
+
           <article class="demo-card">
-            <div class="demo-meta"><span class="badge">Sample data demo</span></div>
+            <div class="demo-meta"><span class="badge badge-subtle">Example data</span></div>
             <h3>WhatsApp booking assistant</h3>
-            <p>Answers common questions, books open slots, blocks double-booking, and hands tricky requests to a person.</p>
-            <a class="demo-link" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/whatsapp-ai-booking-agent" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+            <p>
+              Answers common questions, books open slots, blocks double-booking,
+              and hands tricky requests to a person.
+            </p>
+            <p class="demo-links">
+              <a class="demo-link" href="./demos/whatsapp-ai-booking-agent/">Read the walkthrough →</a>
+              <a class="demo-link demo-link-secondary" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/whatsapp-ai-booking-agent" target="_blank" rel="noopener noreferrer">Source</a>
+            </p>
           </article>
+
           <article class="demo-card">
-            <div class="demo-meta"><span class="badge">Sample data demo</span></div>
-            <h3>New-lead workflow (n8n)</h3>
-            <p>Receives a lead, cleans the details, logs them, sends a confirmation, and nudges the team — ready to import into n8n.</p>
-            <a class="demo-link" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/n8n-lead-workflow" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
-          </article>
-          <article class="demo-card">
-            <div class="demo-meta"><span class="badge">Sample data demo</span></div>
+            <div class="demo-meta"><span class="badge badge-subtle">Example data</span></div>
             <h3>Document Q&amp;A chatbot</h3>
-            <p>Answers staff questions from your PDFs and guides, shows which file it used, and says so when it does not know.</p>
-            <a class="demo-link" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/docs-rag-chatbot" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+            <p>
+              Answers staff questions from your PDFs and guides, shows which file
+              it used, and says so when it does not know.
+            </p>
+            <p class="demo-links">
+              <a class="demo-link" href="./demos/docs-rag-chatbot/">Read the walkthrough →</a>
+              <a class="demo-link demo-link-secondary" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/docs-rag-chatbot" target="_blank" rel="noopener noreferrer">Source</a>
+            </p>
           </article>
+
           <article class="demo-card">
-            <div class="demo-meta"><span class="badge">Sample data demo</span></div>
+            <div class="demo-meta"><span class="badge badge-subtle">Example data</span></div>
             <h3>Spreadsheet contact helper</h3>
-            <p>Lets an AI assistant look up and add contacts in a spreadsheet — search and add only, never delete.</p>
-            <a class="demo-link" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/sheets-crm-mcp" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+            <p>
+              Lets an AI assistant look up and add contacts in a spreadsheet —
+              search and add only, never delete.
+            </p>
+            <p class="demo-links">
+              <a class="demo-link" href="./demos/sheets-crm-mcp/">Read the walkthrough →</a>
+              <a class="demo-link demo-link-secondary" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/sheets-crm-mcp" target="_blank" rel="noopener noreferrer">Source</a>
+            </p>
           </article>
+
           <article class="demo-card">
-            <div class="demo-meta"><span class="badge">Sample data demo</span></div>
+            <div class="demo-meta"><span class="badge badge-subtle">Example data</span></div>
             <h3>Product catalogue scraper</h3>
-            <p>Turns a local HTML catalogue into clean CSV and Excel files you can open in your everyday tools.</p>
-            <a class="demo-link" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/python-web-scraper" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+            <p>
+              Turns a local HTML catalogue into clean CSV and Excel files you can
+              open in your everyday tools.
+            </p>
+            <p class="demo-links">
+              <a class="demo-link" href="./demos/python-web-scraper/">Read the walkthrough →</a>
+              <a class="demo-link demo-link-secondary" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/python-web-scraper" target="_blank" rel="noopener noreferrer">Source</a>
+            </p>
           </article>
+        </div>
+
+        <div class="experiments" aria-labelledby="experiments-title">
+          <h3 class="subsection-title" id="experiments-title">More experiments</h3>
+          <p class="experiments-lead">
+            Earlier lead-pipeline sketches kept for reference. The flagship
+            Lead-to-CRM &amp; Follow-Up Engine supersedes them for new work.
+          </p>
+          <div class="experiments-list">
+            <article class="experiment-item">
+              <div>
+                <h4>Lead follow-up automation</h4>
+                <p>Multi-channel enquiry sheet with scoring and day 0 / 2 / 5 nudges.</p>
+              </div>
+              <p class="demo-links">
+                <a class="demo-link" href="./demos/lead-followup-automation/">Open demo →</a>
+                <a class="demo-link demo-link-secondary" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/lead-followup-automation" target="_blank" rel="noopener noreferrer">Source</a>
+              </p>
+            </article>
+            <article class="experiment-item">
+              <div>
+                <h4>New-lead workflow (n8n)</h4>
+                <p>Importable n8n flow: receive a lead, clean fields, log, confirm, nudge the team.</p>
+              </div>
+              <p class="demo-links">
+                <a class="demo-link" href="./demos/n8n-lead-workflow/">Read the walkthrough →</a>
+                <a class="demo-link demo-link-secondary" href="https://github.com/Waqas190/ai-automation-portfolio/tree/main/n8n-lead-workflow" target="_blank" rel="noopener noreferrer">Source</a>
+              </p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -175,28 +310,28 @@
     <section class="section" id="what-i-build" aria-labelledby="build-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="build-title">What I Build</h2>
+          <h2 id="build-title">What I build</h2>
           <p>
-            Technical capabilities I use on real small-business problems — not
-            priced packages. Tell me your workflow, and we can see what fits.
+            Practical systems for service teams: capture the enquiry, follow it up,
+            and process the paperwork — with a clear handoff to a person when needed.
           </p>
         </div>
         <div class="capability-grid">
           <article class="capability">
-            <h3>WhatsApp &amp; web enquiry assistants</h3>
-            <p>Helpers that answer common questions, collect the right details, and book open slots without double-booking — with a clear handoff to a person when needed.</p>
+            <h3>Lead handling &amp; CRM sync</h3>
+            <p>Forms, chat and call-backs cleaned into one record, with follow-up schedules that do not rely on memory.</p>
           </article>
           <article class="capability">
-            <h3>Workflow automation (n8n / Make / Zapier)</h3>
-            <p>Connect forms, sheets, email, and chat so new leads are logged, confirmed, and followed up without copy-pasting between tools.</p>
+            <h3>Document processing</h3>
+            <p>Invoices, quotes and policy PDFs turned into structured data your tools can use — with human review where it matters.</p>
           </article>
           <article class="capability">
-            <h3>Document Q&amp;A chatbots</h3>
-            <p>Chat that answers from your own PDFs, Word files, and guides — with sources shown — so staff stop hunting through folders.</p>
+            <h3>Reporting &amp; admin workflows</h3>
+            <p>n8n / Make / Zapier flows that connect sheets, email and chat so staff stop copy-pasting between apps.</p>
           </article>
           <article class="capability">
-            <h3>Fixing &amp; securing web / AI prototypes</h3>
-            <p>Tighten permissions, add tests, and make early prototypes safer and easier to maintain before they go further.</p>
+            <h3>AI receptionist &amp; enquiry assistants</h3>
+            <p>Missed-call text-back, booking helpers and FAQ chat that answer the common questions and escalate the rest.</p>
           </article>
         </div>
       </div>
@@ -216,22 +351,22 @@
               English and Italian.
             </p>
             <p>
-              I focus on small, maintainable, tested systems: booking helpers,
-              lead workflows, document chat, and practical automations that
-              reduce repetitive admin for clinics, agencies, and local businesses.
+              Part-time I build AI automation for small service businesses and
+              agencies: lead capture and CRM sync, document extraction, reporting,
+              and enquiry assistants they can actually run and maintain.
             </p>
             <p>
               Everything showcased here is working open-source demo code with
-              sample data. If you have a concrete problem, email me — I’m looking
-              for my first clients and happy to start with a clear, scoped piece of work.
+              invented example data. If you have a concrete repetitive task, email
+              me — I’ll reply with how I’d automate it.
             </p>
           </div>
           <aside class="about-aside" aria-label="Quick facts">
             <ul>
               <li>MSc Computer Science — Università degli Studi di Siena</li>
-              <li>Based in Italy · remote worldwide</li>
+              <li>Italy · working remotely worldwide</li>
               <li>English and Italian</li>
-              <li>Working demos with automated tests (102 / 102)</li>
+              <li>Open-source demos with automated tests</li>
             </ul>
           </aside>
         </div>
@@ -241,21 +376,21 @@
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <div class="contact-panel">
-          <h2 id="contact-title">Get in Touch</h2>
+          <h2 id="contact-title">Get in touch</h2>
           <p>
-            Have a booking, lead, or admin problem that eats your week?
-            Send a short note — I reply personally.
+            Tell me about a repetitive task — I’ll reply with how I’d automate it.
           </p>
           <div class="contact-actions">
-            <a class="btn btn-primary" href="mailto:waqaskhan190@gmail.com">Email waqaskhan190@gmail.com</a>
+            <a class="btn btn-primary" href="mailto:waqaskhan190@gmail.com?subject=Automation%20idea">Email waqaskhan190@gmail.com</a>
             <button class="btn btn-secondary" type="button" id="copy-email" data-email="waqaskhan190@gmail.com">
               Copy email
               <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
             </button>
           </div>
           <div class="profile-links">
-            <a href="https://www.fiverr.com/waqasnasir190" target="_blank" rel="noopener noreferrer">Fiverr</a>
             <a href="https://www.upwork.com/freelancers/~01efe8fca8215cae8d" target="_blank" rel="noopener noreferrer">Upwork</a>
+            <a href="https://www.fiverr.com/waqasnasir190" target="_blank" rel="noopener noreferrer">Fiverr</a>
+            <a href="https://contra.com/waqasnasir" target="_blank" rel="noopener noreferrer">Contra</a>
             <a href="https://github.com/Waqas190" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
@@ -265,7 +400,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>© 2026 Waqas Nasir · Personal Software Engineering Portfolio · Italy (Remote)</p>
+      <p>© <span id="footer-year">2027</span> Waqas Nasir · Personal software engineering portfolio · Italy · working remotely worldwide</p>
     </div>
   </footer>
 
@@ -278,6 +413,9 @@
 
   <script>
     (function () {
+      var yearEl = document.getElementById("footer-year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
       var toggle = document.querySelector(".nav-toggle");
       var nav = document.getElementById("site-nav");
       if (toggle && nav) {

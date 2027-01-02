@@ -1,6 +1,6 @@
 # Lead follow-up automation
 
-A portfolio demo that turns messy multi-channel enquiries into a prioritised follow-up sheet for a fictional Dubai estate agency, **Palm Grove Properties**. It is built for Waqas Nasir, a freelance AI-automation developer. Every name, email, and phone number is invented sample data. This is not a case study, and it does not describe a real client’s results.
+I built this to turn messy multi-channel enquiries into one prioritised follow-up sheet. The sample business, **Palm Grove Properties**, is fictional — every name, email and phone number is invented example data.
 
 ## Business problem
 

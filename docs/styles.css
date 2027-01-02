@@ -258,22 +258,23 @@ a:hover {
   }
 }
 
+.hero-brand {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  letter-spacing: -0.03em;
+  color: var(--accent-deep);
+}
+
 .hero h1 {
   margin: 0 0 1rem;
   font-family: var(--font-display);
   font-weight: 650;
-  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  font-size: clamp(1.85rem, 4vw, 2.85rem);
   line-height: 1.12;
   letter-spacing: -0.03em;
-}
-
-.hero h1 span {
-  display: block;
-  color: var(--accent-deep);
-  font-size: 0.58em;
-  font-weight: 550;
-  letter-spacing: -0.01em;
-  margin-top: 0.35rem;
+  color: var(--ink);
 }
 
 .hero-lead {
@@ -351,17 +352,98 @@ a:hover {
   color: var(--ink-soft);
 }
 
-.trust-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
+.sitewide-note {
   margin-top: 1rem;
-  padding: 0.45rem 0.8rem;
-  border-radius: 10px;
-  background: var(--ok-soft);
-  color: var(--ok);
-  font-size: 0.92rem;
-  font-weight: 700;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.subsection-title {
+  margin: 2.25rem 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  letter-spacing: -0.02em;
+}
+
+.flagship-grid {
+  margin-bottom: 0.5rem;
+}
+
+.demo-card-flagship {
+  border-color: #c5d8e4;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f8fb 100%);
+}
+
+.badge-flagship {
+  background: #163247;
+  color: #f4f8fb;
+}
+
+.badge-subtle {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.demo-link-secondary {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.demo-link-secondary:hover {
+  color: var(--accent-deep);
+}
+
+.experiments {
+  margin-top: 2.5rem;
+  padding: 1.35rem 1.4rem 1.45rem;
+  border: 1px dashed #c9d5e3;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.experiments-lead {
+  margin: -0.25rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.experiments-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.experiment-item {
+  display: grid;
+  grid-template-columns: 1.4fr auto;
+  gap: 0.85rem 1.25rem;
+  align-items: center;
+  padding: 0.85rem 0;
+  border-top: 1px solid rgba(215, 222, 232, 0.85);
+}
+
+.experiment-item:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.experiment-item h4 {
+  margin: 0 0 0.25rem;
+  font-size: 1.02rem;
+}
+
+.experiment-item p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+}
+
+@media (max-width: 760px) {
+  .experiment-item {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Demo layout */

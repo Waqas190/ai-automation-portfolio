@@ -1,6 +1,6 @@
 # Python web scraper & clean-up pipeline
 
-A small offline pipeline that extracts structured product/listing records from HTML, deduplicates and normalises prices and fields, then exports clean CSV, Excel (`.xlsx`), and a JSON summary. It is a portfolio demo for Waqas Nasir, a freelance AI-automation developer. The catalogue in `sample_catalog.html` is fictional. This is not a case study, and it does not describe a real client's results.
+I built this offline pipeline to extract structured product/listing records from HTML, deduplicate and normalise prices and fields, then export clean CSV, Excel (`.xlsx`) and a JSON summary. The catalogue in `sample_catalog.html` is fictional.
 
 Anyone can run it with **zero network calls**. The scraper only reads a local HTML file.
 

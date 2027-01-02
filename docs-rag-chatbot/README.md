@@ -1,6 +1,6 @@
 # Document Q&A chatbot
 
-A small help-centre chatbot that answers from a folder of documents and cites the file, section, or page it used. It is a portfolio demo for Waqas Nasir. **Lumenfield Studio is fictional.** The articles were written for this demo. They are not a real company's content, and the retrieval score below is a measurement of this sample, not a claim about client work.
+I built this help-centre chatbot to answer from a folder of documents and cite the file, section or page it used. **Lumenfield Studio is fictional.** The articles were written for this demo; the retrieval score below measures this sample only.
 
 ![Lumenfield Studio help chat answering whether Hearth Clear glaze is food safe, with citations](docs/screenshot.png)
 

@@ -1,0 +1,13 @@
+{
+  "disclaimer": "Scripted demo questions for Sand & Sea Car Hire — fictional.",
+  "questions": [
+    { "text": "How much is an economy car per day?", "language": "en" },
+    { "text": "كم سعر السيارة الرباعية لليوم؟", "language": "ar" },
+    { "text": "What documents do I need?", "language": "en" },
+    { "text": "هل يمكنكم استقبالي في مطار دبي؟", "language": "ar" },
+    { "text": "Can I speak to a human agent please?", "language": "en" },
+    { "text": "Do you deliver to a hotel in Dubai Marina?", "language": "en" },
+    { "text": "ما سياسة الإلغاء؟", "language": "ar" },
+    { "text": "What is the weather on Mars?", "language": "en" }
+  ]
+}

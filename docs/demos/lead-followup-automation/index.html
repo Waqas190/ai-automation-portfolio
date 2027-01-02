@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lead follow-up automation — Palm Grove Properties (demo)</title>
+  <meta name="description" content="Sample demo: normalise, dedupe, score and schedule follow-ups for estate-agency enquiries. Fictional data only.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <div>
+        <p class="eyebrow">Sample data demo · not a real client</p>
+        <h1>Lead follow-up automation</h1>
+      </div>
+      <a class="back" href="https://waqas190.github.io/ai-automation-portfolio/">← Portfolio home</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro">
+      <p>
+        <strong>Palm Grove Properties</strong> is a fictional Dubai estate agency.
+        This demo takes new enquiries from a website form, WhatsApp-style messages,
+        and Instagram DMs, then normalises, de-duplicates, scores, assigns an agent,
+        drafts a first reply, and builds a day 0 / day 2 / day 5 follow-up schedule
+        with overdue alerts. Nothing is sent automatically.
+      </p>
+      <div class="actions">
+        <button type="button" id="run-btn" class="btn primary">Run pipeline</button>
+        <button type="button" id="csv-btn" class="btn" disabled>Download CSV</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </section>
+
+    <section class="stats" id="stats" hidden aria-live="polite"></section>
+
+    <section class="table-wrap" aria-labelledby="table-title">
+      <h2 id="table-title">Prioritised lead sheet</h2>
+      <div class="scroll">
+        <table id="leads-table">
+          <thead>
+            <tr>
+              <th>Priority</th>
+              <th>Score</th>
+              <th>Name</th>
+              <th>Source</th>
+              <th>Interest</th>
+              <th>Agent</th>
+              <th>Follow-ups</th>
+              <th>Overdue</th>
+              <th>Draft reply</th>
+            </tr>
+          </thead>
+          <tbody id="leads-body">
+            <tr><td colspan="9">Press “Run pipeline” to process the sample enquiries.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Demo data only · Palm Grove Properties is fictional · Part of Waqas Nasir’s open-source portfolio</p>
+  </footer>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -478,6 +478,13 @@ a:hover {
   text-decoration: underline;
 }
 
+.demo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+  margin-top: auto;
+}
+
 /* Capability cards */
 .capability-grid {
   display: grid;

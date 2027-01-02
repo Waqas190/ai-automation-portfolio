@@ -8,6 +8,8 @@ Everything in this repository is **working, tested code you can run on your own 
 
 | Everyday problem | Who it helps | Project folder |
 | --- | --- | --- |
+| New enquiries arrive on web, WhatsApp, and Instagram and need one follow-up sheet | Estate agencies, car rental, service businesses | [`lead-followup-automation`](lead-followup-automation/) · [live demo](https://waqas190.github.io/ai-automation-portfolio/demos/lead-followup-automation/) |
+| Customers ask the same FAQs in Arabic and English | Gulf car hire, clinics, local services | [`bilingual-enquiry-assistant`](bilingual-enquiry-assistant/) · [live demo](https://waqas190.github.io/ai-automation-portfolio/demos/bilingual-enquiry-assistant/) |
 | Your website is hard for AI tools and search assistants to understand | Clinics, agencies, local shops | [`agent-ready-web-optimizer`](agent-ready-web-optimizer/) |
 | You research leads and draft outreach, but want a person to approve before anything goes out | Founders, sales/service teams, agencies | [`multi-agent-lead-researcher`](multi-agent-lead-researcher/) |
 | Customers message on WhatsApp or Telegram to ask questions and book | Clinics, studios, local services | [`whatsapp-ai-booking-agent`](whatsapp-ai-booking-agent/) |
@@ -56,7 +58,14 @@ pip install -r requirements-dev.txt && pytest && python run.py
 # → http://127.0.0.1:8110/
 ```
 
-## The other 5 ready-to-use projects
+## Browser demos on GitHub Pages
+
+These two projects include static demos you can open in the browser with no backend:
+
+- **[`lead-followup-automation`](lead-followup-automation/)** — Multi-channel enquiry → scored follow-up CSV. [Live demo](https://waqas190.github.io/ai-automation-portfolio/demos/lead-followup-automation/)
+- **[`bilingual-enquiry-assistant`](bilingual-enquiry-assistant/)** — Arabic + English FAQ assistant from an offline knowledge base. [Live demo](https://waqas190.github.io/ai-automation-portfolio/demos/bilingual-enquiry-assistant/)
+
+## The other ready-to-use projects
 
 - **[`whatsapp-ai-booking-agent`](whatsapp-ai-booking-agent/)** — Answers common questions, books open slots, blocks double-booking, and hands tricky requests to a person. Includes a local chat page. No API keys needed in demo mode. → http://127.0.0.1:8090/
 
@@ -83,6 +92,8 @@ Details below are for engineers reviewing the code. Business readers can stop ab
 
 | Project | Stack |
 | --- | --- |
+| `lead-followup-automation` | Pure Python stdlib pipeline + static HTML/JS demo (GitHub Pages) |
+| `bilingual-enquiry-assistant` | Pure Python retrieval assistant + static HTML/JS chat (GitHub Pages); optional LLM hook off by default |
 | `agent-ready-web-optimizer` | FastAPI, Pydantic, offline auditor/generator, scoped agent host + provenance log, CLI |
 | `multi-agent-lead-researcher` | FastAPI, multi-stage pipeline, checkpoints, budgets, mock LLM (optional OpenAI-compatible) |
 | `whatsapp-ai-booking-agent` | Pure Python agent, mock WhatsApp/Telegram webhooks, local chat widget |
@@ -99,7 +110,7 @@ From the repo root, after each project's `requirements-dev.txt` is installed in 
 make test
 ```
 
-**76 / 76** pytest cases at last count:
+**102 / 102** pytest cases at last count:
 
 | Suite | Cases |
 | --- | ---: |
@@ -110,13 +121,27 @@ make test
 | `whatsapp-ai-booking-agent` | 10 |
 | `agent-ready-web-optimizer` | 12 |
 | `multi-agent-lead-researcher` | 11 |
-| **Total** | **76** |
+| `lead-followup-automation` | 12 |
+| `bilingual-enquiry-assistant` | 14 |
+| **Total** | **102** |
 
 ### Per-app quick start
 
 Use a separate virtualenv in each folder.
 
 ```bash
+cd lead-followup-automation && python -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt && pytest
+python lead_followup.py --outdir output --as-of 2026-03-15
+cd demo && python -m http.server 8765
+# → http://127.0.0.1:8765/
+
+cd bilingual-enquiry-assistant && python -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt && pytest
+python assistant.py "How much is an economy car per day?"
+cd demo && python -m http.server 8766
+# → http://127.0.0.1:8766/
+
 cd sheets-crm-mcp && python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt && pytest && python run.py
 # CRM http://127.0.0.1:8000  ·  MCP http://127.0.0.1:8000/mcp

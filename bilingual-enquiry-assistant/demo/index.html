@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bilingual enquiry assistant — Sand &amp; Sea Car Hire (demo)</title>
+  <meta name="description" content="Offline Arabic and English FAQ assistant for a fictional Dubai car hire. Sample data only.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550;9..144,650&family=Source+Sans+3:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <div>
+        <p class="eyebrow">Sample data demo · not a real client</p>
+        <h1>Bilingual enquiry assistant</h1>
+      </div>
+      <a class="back" href="https://waqas190.github.io/ai-automation-portfolio/">← Portfolio home</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap layout">
+    <section class="intro">
+      <p>
+        <strong>Sand &amp; Sea Car Hire</strong> is a fictional Dubai rental desk.
+        Ask about prices, documents, airport pickup, or cancellation in
+        <strong>English</strong> or <strong>Arabic</strong>. Answers come from a
+        small offline knowledge base (no API keys). An optional LLM hook exists
+        in the Python CLI and stays disabled by default.
+      </p>
+      <div class="chips" aria-label="Try a sample question">
+        <button type="button" data-q="How much is an economy car per day?">Economy price</button>
+        <button type="button" data-q="كم سعر السيارة الرباعية لليوم؟">سعر الرباعية</button>
+        <button type="button" data-q="What documents do I need?">Documents</button>
+        <button type="button" data-q="هل يمكنكم استقبالي في مطار دبي؟">المطار</button>
+        <button type="button" data-q="Do you deliver to a hotel in Dubai Marina?">Hotel delivery</button>
+        <button type="button" data-q="Can I speak to a human agent?">Human handoff</button>
+      </div>
+    </section>
+
+    <section class="chat" aria-label="Enquiry chat">
+      <div id="transcript" class="transcript" aria-live="polite"></div>
+      <form id="ask-form" class="ask">
+        <label class="sr" for="question">Your question</label>
+        <input id="question" name="question" type="text" maxlength="500" placeholder="Ask in English or Arabic…" autocomplete="off" required>
+        <button type="submit" class="btn primary">Ask</button>
+      </form>
+      <p class="meta" id="meta"></p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Demo data only · Sand &amp; Sea Car Hire is fictional · Part of Waqas Nasir’s open-source portfolio</p>
+  </footer>
+  <script src="./app.js"></script>
+</body>
+</html>

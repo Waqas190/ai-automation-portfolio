@@ -1,0 +1,48 @@
+{
+  "disclaimer": "Invented example data for Cedar & Key Home Services — not a real client.",
+  "leads": [
+    {
+      "leadgen_id": "meta_uk_401",
+      "created_time": "2026-06-16T10:22:00+0000",
+      "form_id": "form_uk_home_01",
+      "page_id": "page_cedar_key_uk",
+      "region": "uk",
+      "source": "meta_lead_ads",
+      "field_data": [
+        { "name": "full_name", "values": ["Priya Shah"] },
+        { "name": "email", "values": ["priya.shah@example.com"] },
+        { "name": "phone_number", "values": ["+44 7700 900789"] },
+        { "name": "interest", "values": ["Boiler service"] }
+      ]
+    },
+    {
+      "leadgen_id": "meta_sg_402",
+      "created_time": "2026-06-17T09:05:00+0000",
+      "form_id": "form_sg_home_01",
+      "page_id": "page_cedar_key_sg",
+      "region": "sg",
+      "source": "meta_lead_ads",
+      "field_data": [
+        { "name": "full_name", "values": ["Daniel Lim"] },
+        { "name": "email", "values": ["daniel.lim@example.com"] },
+        { "name": "phone_number", "values": ["+65 8234 5678"] },
+        { "name": "interest", "values": ["Aircon maintenance"] }
+      ]
+    },
+    {
+      "leadgen_id": "meta_au_403",
+      "created_time": "2026-06-13T06:50:00+0000",
+      "form_id": "form_au_home_01",
+      "page_id": "page_cedar_key_au",
+      "region": "au",
+      "oliver_dup_note": "Same person also appears on website as Oliver Bennett",
+      "source": "meta_lead_ads",
+      "field_data": [
+        { "name": "full_name", "values": ["Oliver Bennett"] },
+        { "name": "email", "values": ["oliver.bennett@example.com"] },
+        { "name": "phone_number", "values": ["+61 412 345 678"] },
+        { "name": "interest", "values": ["Electrical inspection"] }
+      ]
+    }
+  ]
+}

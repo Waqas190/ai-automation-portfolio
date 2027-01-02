@@ -1,0 +1,36 @@
+{
+  "disclaimer": "Invented example data for Cedar & Key Home Services — not a real client.",
+  "emails": [
+    {
+      "id": "em_uk_201",
+      "full_name": "Helen Cartwright",
+      "email": "helen.cartwright@example.com",
+      "phone": "+44 7700 900123",
+      "region": "uk",
+      "interest": "Emergency plumbing",
+      "subject": "Re: kitchen leak",
+      "message": "Following up on my website form — the leak is getting worse. Please call ASAP.",
+      "received_at": "2026-06-14T09:05:00+00:00"
+    },
+    {
+      "id": "em_au_202",
+      "full_name": "Grace Okonkwo",
+      "email": "grace.okonkwo@example.com",
+      "phone": "+61 400 111 222",
+      "region": "au",
+      "interest": "Quarterly maintenance",
+      "message": "Interested in a recurring maintenance plan for a small rental property in Brisbane.",
+      "received_at": "2026-06-17T04:30:00+00:00"
+    },
+    {
+      "id": "em_uk_203",
+      "full_name": "Tom Reeves",
+      "email": "tom.reeves@example.com",
+      "phone": "020 7946 0958",
+      "region": "uk",
+      "interest": "General enquiry",
+      "message": "Hi",
+      "received_at": "2026-06-18T11:00:00+00:00"
+    }
+  ]
+}

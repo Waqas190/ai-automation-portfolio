@@ -1,0 +1,410 @@
+{
+  "name": "Lead-to-CRM Engine — Webhook to Sheets, HubSpot, Alerts",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-to-crm",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node_webhook_001",
+      "name": "Lead Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 320],
+      "webhookId": "lead-to-crm-engine"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = items[0].json;\n\nfunction firstValue(fieldData, name) {\n  if (!Array.isArray(fieldData)) return '';\n  const entry = fieldData.find((f) => String(f.name || '').toLowerCase() === name);\n  if (!entry) return '';\n  const values = entry.values || entry.value || [];\n  if (Array.isArray(values)) return String(values[0] || '').trim();\n  return String(values || '').trim();\n}\n\nfunction flatten(payload) {\n  if (Array.isArray(payload.field_data)) {\n    return {\n      lead_id: String(payload.leadgen_id || payload.lead_id || '').trim(),\n      full_name: firstValue(payload.field_data, 'full_name') || firstValue(payload.field_data, 'name'),\n      email: firstValue(payload.field_data, 'email'),\n      phone: firstValue(payload.field_data, 'phone_number') || firstValue(payload.field_data, 'phone'),\n      company: firstValue(payload.field_data, 'company'),\n      interest: firstValue(payload.field_data, 'interest'),\n      region: String(payload.region || firstValue(payload.field_data, 'region') || '').trim().toLowerCase(),\n      source: String(payload.source || 'meta_lead_ads').trim(),\n      message: firstValue(payload.field_data, 'message') || firstValue(payload.field_data, 'interest'),\n      form_id: String(payload.form_id || '').trim(),\n      created_time: String(payload.created_time || new Date().toISOString()).trim(),\n    };\n  }\n  return {\n    lead_id: String(payload.lead_id || payload.leadgen_id || payload.id || '').trim(),\n    full_name: String(payload.full_name || payload.name || '').trim(),\n    email: String(payload.email || '').trim(),\n    phone: String(payload.phone_number || payload.phone || '').trim(),\n    company: String(payload.company || '').trim(),\n    interest: String(payload.interest || '').trim(),\n    region: String(payload.region || '').trim().toLowerCase(),\n    source: String(payload.source || 'website_form').trim(),\n    message: String(payload.message || payload.text || payload.interest || '').trim(),\n    form_id: String(payload.form_id || '').trim(),\n    created_time: String(payload.created_time || payload.submitted_at || new Date().toISOString()).trim(),\n  };\n}\n\nfunction normalisePhone(phone, region) {\n  let cleaned = String(phone || '').replace(/[^\\d+]/g, '');\n  if (!cleaned) return '';\n  if (cleaned.startsWith('00')) cleaned = '+' + cleaned.slice(2);\n  const bare = cleaned.replace(/\\D/g, '');\n  if (cleaned.startsWith('+')) return '+' + bare;\n  if (bare.startsWith('44') && bare.length >= 11) return '+' + bare;\n  if (bare.startsWith('65') && bare.length >= 10) return '+' + bare;\n  if (bare.startsWith('61') && bare.length >= 11) return '+' + bare;\n  if (region === 'uk' || (bare.startsWith('07') && bare.length === 11)) {\n    return '+44' + (bare.startsWith('0') ? bare.slice(1) : bare);\n  }\n  if (region === 'au' || (bare.startsWith('04') && bare.length === 10)) {\n    return '+61' + (bare.startsWith('0') ? bare.slice(1) : bare);\n  }\n  if (region === 'sg' || (bare.length === 8 && '689'.includes(bare[0]))) {\n    return '+65' + bare;\n  }\n  return bare.length >= 10 ? '+' + bare : bare;\n}\n\nconst HOT = ['urgent','asap','today','emergency','leak','flood','no power','ready to book','quote today','call me now'];\nconst WARM = ['interested','looking','quote','estimate','booking','plumber','electrician','cleaning','maintenance','renovation','inspection','price','available','this week'];\n\nfunction scoreLead(row) {\n  const text = `${row.message} ${row.interest}`.toLowerCase();\n  let score = 15;\n  if (row.email && row.email.includes('@')) score += 15;\n  if (row.phone) score += 15;\n  if (row.full_name) score += 10;\n  if (['uk','sg','au'].includes(row.region)) score += 5;\n  if (HOT.some((k) => text.includes(k))) score += 35;\n  else if (WARM.some((k) => text.includes(k))) score += 18;\n  if (row.source === 'meta_lead_ads') score += 10;\n  else if (row.source === 'website_form') score += 8;\n  else if (row.source === 'whatsapp') score += 7;\n  score = Math.max(0, Math.min(100, score));\n  const priority = score >= 75 ? 'hot' : score >= 50 ? 'warm' : 'cold';\n  return { score, priority };\n}\n\nfunction chooseOwner(row) {\n  const text = `${row.message} ${row.interest}`.toLowerCase();\n  if (row.region === 'sg') return { id: 'owner_priya', name: 'Priya Chandran' };\n  if (row.region === 'au') return { id: 'owner_mia', name: 'Mia Nguyen' };\n  if (row.region === 'uk' || text.includes('plumb') || text.includes('electric')) {\n    return { id: 'owner_james', name: 'James Whitaker' };\n  }\n  return { id: 'owner_alex', name: 'Alex Morgan' };\n}\n\nconst flat = flatten(raw);\nconst email = flat.email.toLowerCase();\nconst phone = normalisePhone(flat.phone, flat.region);\n\nif (!flat.full_name || !email || !email.includes('@')) {\n  throw new Error('Lead rejected: full_name and a valid email are required.');\n}\n\nconst { score, priority } = scoreLead({ ...flat, email, phone });\nconst owner = chooseOwner({ ...flat, email, phone });\nconst received = new Date(flat.created_time || Date.now());\nconst day0 = received.toISOString().slice(0, 10);\nconst day2 = new Date(received.getTime() + 2 * 86400000).toISOString().slice(0, 10);\nconst day5 = new Date(received.getTime() + 5 * 86400000).toISOString().slice(0, 10);\nconst first = flat.full_name.split(/\\s+/)[0] || 'there';\nconst draft = `Hello ${first}, thank you for contacting Cedar & Key Home Services about ${flat.interest || 'your enquiry'}. I’m ${owner.name}. When would be a good time for a short call?`;\n\nreturn [{\n  json: {\n    received_at: new Date().toISOString(),\n    lead_id: flat.lead_id || `lead_${Date.now()}`,\n    full_name: flat.full_name,\n    email,\n    phone,\n    company: flat.company,\n    interest: flat.interest,\n    region: flat.region,\n    source: flat.source,\n    message: flat.message,\n    form_id: flat.form_id,\n    created_time: flat.created_time,\n    score,\n    priority,\n    assigned_owner_id: owner.id,\n    assigned_owner_name: owner.name,\n    draft_reply: draft,\n    followup_day0: day0,\n    followup_day2: day2,\n    followup_day5: day5,\n    status: 'new',\n    notes: '',\n  },\n}];"
+      },
+      "id": "node_code_validate_002",
+      "name": "Validate Normalise Score",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 320]
+    },
+    {
+      "parameters": {
+        "operation": "lookup",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "YOUR_SHEET_NAME",
+          "mode": "name"
+        },
+        "lookupColumn": "email",
+        "lookupValue": "={{ $json.email }}",
+        "options": {
+          "returnAllMatches": false
+        }
+      },
+      "id": "node_sheets_lookup_003",
+      "name": "Dedupe Lookup In Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [680, 320],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ Boolean($json.email) && $json.email === $('Validate Normalise Score').item.json.email }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "node_if_duplicate_004",
+      "name": "Is Duplicate Email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [920, 320]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"duplicate\": true, \"email\": $('Validate Normalise Score').item.json.email, \"message\": \"Lead already logged; write skipped.\" } }}",
+        "options": {}
+      },
+      "id": "node_respond_dup_005",
+      "name": "Respond Duplicate Skipped",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1160, 140]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "YOUR_SHEET_NAME",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "received_at": "={{ $('Validate Normalise Score').item.json.received_at }}",
+            "lead_id": "={{ $('Validate Normalise Score').item.json.lead_id }}",
+            "full_name": "={{ $('Validate Normalise Score').item.json.full_name }}",
+            "email": "={{ $('Validate Normalise Score').item.json.email }}",
+            "phone": "={{ $('Validate Normalise Score').item.json.phone }}",
+            "region": "={{ $('Validate Normalise Score').item.json.region }}",
+            "interest": "={{ $('Validate Normalise Score').item.json.interest }}",
+            "source": "={{ $('Validate Normalise Score').item.json.source }}",
+            "score": "={{ $('Validate Normalise Score').item.json.score }}",
+            "priority": "={{ $('Validate Normalise Score').item.json.priority }}",
+            "assigned_owner_name": "={{ $('Validate Normalise Score').item.json.assigned_owner_name }}",
+            "followup_day0": "={{ $('Validate Normalise Score').item.json.followup_day0 }}",
+            "followup_day2": "={{ $('Validate Normalise Score').item.json.followup_day2 }}",
+            "followup_day5": "={{ $('Validate Normalise Score').item.json.followup_day5 }}",
+            "draft_reply": "={{ $('Validate Normalise Score').item.json.draft_reply }}",
+            "status": "new"
+          }
+        },
+        "options": {}
+      },
+      "id": "node_sheets_append_006",
+      "name": "Append Lead To Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1160, 400],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "resource": "contact",
+        "email": "={{ $('Validate Normalise Score').item.json.email }}",
+        "additionalFields": {
+          "firstName": "={{ $('Validate Normalise Score').item.json.full_name.split(' ')[0] }}",
+          "lastName": "={{ $('Validate Normalise Score').item.json.full_name.split(' ').slice(1).join(' ') }}",
+          "phone": "={{ $('Validate Normalise Score').item.json.phone }}",
+          "companyName": "={{ $('Validate Normalise Score').item.json.company }}"
+        }
+      },
+      "id": "node_hubspot_007",
+      "name": "Create HubSpot Contact",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2,
+      "position": [1400, 400],
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "YOUR_HUBSPOT_CREDENTIAL_ID",
+          "name": "HubSpot App Token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "YOUR_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=New {{ $('Validate Normalise Score').item.json.priority }} lead: {{ $('Validate Normalise Score').item.json.full_name }} <{{ $('Validate Normalise Score').item.json.email }}> — {{ $('Validate Normalise Score').item.json.interest || 'general enquiry' }} ({{ $('Validate Normalise Score').item.json.source }}, score {{ $('Validate Normalise Score').item.json.score }}) → {{ $('Validate Normalise Score').item.json.assigned_owner_name }}",
+        "otherOptions": {}
+      },
+      "id": "node_slack_008",
+      "name": "Notify Slack Channel",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [1640, 400],
+      "credentials": {
+        "slackApi": {
+          "id": "YOUR_SLACK_CREDENTIAL_ID",
+          "name": "Slack account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Validate Normalise Score').item.json.email }}",
+        "subject": "We received your enquiry — Cedar & Key Home Services",
+        "emailType": "text",
+        "message": "={{ $('Validate Normalise Score').item.json.draft_reply }}\n\n— Cedar & Key Home Services\n(This is a portfolio demo confirmation. No real booking was created.)",
+        "options": {}
+      },
+      "id": "node_email_009",
+      "name": "Send Email Alert",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1880, 400],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YOUR_GMAIL_CREDENTIAL_ID",
+          "name": "Gmail account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"duplicate\": false, \"lead_id\": $('Validate Normalise Score').item.json.lead_id, \"score\": $('Validate Normalise Score').item.json.score, \"priority\": $('Validate Normalise Score').item.json.priority, \"owner\": $('Validate Normalise Score').item.json.assigned_owner_name } }}",
+        "options": {}
+      },
+      "id": "node_respond_ok_010",
+      "name": "Respond Lead Accepted",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [2120, 400]
+    },
+    {
+      "parameters": {
+        "errorMessage": "={{ $json.message || $json.error || 'Lead-to-CRM engine failed' }}"
+      },
+      "id": "node_error_trigger_011",
+      "name": "On Workflow Error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [200, 640]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "YOUR_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=Lead-to-CRM error: {{ $json.message || $json.error || 'unknown failure' }}",
+        "otherOptions": {}
+      },
+      "id": "node_error_slack_012",
+      "name": "Alert Slack On Error",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [440, 640],
+      "credentials": {
+        "slackApi": {
+          "id": "YOUR_SLACK_CREDENTIAL_ID",
+          "name": "Slack account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": false, \"error\": $json.message || 'Lead-to-CRM engine failed' } }}",
+        "options": {
+          "responseCode": 500
+        }
+      },
+      "id": "node_respond_err_013",
+      "name": "Respond With Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [680, 640]
+    }
+  ],
+  "connections": {
+    "Lead Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate Normalise Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Normalise Score": {
+      "main": [
+        [
+          {
+            "node": "Dedupe Lookup In Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dedupe Lookup In Sheet": {
+      "main": [
+        [
+          {
+            "node": "Is Duplicate Email?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Duplicate Email?": {
+      "main": [
+        [
+          {
+            "node": "Respond Duplicate Skipped",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append Lead To Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append Lead To Sheet": {
+      "main": [
+        [
+          {
+            "node": "Create HubSpot Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create HubSpot Contact": {
+      "main": [
+        [
+          {
+            "node": "Notify Slack Channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Slack Channel": {
+      "main": [
+        [
+          {
+            "node": "Send Email Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email Alert": {
+      "main": [
+        [
+          {
+            "node": "Respond Lead Accepted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On Workflow Error": {
+      "main": [
+        [
+          {
+            "node": "Alert Slack On Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert Slack On Error": {
+      "main": [
+        [
+          {
+            "node": "Respond With Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": ""
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "portfolio-lead-to-crm-demo"
+  },
+  "pinData": {},
+  "versionId": "1.0.0",
+  "triggerCount": 1,
+  "tags": [
+    {
+      "name": "portfolio-demo"
+    },
+    {
+      "name": "lead-to-crm-engine"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Bilingual Arabic + English enquiry assistant
 
-A portfolio demo of an offline FAQ / booking helper for a fictional Dubai car hire desk, **Sand & Sea Car Hire**. It answers common questions in Arabic or English from a small knowledge base using rule-based retrieval. An optional LLM hook exists in code but is **disabled by default** and unused unless you wire a client. Built for Waqas Nasir, a freelance AI-automation developer. Sample data only — not a real client or case study.
+I built this as an offline FAQ / booking helper that answers common questions in Arabic or English from a small knowledge base — useful wherever you serve both languages. The sample desk in the demo is fictional. Retrieval is rule-based; an optional LLM hook exists in code but is **disabled by default** until you wire a client.
 
 ## Business problem
 

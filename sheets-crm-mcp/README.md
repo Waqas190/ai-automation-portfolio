@@ -1,6 +1,6 @@
 # Sheets CRM MCP
 
-A small remote [MCP](https://modelcontextprotocol.io) server that lets Claude use a Google Sheet as a CRM. It is a portfolio demo for Waqas Nasir, a freelance AI-automation developer. The people in the sample file are fictional. This is not a case study, and it does not describe a real client's results.
+I built this small remote [MCP](https://modelcontextprotocol.io) server so Claude can use a Google Sheet as a CRM — search and add contacts only. The people in the sample file are fictional.
 
 The server has exactly two tools:
 

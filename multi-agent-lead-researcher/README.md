@@ -1,8 +1,8 @@
 # Multi-Agent Lead Researcher
 
-Interactive small-business demo for **AI-native agent swarms**, **long-horizon checkpoints**, and **Human–AI pairing** — the production guardrails side of 2027 agentic workflows.
+I built this interactive demo for **AI-native agent swarms**, **long-horizon checkpoints** and **Human–AI pairing** — the production guardrails side of agentic workflows.
 
-Built for Waqas Nasir, a freelance AI-automation developer. Sample companies (Northbridge Dental, Harbour Comb Salon, Cedar Lane Agency) are **fictional fixtures**. This is not a case study and invents no clients, ratings, or results.
+Sample companies (Northbridge Dental, Harbour Comb Salon, Cedar Lane Agency) are **fictional fixtures** used as example data only.
 
 ## What it does
 

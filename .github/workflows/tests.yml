@@ -32,10 +32,17 @@ jobs:
             agent-ready-web-optimizer \
             multi-agent-lead-researcher \
             lead-followup-automation \
-            bilingual-enquiry-assistant
+            bilingual-enquiry-assistant \
+            lead-to-crm-engine \
+            invoice-pdf-extractor \
+            ai-receptionist
           do
-            echo "==> $dir"
-            python -m pip install -r "$dir/requirements-dev.txt"
+            if [ -d "$dir" ] && [ -f "$dir/requirements-dev.txt" ]; then
+              echo "==> $dir"
+              python -m pip install -r "$dir/requirements-dev.txt"
+            else
+              echo "==> $dir (skipped — not present)"
+            fi
           done
 
       - name: Run all test suites

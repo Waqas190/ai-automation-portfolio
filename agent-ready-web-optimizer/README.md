@@ -1,8 +1,8 @@
 # Agent-Ready Web Optimizer
 
-Interactive small-business demo for **Agent-Native Web** and **scoped Agent Identity & Permissions** — practical 2027 trends for shops, clinics, and local agencies that want AI agents to discover accurate pages without over-permissioned access.
+I built this interactive demo for **Agent-Native Web** and **scoped Agent Identity & Permissions** — so shops, clinics and local agencies can help AI tools find accurate pages without over-permissioned access.
 
-Built for Waqas Nasir, a freelance AI-automation developer. **Northbridge Dental** and **Cedar Lane Agency** are fictional fixture businesses. This is not a case study and does not describe real clients, ratings, or results.
+**Northbridge Dental** and **Cedar Lane Agency** are fictional fixture businesses used as example data only.
 
 ## What it does
 

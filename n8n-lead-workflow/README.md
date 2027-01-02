@@ -1,6 +1,6 @@
 # n8n lead intake workflow
 
-An importable [n8n](https://n8n.io) workflow that turns a Facebook lead-form or website webhook into a logged CRM row, an instant confirmation, and a team notification. It is a portfolio demo for Waqas Nasir, a freelance AI-automation developer. Every name, email, and phone in the sample payload is fictional. This is not a case study, and it does not describe a real client's results.
+I built this as an importable [n8n](https://n8n.io) starter that turns a Facebook lead-form or website webhook into a logged CRM row, an instant confirmation and a team notification. Every name, email and phone in the sample payload is fictional.
 
 The workflow does five things in order:
 

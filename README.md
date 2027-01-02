@@ -1,26 +1,38 @@
 # Practical software & automation for small businesses
 
-I'm **Waqas Nasir**, a software engineer based in Italy. I help small businesses around the world save time with practical, reliable software and automation — booking, leads, websites, documents, and everyday admin.
+I'm **Waqas Nasir**, a software engineer based in Italy and working remotely worldwide. I help small service businesses and agencies — especially in the UK, Ireland, Singapore and Australia — save time with reliable automations that capture, follow up and process work.
 
-Everything in this repository is **working, tested code you can run on your own laptop**. These are not slide decks, and they are not case studies. Sample businesses in the screenshots (for example a dental clinic) are **example data for demos**, not real clients.
+Everything in this repository is **working, tested code you can run on your own laptop**. Sample businesses in the screenshots are **invented example data**, never client data.
+
+**Portfolio site:** [waqas190.github.io/ai-automation-portfolio](https://waqas190.github.io/ai-automation-portfolio/)
 
 ## Find what fits your business
 
-| Everyday problem | Who it helps | Project folder |
+| Everyday problem | Who it helps | Project |
 | --- | --- | --- |
-| New enquiries arrive on web, WhatsApp, and Instagram and need one follow-up sheet | Estate agencies, car rental, service businesses | [`lead-followup-automation`](lead-followup-automation/) · [live demo](https://waqas190.github.io/ai-automation-portfolio/demos/lead-followup-automation/) |
-| Customers ask the same FAQs in Arabic and English | Gulf car hire, clinics, local services | [`bilingual-enquiry-assistant`](bilingual-enquiry-assistant/) · [live demo](https://waqas190.github.io/ai-automation-portfolio/demos/bilingual-enquiry-assistant/) |
-| Your website is hard for AI tools and search assistants to understand | Clinics, agencies, local shops | [`agent-ready-web-optimizer`](agent-ready-web-optimizer/) |
-| You research leads and draft outreach, but want a person to approve before anything goes out | Founders, sales/service teams, agencies | [`multi-agent-lead-researcher`](multi-agent-lead-researcher/) |
-| Customers message on WhatsApp or Telegram to ask questions and book | Clinics, studios, local services | [`whatsapp-ai-booking-agent`](whatsapp-ai-booking-agent/) |
-| New leads from Facebook or your website need logging, a quick reply, and a team nudge | Estate agencies, clinics, service businesses | [`n8n-lead-workflow`](n8n-lead-workflow/) |
-| Staff keep answering the same questions from your PDFs and guides | Any team with a help centre or FAQs | [`docs-rag-chatbot`](docs-rag-chatbot/) |
-| You want Claude (or similar) to look up and add contacts in a spreadsheet — without deleting anything | Founders and ops teams using Google Sheets | [`sheets-crm-mcp`](sheets-crm-mcp/) |
-| You need clean product or listing data from HTML into CSV/Excel | Catalogues, price lists, offline exports | [`python-web-scraper`](python-web-scraper/) |
+| Enquiries from many channels need one CRM record and calm follow-ups | Service businesses, agencies | [`lead-to-crm-engine`](lead-to-crm-engine/) · [demo](https://waqas190.github.io/ai-automation-portfolio/demos/lead-to-crm-engine/) |
+| Invoice and quote PDFs need tidy CSV for accounting, with human review | Bookkeepers, ops teams | [`invoice-pdf-extractor`](invoice-pdf-extractor/) · [demo](https://waqas190.github.io/ai-automation-portfolio/demos/invoice-pdf-extractor/) |
+| Missed calls and common bookings leak work after hours | Clinics, local services | [`ai-receptionist`](ai-receptionist/) · [demo](https://waqas190.github.io/ai-automation-portfolio/demos/ai-receptionist/) |
+| Customers ask the same FAQs in Arabic and English | Any team serving both languages | [`bilingual-enquiry-assistant`](bilingual-enquiry-assistant/) · [live demo](https://waqas190.github.io/ai-automation-portfolio/demos/bilingual-enquiry-assistant/) |
+| Your website is hard for AI tools and search assistants to understand | Clinics, agencies, local shops | [`agent-ready-web-optimizer`](agent-ready-web-optimizer/) · [walkthrough](https://waqas190.github.io/ai-automation-portfolio/demos/agent-ready-web-optimizer/) |
+| You research leads and draft outreach, but want a person to approve first | Founders, sales/service teams, agencies | [`multi-agent-lead-researcher`](multi-agent-lead-researcher/) · [walkthrough](https://waqas190.github.io/ai-automation-portfolio/demos/multi-agent-lead-researcher/) |
+| Customers message on WhatsApp or Telegram to ask questions and book | Clinics, studios, local services | [`whatsapp-ai-booking-agent`](whatsapp-ai-booking-agent/) · [walkthrough](https://waqas190.github.io/ai-automation-portfolio/demos/whatsapp-ai-booking-agent/) |
+| Staff keep answering the same questions from your PDFs and guides | Any team with a help centre or FAQs | [`docs-rag-chatbot`](docs-rag-chatbot/) · [walkthrough](https://waqas190.github.io/ai-automation-portfolio/demos/docs-rag-chatbot/) |
+| You want Claude (or similar) to look up and add contacts in a spreadsheet — without deleting anything | Founders and ops teams using Google Sheets | [`sheets-crm-mcp`](sheets-crm-mcp/) · [walkthrough](https://waqas190.github.io/ai-automation-portfolio/demos/sheets-crm-mcp/) |
+| You need clean product or listing data from HTML into CSV/Excel | Catalogues, price lists, offline exports | [`python-web-scraper`](python-web-scraper/) · [walkthrough](https://waqas190.github.io/ai-automation-portfolio/demos/python-web-scraper/) |
 
-## Visual walkthrough of the two interactive web apps
+### Earlier lead-pipeline experiments
 
-These two demos open in your browser. The screenshots below were taken from the apps running locally. **The businesses shown are fictional examples**, not real clients.
+Superseded for new work by the Lead-to-CRM & Follow-Up Engine, kept for reference:
+
+| Everyday problem | Project |
+| --- | --- |
+| Multi-channel enquiries need one scored follow-up sheet | [`lead-followup-automation`](lead-followup-automation/) · [live demo](https://waqas190.github.io/ai-automation-portfolio/demos/lead-followup-automation/) |
+| New leads need logging, a quick reply and a team nudge in n8n | [`n8n-lead-workflow`](n8n-lead-workflow/) · [walkthrough](https://waqas190.github.io/ai-automation-portfolio/demos/n8n-lead-workflow/) |
+
+## Visual walkthrough of the interactive web apps
+
+These demos open in your browser. The screenshots below were taken from the apps running locally. **The businesses shown are fictional examples.**
 
 ### 1. Website readiness check (example dental clinic)
 
@@ -58,31 +70,16 @@ pip install -r requirements-dev.txt && pytest && python run.py
 # → http://127.0.0.1:8110/
 ```
 
-## Browser demos on GitHub Pages
-
-These two projects include static demos you can open in the browser with no backend:
-
-- **[`lead-followup-automation`](lead-followup-automation/)** — Multi-channel enquiry → scored follow-up CSV. [Live demo](https://waqas190.github.io/ai-automation-portfolio/demos/lead-followup-automation/)
-- **[`bilingual-enquiry-assistant`](bilingual-enquiry-assistant/)** — Arabic + English FAQ assistant from an offline knowledge base. [Live demo](https://waqas190.github.io/ai-automation-portfolio/demos/bilingual-enquiry-assistant/)
-
-## The other ready-to-use projects
-
-- **[`whatsapp-ai-booking-agent`](whatsapp-ai-booking-agent/)** — Answers common questions, books open slots, blocks double-booking, and hands tricky requests to a person. Includes a local chat page. No API keys needed in demo mode. → http://127.0.0.1:8090/
-
-- **[`n8n-lead-workflow`](n8n-lead-workflow/)** — Importable n8n workflow: receive a lead, clean and deduplicate fields, log to a sheet, send a confirmation, and notify the team. Placeholders only in the committed file — swap in your own accounts when you go live.
-
-- **[`docs-rag-chatbot`](docs-rag-chatbot/)** — Help-centre chat that answers from your PDFs, Word, text, and Markdown files, and shows which file (and section or page) it used. If it does not know, it says so. → http://127.0.0.1:8080/
-
-- **[`sheets-crm-mcp`](sheets-crm-mcp/)** — Lets Claude search and add contacts in a Google Sheet (or a CSV stand-in). Search and add only — no update or delete tools, on purpose. → http://127.0.0.1:8000/mcp
-
-- **[`python-web-scraper`](python-web-scraper/)** — Turns a local HTML catalogue into clean CSV, Excel, and a short JSON summary. No network required for the sample.
-
-Each folder has its own README with setup steps.
-
 ## Work with me
 
-- [Fiverr](https://www.fiverr.com/waqasnasir190)
+Tell me about a repetitive task — I’ll reply with how I’d automate it: [waqaskhan190@gmail.com](mailto:waqaskhan190@gmail.com)
+
 - [Upwork](https://www.upwork.com/freelancers/~01efe8fca8215cae8d)
+- [Fiverr](https://www.fiverr.com/waqasnasir190)
+- [Contra](https://contra.com/waqasnasir)
+- [GitHub](https://github.com/Waqas190)
+
+Proposed marketplace profile wording (review only, not live): [`docs/profile-copy.md`](docs/profile-copy.md)
 
 ## For developers: technical stack & verification
 
@@ -92,15 +89,18 @@ Details below are for engineers reviewing the code. Business readers can stop ab
 
 | Project | Stack |
 | --- | --- |
-| `lead-followup-automation` | Pure Python stdlib pipeline + static HTML/JS demo (GitHub Pages) |
+| `lead-to-crm-engine` | n8n, Google Sheets, HubSpot, multi-channel follow-up (when present) |
+| `invoice-pdf-extractor` | PDF extraction → Xero/QuickBooks CSV with human review (when present) |
+| `ai-receptionist` | Booking helper, Twilio missed-call text-back, n8n (when present) |
 | `bilingual-enquiry-assistant` | Pure Python retrieval assistant + static HTML/JS chat (GitHub Pages); optional LLM hook off by default |
 | `agent-ready-web-optimizer` | FastAPI, Pydantic, offline auditor/generator, scoped agent host + provenance log, CLI |
 | `multi-agent-lead-researcher` | FastAPI, multi-stage pipeline, checkpoints, budgets, mock LLM (optional OpenAI-compatible) |
 | `whatsapp-ai-booking-agent` | Pure Python agent, mock WhatsApp/Telegram webhooks, local chat widget |
-| `n8n-lead-workflow` | Importable `workflow.json` + pytest schema checks (no live n8n required for tests) |
 | `docs-rag-chatbot` | FastAPI, FAISS + local TF-IDF (optional hosted embeddings/LLM) |
 | `sheets-crm-mcp` | MCP streamable HTTP, Google Sheets or CSV mock mode |
 | `python-web-scraper` | BeautifulSoup → CSV / Excel / JSON summary |
+| `lead-followup-automation` | Pure Python stdlib pipeline + static HTML/JS demo (GitHub Pages) |
+| `n8n-lead-workflow` | Importable `workflow.json` + pytest schema checks (no live n8n required for tests) |
 
 ### Run all tests
 
@@ -110,7 +110,7 @@ From the repo root, after each project's `requirements-dev.txt` is installed in 
 make test
 ```
 
-**102 / 102** pytest cases at last count:
+Existing suites currently total **102** pytest cases. `make test` also runs `lead-to-crm-engine`, `invoice-pdf-extractor` and `ai-receptionist` when those folders exist, and skips them gracefully when they do not.
 
 | Suite | Cases |
 | --- | ---: |
@@ -123,47 +123,11 @@ make test
 | `multi-agent-lead-researcher` | 11 |
 | `lead-followup-automation` | 12 |
 | `bilingual-enquiry-assistant` | 14 |
-| **Total** | **102** |
+| **Total (present on main)** | **102** |
 
 ### Per-app quick start
 
-Use a separate virtualenv in each folder.
-
-```bash
-cd lead-followup-automation && python -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt && pytest
-python lead_followup.py --outdir output --as-of 2026-03-15
-cd demo && python -m http.server 8765
-# → http://127.0.0.1:8765/
-
-cd bilingual-enquiry-assistant && python -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt && pytest
-python assistant.py "How much is an economy car per day?"
-cd demo && python -m http.server 8766
-# → http://127.0.0.1:8766/
-
-cd sheets-crm-mcp && python -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt && pytest && python run.py
-# CRM http://127.0.0.1:8000  ·  MCP http://127.0.0.1:8000/mcp
-
-cd docs-rag-chatbot && python -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt && pytest && python run.py
-# http://127.0.0.1:8080/
-
-cd n8n-lead-workflow && python -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt && pytest
-# Import workflow.json into n8n; replace YOUR_* placeholders first
-
-cd python-web-scraper && python -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt && pytest
-python scraper.py --input sample_catalog.html --outdir output
-
-cd whatsapp-ai-booking-agent && python -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt && pytest && python demo.py && python server.py
-# http://127.0.0.1:8090/
-```
-
-Hosted-model, Google Sheets, Slack, WhatsApp, and Telegram paths are documented where relevant and stay unused until you add credentials.
+Use a separate virtualenv in each folder. See each project README for setup. Browser walkthroughs for projects without a full interactive UI live under [`docs/demos/`](docs/demos/).
 
 ### Regenerating README screenshots
 
@@ -178,4 +142,4 @@ Writes `docs/screenshots/*.png` at a 1280×800 viewport.
 
 ## Licence
 
-[MIT](LICENSE). Copyright (c) 2026 Waqas Nasir.
+[MIT](LICENSE). Copyright (c) 2027 Waqas Nasir.

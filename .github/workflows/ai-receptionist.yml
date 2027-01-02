@@ -1,0 +1,47 @@
+name: AI Receptionist
+
+on:
+  push:
+    paths:
+      - "ai-receptionist/**"
+      - "docs/demos/ai-receptionist/**"
+      - ".github/workflows/ai-receptionist.yml"
+  pull_request:
+    paths:
+      - "ai-receptionist/**"
+      - "docs/demos/ai-receptionist/**"
+      - ".github/workflows/ai-receptionist.yml"
+
+jobs:
+  pytest:
+    name: Pytest (ai-receptionist)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai-receptionist
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Run tests
+        run: python -m pytest -q
+
+      - name: Run offline demo script
+        run: python demo.py
+
+      - name: Check browser demo assets exist
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          test -f docs/demos/ai-receptionist/index.html
+          test -f docs/demos/ai-receptionist/app.js
+          test -f docs/demos/ai-receptionist/styles.css
+          test -f ai-receptionist/demo/index.html

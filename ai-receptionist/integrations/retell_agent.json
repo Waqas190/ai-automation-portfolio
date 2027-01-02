@@ -1,0 +1,81 @@
+{
+  "agent_name": "Riverside Plumbing AI Receptionist",
+  "language": "en-GB",
+  "webhook_url": "https://YOUR_PUBLIC_HOST/webhook/retell",
+  "general_prompt": "You are the phone receptionist for Riverside Plumbing & Heating (fictional demo). Disclose that you are AI. Capture emergency vs routine, name, phone, postcode/suburb, job description, urgency, then book a slot via tools. Escalate emergencies and human requests. British English. Never invent clients or prices.",
+  "begin_message": "Hello, thanks for calling Riverside Plumbing & Heating. I am an AI receptionist — I can take job details and book a visit, or put you through to a person.",
+  "general_tools": [
+    {
+      "type": "custom",
+      "name": "start_call",
+      "description": "Start a receptionist session.",
+      "url": "https://YOUR_PUBLIC_HOST/tool",
+      "method": "POST",
+      "parameter_type": "json",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "call_id": { "type": "string" }
+        }
+      },
+      "headers": {
+        "X-Webhook-Secret": "YOUR_VOICE_WEBHOOK_SECRET"
+      }
+    },
+    {
+      "type": "custom",
+      "name": "handle_utterance",
+      "description": "Process one caller utterance.",
+      "url": "https://YOUR_PUBLIC_HOST/tool",
+      "method": "POST",
+      "parameter_type": "json",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "call_id": { "type": "string" },
+          "text": { "type": "string" }
+        },
+        "required": ["call_id", "text"]
+      },
+      "headers": {
+        "X-Webhook-Secret": "YOUR_VOICE_WEBHOOK_SECRET"
+      }
+    },
+    {
+      "type": "custom",
+      "name": "list_open_slots",
+      "description": "List open calendar slots.",
+      "url": "https://YOUR_PUBLIC_HOST/tool",
+      "method": "POST",
+      "parameter_type": "json",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "limit": { "type": "integer" }
+        }
+      },
+      "headers": {
+        "X-Webhook-Secret": "YOUR_VOICE_WEBHOOK_SECRET"
+      }
+    },
+    {
+      "type": "custom",
+      "name": "get_call_summary",
+      "description": "Return owner summary.",
+      "url": "https://YOUR_PUBLIC_HOST/tool",
+      "method": "POST",
+      "parameter_type": "json",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "call_id": { "type": "string" }
+        },
+        "required": ["call_id"]
+      },
+      "headers": {
+        "X-Webhook-Secret": "YOUR_VOICE_WEBHOOK_SECRET"
+      }
+    }
+  ],
+  "notes": "Import or recreate in the Retell dashboard. Pair with voice_webhook.py. No Retell account is required for the offline demo or CI."
+}

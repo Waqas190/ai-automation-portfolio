@@ -1,0 +1,78 @@
+{
+  "name": "Riverside Plumbing AI Receptionist",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the phone receptionist for Riverside Plumbing & Heating (a fictional demo business). Always disclose that you are an AI at the start of the call. Collect emergency vs routine, name, phone, UK postcode or suburb, job description, and urgency. Use tools to start the call, handle each utterance, list slots, and fetch the owner summary. For gas smells, tell the caller to leave and dial 0800 111 999. Hand over to a human for emergencies and when asked. Speak concise British English. Do not invent prices or promise arrival times beyond booked slots."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "start_call",
+          "description": "Start a receptionist session and return the disclosure greeting.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "call_id": { "type": "string" }
+            }
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "handle_utterance",
+          "description": "Send one caller utterance into the booking engine.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "call_id": { "type": "string" },
+              "text": { "type": "string" }
+            },
+            "required": ["call_id", "text"]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "list_open_slots",
+          "description": "List open visit slots.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "limit": { "type": "integer" }
+            }
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "get_call_summary",
+          "description": "Owner-facing summary for the call.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "call_id": { "type": "string" }
+            },
+            "required": ["call_id"]
+          }
+        }
+      }
+    ]
+  },
+  "voice": {
+    "provider": "11labs",
+    "voiceId": "REPLACE_WITH_YOUR_VOICE_ID"
+  },
+  "firstMessageMode": "assistant-speaks-first",
+  "serverUrl": "https://YOUR_PUBLIC_HOST/webhook/vapi",
+  "serverUrlSecret": "YOUR_VOICE_WEBHOOK_SECRET",
+  "notes": "Point serverUrl at voice_webhook.py. Replace secrets before going live. Demo and tests never call Vapi."
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Receptionist + Missed-Call Text-Back — Riverside Plumbing (demo)</title>
+  <meta name="description" content="Offline browser demo of an AI phone receptionist and missed-call text-back for a fictional plumbing company. No API keys.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <div>
+        <p class="eyebrow">Sample data demo · not a real client</p>
+        <h1>Riverside Plumbing &amp; Heating</h1>
+      </div>
+      <a class="back" href="https://waqas190.github.io/ai-automation-portfolio/">← Portfolio home</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap layout">
+    <section class="intro">
+      <p>
+        Type or speak as if you are on a phone call. The AI receptionist discloses itself,
+        fills job slots, checks the service area, and books a visit on the mini calendar.
+        Use <strong>Simulate missed call</strong> to see the text-back SMS and owner notice.
+        Everything runs in your browser — no backend and no API keys.
+      </p>
+    </section>
+
+    <section class="stage" aria-label="Call demo">
+      <div class="phone" id="phone">
+        <div class="phone-top">
+          <span class="dot" aria-hidden="true"></span>
+          <div>
+            <p class="phone-label">Live call</p>
+            <p class="phone-sub" id="call-status">AI disclosed · waiting for you</p>
+          </div>
+          <button type="button" class="icon-btn" id="mute-voice" title="Toggle spoken replies" aria-pressed="false">Voice</button>
+        </div>
+        <div class="transcript" id="transcript" role="log" aria-live="polite"></div>
+        <div class="composer">
+          <button type="button" class="mic" id="mic-btn" aria-label="Speak" title="Speak (where supported)">Mic</button>
+          <label class="sr-only" for="user-input">Your message</label>
+          <input id="user-input" type="text" autocomplete="off" placeholder="Type what you would say on the call…">
+          <button type="button" class="send" id="send-btn">Send</button>
+        </div>
+        <p class="hint" id="speech-hint"></p>
+      </div>
+
+      <aside class="side">
+        <div class="panel">
+          <h2>Slots filling</h2>
+          <dl class="slots" id="slots-panel"></dl>
+        </div>
+        <div class="panel">
+          <h2>Mini calendar</h2>
+          <ul class="calendar" id="calendar-panel"></ul>
+        </div>
+        <div class="panel">
+          <h2>Missed-call text-back</h2>
+          <button type="button" class="btn primary" id="missed-btn">Simulate missed call</button>
+          <pre class="notice" id="missed-panel" hidden></pre>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Invented example business for portfolio demonstration. Built by Waqas Nasir.</p>
+  </footer>
+  <script src="./app.js"></script>
+</body>
+</html>

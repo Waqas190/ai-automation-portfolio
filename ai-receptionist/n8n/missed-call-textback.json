@@ -1,0 +1,291 @@
+{
+  "name": "Missed Call Text-Back — Twilio to Sheet + Owner Notify",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "missed-call-textback",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node_twilio_webhook_001",
+      "name": "Twilio Missed Call Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 320],
+      "webhookId": "missed-call-textback-demo"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = items[0].json;\n\nfunction digits(value) {\n  return String(value || '').replace(/[^\\d+]/g, '');\n}\n\nconst callId = String(raw.CallSid || raw.call_id || raw.CallUUID || '').trim();\nconst from = digits(raw.From || raw.from || raw.Caller || '');\nconst to = digits(raw.To || raw.to || '');\nconst status = String(raw.CallStatus || raw.DialCallStatus || raw.status || 'no-answer').toLowerCase();\n\nif (!from || from.replace(/\\D/g, '').length < 8) {\n  throw new Error('Missed call rejected: caller phone is required.');\n}\nif (!callId) {\n  throw new Error('Missed call rejected: CallSid / call_id is required.');\n}\n\nconst missedStatuses = ['no-answer', 'busy', 'canceled', 'cancelled', 'failed', 'missed'];\nconst isMissed = missedStatuses.some((s) => status.includes(s)) || raw.missed === true;\n\nreturn [{\n  json: {\n    received_at: new Date().toISOString(),\n    call_id: callId,\n    from_phone: from,\n    to_phone: to,\n    status,\n    is_missed: isMissed,\n    provider: 'twilio',\n    booking_link: 'https://example.com/book/riverside-plumbing',\n    textback_body: 'Sorry we missed your call to Riverside Plumbing & Heating. Reply to this message with your job details, or book a visit here: https://example.com/book/riverside-plumbing',\n  },\n}];"
+      },
+      "id": "node_normalise_002",
+      "name": "Normalise Missed Call",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 320]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.is_missed }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "node_if_missed_003",
+      "name": "Is Missed Call?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [700, 320]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"skipped\": true, \"reason\": \"not_a_missed_call\", \"call_id\": $json.call_id } }}",
+        "options": {}
+      },
+      "id": "node_respond_not_missed_004",
+      "name": "Respond Not Missed",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [940, 160]
+    },
+    {
+      "parameters": {
+        "operation": "lookup",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "YOUR_TEXTBACK_SHEET_NAME",
+          "mode": "name"
+        },
+        "lookupColumn": "from_phone",
+        "lookupValue": "={{ $json.from_phone }}",
+        "options": {
+          "returnAllMatches": true
+        }
+      },
+      "id": "node_sheets_lookup_005",
+      "name": "Lookup Recent Text-Back",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [940, 400],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const lead = $('Normalise Missed Call').item.json;\nconst rows = items.map((i) => i.json).filter((r) => r && r.from_phone);\nconst windowMs = 120 * 60 * 1000;\nconst now = Date.now();\nlet duplicate = false;\nfor (const row of rows) {\n  if (String(row.from_phone) !== String(lead.from_phone)) continue;\n  const ts = Date.parse(row.received_at || row.timestamp || '');\n  if (!Number.isNaN(ts) && now - ts < windowMs) {\n    duplicate = true;\n    break;\n  }\n}\nreturn [{ json: { ...lead, duplicate } }];"
+      },
+      "id": "node_dedupe_006",
+      "name": "Dedupe Within Window",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1180, 400]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.duplicate }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "node_if_dup_007",
+      "name": "Is Duplicate Text-Back?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1420, 400]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"duplicate\": true, \"call_id\": $json.call_id, \"from_phone\": $json.from_phone } }}",
+        "options": {}
+      },
+      "id": "node_respond_dup_008",
+      "name": "Respond Duplicate Skipped",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1660, 240]
+    },
+    {
+      "parameters": {
+        "from": "={{ 'YOUR_TWILIO_FROM_NUMBER' }}",
+        "to": "={{ $json.from_phone }}",
+        "message": "={{ $json.textback_body }}",
+        "options": {}
+      },
+      "id": "node_twilio_sms_009",
+      "name": "Send Text-Back SMS",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [1660, 480],
+      "credentials": {
+        "twilioApi": {
+          "id": "YOUR_TWILIO_CREDENTIAL_ID",
+          "name": "Twilio account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "YOUR_TEXTBACK_SHEET_NAME",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "received_at": "={{ $now.toISO() }}",
+            "call_id": "={{ $('Dedupe Within Window').item.json.call_id }}",
+            "from_phone": "={{ $('Dedupe Within Window').item.json.from_phone }}",
+            "to_phone": "={{ $('Dedupe Within Window').item.json.to_phone }}",
+            "status": "={{ $('Dedupe Within Window').item.json.status }}",
+            "textback_status": "sent",
+            "channel": "sms",
+            "notes": "Missed-call text-back"
+          }
+        },
+        "options": {}
+      },
+      "id": "node_sheets_append_010",
+      "name": "Log Text-Back To Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1900, 480],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "YOUR_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "={{ `Missed call text-back sent to ${$('Dedupe Within Window').item.json.from_phone} (call ${$('Dedupe Within Window').item.json.call_id}).` }}",
+        "otherOptions": {}
+      },
+      "id": "node_slack_011",
+      "name": "Notify Owner Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [2140, 480],
+      "credentials": {
+        "slackApi": {
+          "id": "YOUR_SLACK_CREDENTIAL_ID",
+          "name": "Slack account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"sent\": true, \"call_id\": $('Dedupe Within Window').item.json.call_id, \"from_phone\": $('Dedupe Within Window').item.json.from_phone } }}",
+        "options": {}
+      },
+      "id": "node_respond_ok_012",
+      "name": "Respond Text-Back Sent",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [2380, 480]
+    },
+    {
+      "parameters": {},
+      "id": "node_error_013",
+      "name": "On Workflow Error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [220, 620]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": false, \"error\": true, \"message\": \"Missed-call text-back workflow failed.\" } }}",
+        "options": {}
+      },
+      "id": "node_respond_err_014",
+      "name": "Respond With Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [460, 620]
+    }
+  ],
+  "connections": {
+    "Twilio Missed Call Webhook": {
+      "main": [[{ "node": "Normalise Missed Call", "type": "main", "index": 0 }]]
+    },
+    "Normalise Missed Call": {
+      "main": [[{ "node": "Is Missed Call?", "type": "main", "index": 0 }]]
+    },
+    "Is Missed Call?": {
+      "main": [
+        [{ "node": "Lookup Recent Text-Back", "type": "main", "index": 0 }],
+        [{ "node": "Respond Not Missed", "type": "main", "index": 0 }]
+      ]
+    },
+    "Lookup Recent Text-Back": {
+      "main": [[{ "node": "Dedupe Within Window", "type": "main", "index": 0 }]]
+    },
+    "Dedupe Within Window": {
+      "main": [[{ "node": "Is Duplicate Text-Back?", "type": "main", "index": 0 }]]
+    },
+    "Is Duplicate Text-Back?": {
+      "main": [
+        [{ "node": "Respond Duplicate Skipped", "type": "main", "index": 0 }],
+        [{ "node": "Send Text-Back SMS", "type": "main", "index": 0 }]
+      ]
+    },
+    "Send Text-Back SMS": {
+      "main": [[{ "node": "Log Text-Back To Sheet", "type": "main", "index": 0 }]]
+    },
+    "Log Text-Back To Sheet": {
+      "main": [[{ "node": "Notify Owner Slack", "type": "main", "index": 0 }]]
+    },
+    "Notify Owner Slack": {
+      "main": [[{ "node": "Respond Text-Back Sent", "type": "main", "index": 0 }]]
+    },
+    "On Workflow Error": {
+      "main": [[{ "node": "Respond With Error", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "ai-receptionist-demo"
+  }
+}

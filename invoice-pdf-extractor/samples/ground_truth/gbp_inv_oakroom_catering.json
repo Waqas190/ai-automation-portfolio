@@ -1,0 +1,29 @@
+{
+  "file_stem": "gbp_inv_oakroom_catering",
+  "doc_type": "invoice",
+  "supplier": "Oakroom Catering Ltd",
+  "invoice_number": "INV-3302",
+  "invoice_date": "2026-03-01",
+  "due_date": "2026-03-15",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Working lunch for 12",
+      "quantity": 12,
+      "unit_amount": 14.5,
+      "line_total": 174.0
+    },
+    {
+      "description": "Tea & coffee station",
+      "quantity": 1,
+      "unit_amount": 35.0,
+      "line_total": 35.0
+    }
+  ],
+  "subtotal": 209.0,
+  "tax_label": "VAT",
+  "tax_amount": 41.8,
+  "tax_rate": 20.0,
+  "total": 250.8,
+  "intentionally_invalid": false
+}

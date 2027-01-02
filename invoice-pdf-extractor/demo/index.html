@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice &amp; Quote PDF Extractor — demo</title>
+  <meta name="description" content="Browser demo: extract supplier invoice fields from a PDF, review low-confidence values, and download Xero or QuickBooks CSV. Invented samples only.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <div>
+        <p class="eyebrow">Offline browser demo · invented sample documents</p>
+        <h1>Invoice &amp; Quote PDF Extractor</h1>
+      </div>
+      <a class="back" href="https://waqas190.github.io/ai-automation-portfolio/">← Portfolio home</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro">
+      <p>
+        Built for small UK, Australia and Singapore businesses and bookkeepers who still retype
+        supplier invoices into spreadsheets or Xero / QuickBooks. Upload a <strong>text-based</strong>
+        PDF (or pick a sample). Extraction runs entirely in your browser — no backend and no API keys.
+      </p>
+      <div class="actions">
+        <label class="btn primary file-btn">
+          Upload PDF
+          <input id="file-input" type="file" accept="application/pdf,.pdf" hidden>
+        </label>
+        <select id="sample-select" aria-label="Choose a sample invoice">
+          <option value="">Load a sample…</option>
+        </select>
+        <button type="button" id="extract-btn" class="btn" disabled>Extract</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </section>
+
+    <section class="workspace" id="workspace" hidden>
+      <div class="panel preview">
+        <h2>PDF text</h2>
+        <pre id="pdf-text" class="pdf-text" tabindex="0"></pre>
+      </div>
+
+      <div class="panel fields">
+        <h2>Extracted fields</h2>
+        <p class="hint">Colours show confidence: green ≥ 0.85, amber ≥ 0.7, red below threshold or failed validation.</p>
+        <div id="field-list" class="field-list"></div>
+        <div id="line-items" class="line-items"></div>
+        <div id="validation" class="validation" hidden></div>
+      </div>
+    </section>
+
+    <section class="review" id="review" hidden>
+      <h2>Human review</h2>
+      <p class="hint">Correct any field, then approve to unlock downloads.</p>
+      <form id="review-form" class="review-form"></form>
+      <div class="actions">
+        <button type="submit" form="review-form" class="btn primary" id="approve-btn">Approve &amp; continue</button>
+      </div>
+    </section>
+
+    <section class="export" id="export" hidden>
+      <h2>Download</h2>
+      <div class="actions">
+        <button type="button" class="btn" id="dl-generic">Generic CSV</button>
+        <button type="button" class="btn" id="dl-xero">Xero bills CSV</button>
+        <button type="button" class="btn" id="dl-qb">QuickBooks CSV</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Demo data only · invented supplier names · Part of Waqas Nasir’s open-source portfolio</p>
+  </footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

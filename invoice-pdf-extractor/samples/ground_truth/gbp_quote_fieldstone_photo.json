@@ -1,0 +1,29 @@
+{
+  "file_stem": "gbp_quote_fieldstone_photo",
+  "doc_type": "quote",
+  "supplier": "Fieldstone Photography Ltd",
+  "invoice_number": "QT-4410",
+  "invoice_date": "2026-03-20",
+  "due_date": "2026-04-03",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Half-day product shoot",
+      "quantity": 1,
+      "unit_amount": 480.0,
+      "line_total": 480.0
+    },
+    {
+      "description": "Edited image pack",
+      "quantity": 1,
+      "unit_amount": 120.0,
+      "line_total": 120.0
+    }
+  ],
+  "subtotal": 600.0,
+  "tax_label": "VAT",
+  "tax_amount": 120.0,
+  "tax_rate": 20.0,
+  "total": 720.0,
+  "intentionally_invalid": false
+}

@@ -1,0 +1,29 @@
+{
+  "file_stem": "aud_inv_bad_tax_mismatch",
+  "doc_type": "invoice",
+  "supplier": "Bluegum Packaging Pty Ltd",
+  "invoice_number": "INV-AU-BAD",
+  "invoice_date": "2026-03-08",
+  "due_date": "2026-04-07",
+  "currency": "AUD",
+  "line_items": [
+    {
+      "description": "Cartons (bundle)",
+      "quantity": 15,
+      "unit_amount": 6.0,
+      "line_total": 90.0
+    },
+    {
+      "description": "Fragile tape rolls",
+      "quantity": 10,
+      "unit_amount": 3.5,
+      "line_total": 35.0
+    }
+  ],
+  "subtotal": 125.0,
+  "tax_label": "GST",
+  "tax_amount": 2.0,
+  "tax_rate": 10.0,
+  "total": 127.0,
+  "intentionally_invalid": true
+}

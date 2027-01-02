@@ -1,0 +1,29 @@
+{
+  "file_stem": "sgd_quote_lioncity_software",
+  "doc_type": "quote",
+  "supplier": "Lion City Software Pte. Ltd.",
+  "invoice_number": "QT-SG-77",
+  "invoice_date": "2026-02-05",
+  "due_date": "2026-02-19",
+  "currency": "SGD",
+  "line_items": [
+    {
+      "description": "Inventory sync connector",
+      "quantity": 1,
+      "unit_amount": 1200.0,
+      "line_total": 1200.0
+    },
+    {
+      "description": "Onboarding workshop",
+      "quantity": 1,
+      "unit_amount": 400.0,
+      "line_total": 400.0
+    }
+  ],
+  "subtotal": 1600.0,
+  "tax_label": "GST",
+  "tax_amount": 144.0,
+  "tax_rate": 9.0,
+  "total": 1744.0,
+  "intentionally_invalid": false
+}

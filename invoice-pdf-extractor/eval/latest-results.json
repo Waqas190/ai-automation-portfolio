@@ -1,0 +1,1564 @@
+{
+  "document_count": 23,
+  "overall_field_accuracy": 1.0,
+  "clean_field_accuracy": 1.0,
+  "line_items": {
+    "correct": 46,
+    "total": 46,
+    "accuracy": 1.0
+  },
+  "per_field": {
+    "supplier": {
+      "correct": 23,
+      "total": 23,
+      "accuracy": 1.0
+    },
+    "invoice_number": {
+      "correct": 23,
+      "total": 23,
+      "accuracy": 1.0
+    },
+    "invoice_date": {
+      "correct": 23,
+      "total": 23,
+      "accuracy": 1.0
+    },
+    "due_date": {
+      "correct": 23,
+      "total": 23,
+      "accuracy": 1.0
+    },
+    "currency": {
+      "correct": 23,
+      "total": 23,
+      "accuracy": 1.0
+    },
+    "subtotal": {
+      "correct": 23,
+      "total": 23,
+      "accuracy": 1.0
+    },
+    "tax_label": {
+      "correct": 23,
+      "total": 23,
+      "accuracy": 1.0
+    },
+    "tax_amount": {
+      "correct": 23,
+      "total": 23,
+      "accuracy": 1.0
+    },
+    "tax_rate": {
+      "correct": 23,
+      "total": 23,
+      "accuracy": 1.0
+    },
+    "total": {
+      "correct": 23,
+      "total": 23,
+      "accuracy": 1.0
+    },
+    "doc_type": {
+      "correct": 23,
+      "total": 23,
+      "accuracy": 1.0
+    }
+  },
+  "documents": [
+    {
+      "file_stem": "aud_inv_bad_tax_mismatch",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": true,
+      "intentionally_invalid": true,
+      "fields": {
+        "supplier": {
+          "expected": "Bluegum Packaging Pty Ltd",
+          "predicted": "Bluegum Packaging Pty Ltd",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "INV-AU-BAD",
+          "predicted": "INV-AU-BAD",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-03-08",
+          "predicted": "2026-03-08",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-04-07",
+          "predicted": "2026-04-07",
+          "ok": true
+        },
+        "currency": {
+          "expected": "AUD",
+          "predicted": "AUD",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 125.0,
+          "predicted": 125.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "GST",
+          "predicted": "GST",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 2.0,
+          "predicted": 2.0,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 10.0,
+          "predicted": 10.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 127.0,
+          "predicted": 127.0,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "invoice",
+          "predicted": "invoice",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "aud_inv_coastal_courier",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "Coastal Courier Services Pty",
+          "predicted": "Coastal Courier Services Pty",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "INV-AU-1044",
+          "predicted": "INV-AU-1044",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-01-22",
+          "predicted": "2026-01-22",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-02-05",
+          "predicted": "2026-02-05",
+          "ok": true
+        },
+        "currency": {
+          "expected": "AUD",
+          "predicted": "AUD",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 168.0,
+          "predicted": 168.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "GST",
+          "predicted": "GST",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 16.8,
+          "predicted": 16.8,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 10.0,
+          "predicted": 10.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 184.8,
+          "predicted": 184.8,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "invoice",
+          "predicted": "invoice",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "aud_inv_ferntree_hvac",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "Ferntree HVAC Pty Ltd",
+          "predicted": "Ferntree HVAC Pty Ltd",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "INV-AU-1888",
+          "predicted": "INV-AU-1888",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-02-14",
+          "predicted": "2026-02-14",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-03-16",
+          "predicted": "2026-03-16",
+          "ok": true
+        },
+        "currency": {
+          "expected": "AUD",
+          "predicted": "AUD",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 255.0,
+          "predicted": 255.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "GST",
+          "predicted": "GST",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 25.5,
+          "predicted": 25.5,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 10.0,
+          "predicted": 10.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 280.5,
+          "predicted": 280.5,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "invoice",
+          "predicted": "invoice",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "aud_inv_sandstone_legal",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "Sandstone Legal Support Pty",
+          "predicted": "Sandstone Legal Support Pty",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "INV-AU-3010",
+          "predicted": "INV-AU-3010",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-02-27",
+          "predicted": "2026-02-27",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-03-27",
+          "predicted": "2026-03-27",
+          "ok": true
+        },
+        "currency": {
+          "expected": "AUD",
+          "predicted": "AUD",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 185.0,
+          "predicted": 185.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "GST",
+          "predicted": "GST",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 18.5,
+          "predicted": 18.5,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 10.0,
+          "predicted": 10.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 203.5,
+          "predicted": 203.5,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "invoice",
+          "predicted": "invoice",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "aud_inv_sunharbour_office",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "Sunharbour Office Pty Ltd",
+          "predicted": "Sunharbour Office Pty Ltd",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "INV-AU-1001",
+          "predicted": "INV-AU-1001",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-01-12",
+          "predicted": "2026-01-12",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-02-11",
+          "predicted": "2026-02-11",
+          "ok": true
+        },
+        "currency": {
+          "expected": "AUD",
+          "predicted": "AUD",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 537.0,
+          "predicted": 537.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "GST",
+          "predicted": "GST",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 53.7,
+          "predicted": 53.7,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 10.0,
+          "predicted": 10.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 590.7,
+          "predicted": 590.7,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "invoice",
+          "predicted": "invoice",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "aud_quote_redsoil_marketing",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "Red Soil Marketing Pty Ltd",
+          "predicted": "Red Soil Marketing Pty Ltd",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "QT-AU-220",
+          "predicted": "QT-AU-220",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-02-03",
+          "predicted": "2026-02-03",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-02-17",
+          "predicted": "2026-02-17",
+          "ok": true
+        },
+        "currency": {
+          "expected": "AUD",
+          "predicted": "AUD",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 1250.0,
+          "predicted": 1250.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "GST",
+          "predicted": "GST",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 125.0,
+          "predicted": 125.0,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 10.0,
+          "predicted": 10.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 1375.0,
+          "predicted": 1375.0,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "quote",
+          "predicted": "quote",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "aud_quote_wattle_training",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "Wattle Training Pty Ltd",
+          "predicted": "Wattle Training Pty Ltd",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "QT-AU-401",
+          "predicted": "QT-AU-401",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-03-12",
+          "predicted": "2026-03-12",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-03-26",
+          "predicted": "2026-03-26",
+          "ok": true
+        },
+        "currency": {
+          "expected": "AUD",
+          "predicted": "AUD",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 910.0,
+          "predicted": 910.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "GST",
+          "predicted": "GST",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 91.0,
+          "predicted": 91.0,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 10.0,
+          "predicted": 10.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 1001.0,
+          "predicted": 1001.0,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "quote",
+          "predicted": "quote",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "gbp_inv_bad_total_mismatch",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": true,
+      "intentionally_invalid": true,
+      "fields": {
+        "supplier": {
+          "expected": "Willow Accounting Supplies Ltd",
+          "predicted": "Willow Accounting Supplies Ltd",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "INV-BAD-01",
+          "predicted": "INV-BAD-01",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-03-05",
+          "predicted": "2026-03-05",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-04-04",
+          "predicted": "2026-04-04",
+          "ok": true
+        },
+        "currency": {
+          "expected": "GBP",
+          "predicted": "GBP",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 59.0,
+          "predicted": 59.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "VAT",
+          "predicted": "VAT",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 11.8,
+          "predicted": 11.8,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 20.0,
+          "predicted": 20.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 99.99,
+          "predicted": 99.99,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "invoice",
+          "predicted": "invoice",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "gbp_inv_copperfield_utilities",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "Copperfield Utilities Ltd",
+          "predicted": "Copperfield Utilities Ltd",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "INV-8820",
+          "predicted": "INV-8820",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-03-10",
+          "predicted": "2026-03-10",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-04-09",
+          "predicted": "2026-04-09",
+          "ok": true
+        },
+        "currency": {
+          "expected": "GBP",
+          "predicted": "GBP",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 115.0,
+          "predicted": 115.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "VAT",
+          "predicted": "VAT",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 23.0,
+          "predicted": 23.0,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 20.0,
+          "predicted": 20.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 138.0,
+          "predicted": 138.0,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "invoice",
+          "predicted": "invoice",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "gbp_inv_harbour_stationery",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "Harbour Stationery Ltd",
+          "predicted": "Harbour Stationery Ltd",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "INV-24001",
+          "predicted": "INV-24001",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-01-08",
+          "predicted": "2026-01-08",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-02-07",
+          "predicted": "2026-02-07",
+          "ok": true
+        },
+        "currency": {
+          "expected": "GBP",
+          "predicted": "GBP",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 61.0,
+          "predicted": 61.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "VAT",
+          "predicted": "VAT",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 12.2,
+          "predicted": 12.2,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 20.0,
+          "predicted": 20.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 73.2,
+          "predicted": 73.2,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "invoice",
+          "predicted": "invoice",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "gbp_inv_kettlebridge_it",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "Kettlebridge IT Support Ltd",
+          "predicted": "Kettlebridge IT Support Ltd",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "INV-5510",
+          "predicted": "INV-5510",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-02-10",
+          "predicted": "2026-02-10",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-03-12",
+          "predicted": "2026-03-12",
+          "ok": true
+        },
+        "currency": {
+          "expected": "GBP",
+          "predicted": "GBP",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 330.0,
+          "predicted": 330.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "VAT",
+          "predicted": "VAT",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 66.0,
+          "predicted": 66.0,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 20.0,
+          "predicted": 20.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 396.0,
+          "predicted": 396.0,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "invoice",
+          "predicted": "invoice",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "gbp_inv_northline_cleaning",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "Northline Cleaning Co.",
+          "predicted": "Northline Cleaning Co.",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "INV-24017",
+          "predicted": "INV-24017",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-01-15",
+          "predicted": "2026-01-15",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-01-29",
+          "predicted": "2026-01-29",
+          "ok": true
+        },
+        "currency": {
+          "expected": "GBP",
+          "predicted": "GBP",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 400.0,
+          "predicted": 400.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "VAT",
+          "predicted": "VAT",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 80.0,
+          "predicted": 80.0,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 20.0,
+          "predicted": 20.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 480.0,
+          "predicted": 480.0,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "invoice",
+          "predicted": "invoice",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "gbp_inv_oakroom_catering",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "Oakroom Catering Ltd",
+          "predicted": "Oakroom Catering Ltd",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "INV-3302",
+          "predicted": "INV-3302",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-03-01",
+          "predicted": "2026-03-01",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-03-15",
+          "predicted": "2026-03-15",
+          "ok": true
+        },
+        "currency": {
+          "expected": "GBP",
+          "predicted": "GBP",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 209.0,
+          "predicted": 209.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "VAT",
+          "predicted": "VAT",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 41.8,
+          "predicted": 41.8,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 20.0,
+          "predicted": 20.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 250.8,
+          "predicted": 250.8,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "invoice",
+          "predicted": "invoice",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "gbp_inv_riverbank_print",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "Riverbank Print & Sign Ltd",
+          "predicted": "Riverbank Print & Sign Ltd",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "INV-7781",
+          "predicted": "INV-7781",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-02-18",
+          "predicted": "2026-02-18",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-03-04",
+          "predicted": "2026-03-04",
+          "ok": true
+        },
+        "currency": {
+          "expected": "GBP",
+          "predicted": "GBP",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 110.5,
+          "predicted": 110.5,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "VAT",
+          "predicted": "VAT",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 22.1,
+          "predicted": 22.1,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 20.0,
+          "predicted": 20.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 132.6,
+          "predicted": 132.6,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "invoice",
+          "predicted": "invoice",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "gbp_quote_brightpixel_web",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "Bright Pixel Studio Ltd",
+          "predicted": "Bright Pixel Studio Ltd",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "QT-9003",
+          "predicted": "QT-9003",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-02-01",
+          "predicted": "2026-02-01",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-02-15",
+          "predicted": "2026-02-15",
+          "ok": true
+        },
+        "currency": {
+          "expected": "GBP",
+          "predicted": "GBP",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 870.0,
+          "predicted": 870.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "VAT",
+          "predicted": "VAT",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 174.0,
+          "predicted": 174.0,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 20.0,
+          "predicted": 20.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 1044.0,
+          "predicted": 1044.0,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "quote",
+          "predicted": "quote",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "gbp_quote_fieldstone_photo",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "Fieldstone Photography Ltd",
+          "predicted": "Fieldstone Photography Ltd",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "QT-4410",
+          "predicted": "QT-4410",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-03-20",
+          "predicted": "2026-03-20",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-04-03",
+          "predicted": "2026-04-03",
+          "ok": true
+        },
+        "currency": {
+          "expected": "GBP",
+          "predicted": "GBP",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 600.0,
+          "predicted": 600.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "VAT",
+          "predicted": "VAT",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 120.0,
+          "predicted": 120.0,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 20.0,
+          "predicted": 20.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 720.0,
+          "predicted": 720.0,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "quote",
+          "predicted": "quote",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "sgd_inv_eastcoast_logistics",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "East Coast Logistics Pte Ltd",
+          "predicted": "East Coast Logistics Pte Ltd",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "INV-SG-640",
+          "predicted": "INV-SG-640",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-02-28",
+          "predicted": "2026-02-28",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-03-14",
+          "predicted": "2026-03-14",
+          "ok": true
+        },
+        "currency": {
+          "expected": "SGD",
+          "predicted": "SGD",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 310.0,
+          "predicted": 310.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "GST",
+          "predicted": "GST",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 27.9,
+          "predicted": 27.9,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 9.0,
+          "predicted": 9.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 337.9,
+          "predicted": 337.9,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "invoice",
+          "predicted": "invoice",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "sgd_inv_harbourfront_print",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "HarbourFront Print Pte Ltd",
+          "predicted": "HarbourFront Print Pte Ltd",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "INV-SG-602",
+          "predicted": "INV-SG-602",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-02-16",
+          "predicted": "2026-02-16",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-03-02",
+          "predicted": "2026-03-02",
+          "ok": true
+        },
+        "currency": {
+          "expected": "SGD",
+          "predicted": "SGD",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 321.0,
+          "predicted": 321.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "GST",
+          "predicted": "GST",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 28.89,
+          "predicted": 28.89,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 9.0,
+          "predicted": 9.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 349.89,
+          "predicted": 349.89,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "invoice",
+          "predicted": "invoice",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "sgd_inv_kampong_cafe_wholesale",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "Kampong Cafe Wholesale Pte Ltd",
+          "predicted": "Kampong Cafe Wholesale Pte Ltd",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "INV-SG-710",
+          "predicted": "INV-SG-710",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-03-18",
+          "predicted": "2026-03-18",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-04-01",
+          "predicted": "2026-04-01",
+          "ok": true
+        },
+        "currency": {
+          "expected": "SGD",
+          "predicted": "SGD",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 311.2,
+          "predicted": 311.2,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "GST",
+          "predicted": "GST",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 28.01,
+          "predicted": 28.01,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 9.0,
+          "predicted": 9.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 339.21,
+          "predicted": 339.21,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "invoice",
+          "predicted": "invoice",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "sgd_inv_marina_bay_supplies",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "Marina Bay Supplies Pte. Ltd.",
+          "predicted": "Marina Bay Supplies Pte. Ltd.",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "INV-SG-501",
+          "predicted": "INV-SG-501",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-01-09",
+          "predicted": "2026-01-09",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-02-08",
+          "predicted": "2026-02-08",
+          "ok": true
+        },
+        "currency": {
+          "expected": "SGD",
+          "predicted": "SGD",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 206.0,
+          "predicted": 206.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "GST",
+          "predicted": "GST",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 18.54,
+          "predicted": 18.54,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 9.0,
+          "predicted": 9.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 224.54,
+          "predicted": 224.54,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "invoice",
+          "predicted": "invoice",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "sgd_inv_marina_bay_supplies_dup",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": true,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "Marina Bay Supplies Pte. Ltd.",
+          "predicted": "Marina Bay Supplies Pte. Ltd.",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "INV-SG-501",
+          "predicted": "INV-SG-501",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-01-09",
+          "predicted": "2026-01-09",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-02-08",
+          "predicted": "2026-02-08",
+          "ok": true
+        },
+        "currency": {
+          "expected": "SGD",
+          "predicted": "SGD",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 206.0,
+          "predicted": 206.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "GST",
+          "predicted": "GST",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 18.54,
+          "predicted": 18.54,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 9.0,
+          "predicted": 9.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 224.54,
+          "predicted": 224.54,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "invoice",
+          "predicted": "invoice",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "sgd_inv_orchid_facilities",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "Orchid Facilities Pte Ltd",
+          "predicted": "Orchid Facilities Pte Ltd",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "INV-SG-518",
+          "predicted": "INV-SG-518",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-01-20",
+          "predicted": "2026-01-20",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-02-03",
+          "predicted": "2026-02-03",
+          "ok": true
+        },
+        "currency": {
+          "expected": "SGD",
+          "predicted": "SGD",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 404.0,
+          "predicted": 404.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "GST",
+          "predicted": "GST",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 36.36,
+          "predicted": 36.36,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 9.0,
+          "predicted": 9.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 440.36,
+          "predicted": 440.36,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "invoice",
+          "predicted": "invoice",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file_stem": "sgd_quote_lioncity_software",
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "needs_review": false,
+      "intentionally_invalid": false,
+      "fields": {
+        "supplier": {
+          "expected": "Lion City Software Pte. Ltd.",
+          "predicted": "Lion City Software Pte. Ltd.",
+          "ok": true
+        },
+        "invoice_number": {
+          "expected": "QT-SG-77",
+          "predicted": "QT-SG-77",
+          "ok": true
+        },
+        "invoice_date": {
+          "expected": "2026-02-05",
+          "predicted": "2026-02-05",
+          "ok": true
+        },
+        "due_date": {
+          "expected": "2026-02-19",
+          "predicted": "2026-02-19",
+          "ok": true
+        },
+        "currency": {
+          "expected": "SGD",
+          "predicted": "SGD",
+          "ok": true
+        },
+        "subtotal": {
+          "expected": 1600.0,
+          "predicted": 1600.0,
+          "ok": true
+        },
+        "tax_label": {
+          "expected": "GST",
+          "predicted": "GST",
+          "ok": true
+        },
+        "tax_amount": {
+          "expected": 144.0,
+          "predicted": 144.0,
+          "ok": true
+        },
+        "tax_rate": {
+          "expected": 9.0,
+          "predicted": 9.0,
+          "ok": true
+        },
+        "total": {
+          "expected": 1744.0,
+          "predicted": 1744.0,
+          "ok": true
+        },
+        "doc_type": {
+          "expected": "quote",
+          "predicted": "quote",
+          "ok": true
+        }
+      }
+    }
+  ]
+}

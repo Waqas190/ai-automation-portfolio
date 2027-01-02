@@ -1,0 +1,29 @@
+{
+  "file_stem": "sgd_inv_marina_bay_supplies",
+  "doc_type": "invoice",
+  "supplier": "Marina Bay Supplies Pte. Ltd.",
+  "invoice_number": "INV-SG-501",
+  "invoice_date": "2026-01-09",
+  "due_date": "2026-02-08",
+  "currency": "SGD",
+  "line_items": [
+    {
+      "description": "Notebooks (carton)",
+      "quantity": 6,
+      "unit_amount": 28.0,
+      "line_total": 168.0
+    },
+    {
+      "description": "Staplers",
+      "quantity": 4,
+      "unit_amount": 9.5,
+      "line_total": 38.0
+    }
+  ],
+  "subtotal": 206.0,
+  "tax_label": "GST",
+  "tax_amount": 18.54,
+  "tax_rate": 9.0,
+  "total": 224.54,
+  "intentionally_invalid": false
+}

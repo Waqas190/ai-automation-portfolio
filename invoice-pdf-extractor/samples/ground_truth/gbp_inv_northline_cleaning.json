@@ -1,0 +1,29 @@
+{
+  "file_stem": "gbp_inv_northline_cleaning",
+  "doc_type": "invoice",
+  "supplier": "Northline Cleaning Co.",
+  "invoice_number": "INV-24017",
+  "invoice_date": "2026-01-15",
+  "due_date": "2026-01-29",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Weekly office clean",
+      "quantity": 4,
+      "unit_amount": 85.0,
+      "line_total": 340.0
+    },
+    {
+      "description": "Carpet shampoo (boardroom)",
+      "quantity": 1,
+      "unit_amount": 60.0,
+      "line_total": 60.0
+    }
+  ],
+  "subtotal": 400.0,
+  "tax_label": "VAT",
+  "tax_amount": 80.0,
+  "tax_rate": 20.0,
+  "total": 480.0,
+  "intentionally_invalid": false
+}

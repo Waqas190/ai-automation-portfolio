@@ -1,0 +1,29 @@
+{
+  "file_stem": "gbp_inv_riverbank_print",
+  "doc_type": "invoice",
+  "supplier": "Riverbank Print & Sign Ltd",
+  "invoice_number": "INV-7781",
+  "invoice_date": "2026-02-18",
+  "due_date": "2026-03-04",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "A3 colour posters",
+      "quantity": 50,
+      "unit_amount": 1.25,
+      "line_total": 62.5
+    },
+    {
+      "description": "Vinyl banner 2m",
+      "quantity": 1,
+      "unit_amount": 48.0,
+      "line_total": 48.0
+    }
+  ],
+  "subtotal": 110.5,
+  "tax_label": "VAT",
+  "tax_amount": 22.1,
+  "tax_rate": 20.0,
+  "total": 132.6,
+  "intentionally_invalid": false
+}

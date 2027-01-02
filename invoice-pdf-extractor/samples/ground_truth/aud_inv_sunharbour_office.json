@@ -1,0 +1,29 @@
+{
+  "file_stem": "aud_inv_sunharbour_office",
+  "doc_type": "invoice",
+  "supplier": "Sunharbour Office Pty Ltd",
+  "invoice_number": "INV-AU-1001",
+  "invoice_date": "2026-01-12",
+  "due_date": "2026-02-11",
+  "currency": "AUD",
+  "line_items": [
+    {
+      "description": "Ergonomic chair",
+      "quantity": 2,
+      "unit_amount": 189.0,
+      "line_total": 378.0
+    },
+    {
+      "description": "Monitor arm",
+      "quantity": 2,
+      "unit_amount": 79.5,
+      "line_total": 159.0
+    }
+  ],
+  "subtotal": 537.0,
+  "tax_label": "GST",
+  "tax_amount": 53.7,
+  "tax_rate": 10.0,
+  "total": 590.7,
+  "intentionally_invalid": false
+}

@@ -1,0 +1,29 @@
+{
+  "file_stem": "aud_inv_coastal_courier",
+  "doc_type": "invoice",
+  "supplier": "Coastal Courier Services Pty",
+  "invoice_number": "INV-AU-1044",
+  "invoice_date": "2026-01-22",
+  "due_date": "2026-02-05",
+  "currency": "AUD",
+  "line_items": [
+    {
+      "description": "Same-day parcel CBD",
+      "quantity": 8,
+      "unit_amount": 18.0,
+      "line_total": 144.0
+    },
+    {
+      "description": "Saturday surcharge",
+      "quantity": 2,
+      "unit_amount": 12.0,
+      "line_total": 24.0
+    }
+  ],
+  "subtotal": 168.0,
+  "tax_label": "GST",
+  "tax_amount": 16.8,
+  "tax_rate": 10.0,
+  "total": 184.8,
+  "intentionally_invalid": false
+}

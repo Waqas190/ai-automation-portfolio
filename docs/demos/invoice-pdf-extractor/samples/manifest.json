@@ -1,0 +1,29 @@
+{
+  "samples": [
+    {
+      "id": "gbp_inv_harbour_stationery",
+      "label": "gbp inv harbour stationery",
+      "pdf": "./samples/gbp_inv_harbour_stationery.pdf",
+      "ground_truth": "./samples/gbp_inv_harbour_stationery.json"
+    },
+    {
+      "id": "aud_inv_sunharbour_office",
+      "label": "aud inv sunharbour office",
+      "pdf": "./samples/aud_inv_sunharbour_office.pdf",
+      "ground_truth": "./samples/aud_inv_sunharbour_office.json"
+    },
+    {
+      "id": "sgd_inv_marina_bay_supplies",
+      "label": "sgd inv marina bay supplies",
+      "pdf": "./samples/sgd_inv_marina_bay_supplies.pdf",
+      "ground_truth": "./samples/sgd_inv_marina_bay_supplies.json"
+    },
+    {
+      "id": "gbp_inv_bad_total_mismatch",
+      "label": "gbp inv bad total mismatch",
+      "pdf": "./samples/gbp_inv_bad_total_mismatch.pdf",
+      "ground_truth": "./samples/gbp_inv_bad_total_mismatch.json"
+    }
+  ],
+  "note": "Invented sample documents for demonstration only."
+}

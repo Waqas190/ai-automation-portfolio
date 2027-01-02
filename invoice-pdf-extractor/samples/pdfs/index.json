@@ -1,0 +1,117 @@
+[
+  {
+    "file_stem": "gbp_inv_harbour_stationery",
+    "pdf": "gbp_inv_harbour_stationery.pdf",
+    "currency": "GBP"
+  },
+  {
+    "file_stem": "gbp_inv_northline_cleaning",
+    "pdf": "gbp_inv_northline_cleaning.pdf",
+    "currency": "GBP"
+  },
+  {
+    "file_stem": "gbp_quote_brightpixel_web",
+    "pdf": "gbp_quote_brightpixel_web.pdf",
+    "currency": "GBP"
+  },
+  {
+    "file_stem": "gbp_inv_kettlebridge_it",
+    "pdf": "gbp_inv_kettlebridge_it.pdf",
+    "currency": "GBP"
+  },
+  {
+    "file_stem": "gbp_inv_riverbank_print",
+    "pdf": "gbp_inv_riverbank_print.pdf",
+    "currency": "GBP"
+  },
+  {
+    "file_stem": "gbp_inv_oakroom_catering",
+    "pdf": "gbp_inv_oakroom_catering.pdf",
+    "currency": "GBP"
+  },
+  {
+    "file_stem": "gbp_inv_bad_total_mismatch",
+    "pdf": "gbp_inv_bad_total_mismatch.pdf",
+    "currency": "GBP"
+  },
+  {
+    "file_stem": "aud_inv_sunharbour_office",
+    "pdf": "aud_inv_sunharbour_office.pdf",
+    "currency": "AUD"
+  },
+  {
+    "file_stem": "aud_inv_coastal_courier",
+    "pdf": "aud_inv_coastal_courier.pdf",
+    "currency": "AUD"
+  },
+  {
+    "file_stem": "aud_quote_redsoil_marketing",
+    "pdf": "aud_quote_redsoil_marketing.pdf",
+    "currency": "AUD"
+  },
+  {
+    "file_stem": "aud_inv_ferntree_hvac",
+    "pdf": "aud_inv_ferntree_hvac.pdf",
+    "currency": "AUD"
+  },
+  {
+    "file_stem": "aud_inv_sandstone_legal",
+    "pdf": "aud_inv_sandstone_legal.pdf",
+    "currency": "AUD"
+  },
+  {
+    "file_stem": "aud_inv_bad_tax_mismatch",
+    "pdf": "aud_inv_bad_tax_mismatch.pdf",
+    "currency": "AUD"
+  },
+  {
+    "file_stem": "sgd_inv_marina_bay_supplies",
+    "pdf": "sgd_inv_marina_bay_supplies.pdf",
+    "currency": "SGD"
+  },
+  {
+    "file_stem": "sgd_inv_orchid_facilities",
+    "pdf": "sgd_inv_orchid_facilities.pdf",
+    "currency": "SGD"
+  },
+  {
+    "file_stem": "sgd_quote_lioncity_software",
+    "pdf": "sgd_quote_lioncity_software.pdf",
+    "currency": "SGD"
+  },
+  {
+    "file_stem": "sgd_inv_harbourfront_print",
+    "pdf": "sgd_inv_harbourfront_print.pdf",
+    "currency": "SGD"
+  },
+  {
+    "file_stem": "sgd_inv_eastcoast_logistics",
+    "pdf": "sgd_inv_eastcoast_logistics.pdf",
+    "currency": "SGD"
+  },
+  {
+    "file_stem": "sgd_inv_marina_bay_supplies_dup",
+    "pdf": "sgd_inv_marina_bay_supplies_dup.pdf",
+    "currency": "SGD"
+  },
+  {
+    "file_stem": "gbp_inv_copperfield_utilities",
+    "pdf": "gbp_inv_copperfield_utilities.pdf",
+    "currency": "GBP"
+  },
+  {
+    "file_stem": "aud_quote_wattle_training",
+    "pdf": "aud_quote_wattle_training.pdf",
+    "currency": "AUD"
+  },
+  {
+    "file_stem": "sgd_inv_kampong_cafe_wholesale",
+    "pdf": "sgd_inv_kampong_cafe_wholesale.pdf",
+    "currency": "SGD"
+  },
+  {
+    "file_stem": "gbp_quote_fieldstone_photo",
+    "pdf": "gbp_quote_fieldstone_photo.pdf",
+    "currency": "GBP"
+  }
+]

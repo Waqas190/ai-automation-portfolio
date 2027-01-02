@@ -1,0 +1,35 @@
+{
+  "disclaimer": "Invented example data for Cedar & Key Home Services — not a real client.",
+  "enquiries": [
+    {
+      "id": "web_uk_101",
+      "full_name": "Helen Cartwright",
+      "email": "helen.cartwright@example.com",
+      "phone": "07700 900123",
+      "region": "uk",
+      "interest": "Emergency plumbing",
+      "message": "Urgent leak under the kitchen sink — need a plumber today if possible.",
+      "submitted_at": "2026-06-14T08:20:00+00:00"
+    },
+    {
+      "id": "web_sg_102",
+      "full_name": "Wei Ling Tan",
+      "email": "weiling.tan@example.com",
+      "phone": "91234567",
+      "region": "sg",
+      "interest": "Flat deep clean",
+      "message": "Looking for a full flat cleaning before move-in next week. Can you share a quote?",
+      "submitted_at": "2026-06-15T03:10:00+00:00"
+    },
+    {
+      "id": "web_au_103",
+      "full_name": "Oliver Bennett",
+      "email": "oliver.bennett@example.com",
+      "phone": "0412 345 678",
+      "region": "au",
+      "interest": "Electrical inspection",
+      "message": "Need an electrician to inspect outdoor power points before a renovation.",
+      "submitted_at": "2026-06-16T01:45:00+00:00"
+    }
+  ]
+}

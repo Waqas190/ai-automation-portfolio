@@ -1,0 +1,35 @@
+{
+  "disclaimer": "Invented example data for Cedar & Key Home Services — not a real client.",
+  "messages": [
+    {
+      "message_id": "wa_sg_301",
+      "profile_name": "Wei Ling Tan",
+      "email": "weiling.tan@example.com",
+      "from": "+65 9123 4567",
+      "region": "sg",
+      "interest": "Flat deep clean",
+      "text": "Hi, following my web form — still need the cleaning quote this week.",
+      "timestamp": "2026-06-15T04:02:00+00:00"
+    },
+    {
+      "message_id": "wa_uk_302",
+      "profile_name": "Samir Patel",
+      "email": "",
+      "from": "+447700900456",
+      "region": "uk",
+      "interest": "No power in garage",
+      "text": "Emergency: no power in the garage since this morning. Can someone come today?",
+      "timestamp": "2026-06-18T07:40:00+00:00"
+    },
+    {
+      "message_id": "wa_au_303",
+      "profile_name": "Chloe Martin",
+      "email": "chloe.martin@example.com",
+      "from": "04 8765 4321",
+      "region": "au",
+      "interest": "Bathroom renovation quote",
+      "text": "Looking for a renovation quote for a small bathroom. Available for a call this week?",
+      "timestamp": "2026-06-19T02:15:00+00:00"
+    }
+  ]
+}

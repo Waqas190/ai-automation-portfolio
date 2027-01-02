@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lead-to-CRM &amp; Follow-Up Engine — Cedar &amp; Key (demo)</title>
+  <meta name="description" content="Live browser demo: normalise, dedupe, score, assign and schedule multi-channel home-services leads. Invented example data only.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Libre+Franklin:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <div>
+        <p class="eyebrow">Invented example data · not a real client</p>
+        <h1>Lead-to-CRM &amp; Follow-Up Engine</h1>
+      </div>
+      <a class="back" href="https://waqas190.github.io/ai-automation-portfolio/">← Portfolio home</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro">
+      <p>
+        <strong>Cedar &amp; Key Home Services</strong> is an invented UK / Singapore / Australia
+        home-services company. Type a lead into the form, paste CSV or JSON, or load the sample set.
+        The same offline logic normalises phones to E.164, de-duplicates, scores, assigns an owner,
+        drafts a first reply, and builds a day 0 / 2 / 5 follow-up schedule with overdue alerts.
+        No backend and no API keys.
+      </p>
+      <div class="actions">
+        <button type="button" id="run-btn" class="btn primary">Run pipeline</button>
+        <button type="button" id="sample-btn" class="btn">Load sample set</button>
+        <button type="button" id="export-btn" class="btn" disabled>Export CSV</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">Live test form</h2>
+      <form id="lead-form" class="lead-form">
+        <label>Name
+          <input name="name" type="text" required placeholder="Helen Cartwright" autocomplete="name">
+        </label>
+        <label>Email
+          <input name="email" type="email" placeholder="helen@example.com" autocomplete="email">
+        </label>
+        <label>Phone
+          <input name="phone" type="tel" placeholder="07700 900123" autocomplete="tel">
+        </label>
+        <label>Region
+          <select name="region">
+            <option value="uk">UK</option>
+            <option value="sg">Singapore</option>
+            <option value="au">Australia</option>
+          </select>
+        </label>
+        <label>Source
+          <select name="source">
+            <option value="website_form">Website form</option>
+            <option value="email">Email</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="meta_lead_ads">Facebook / Instagram lead ad</option>
+            <option value="manual">Manual</option>
+          </select>
+        </label>
+        <label>Interest
+          <input name="interest" type="text" placeholder="Emergency plumbing">
+        </label>
+        <label class="full">Message
+          <textarea name="message" rows="3" placeholder="Urgent leak under the kitchen sink…"></textarea>
+        </label>
+        <div class="full actions">
+          <button type="submit" class="btn primary">Add lead &amp; score</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="import-title">
+      <h2 id="import-title">Paste CSV or JSON</h2>
+      <textarea id="import-area" rows="6" placeholder='[{"name":"Ada Example","email":"ada@example.com","phone":"91234567","region":"sg","source":"whatsapp","interest":"Cleaning","message":"Need a quote this week"}]'></textarea>
+      <div class="actions">
+        <button type="button" id="import-btn" class="btn">Import &amp; run</button>
+      </div>
+    </section>
+
+    <section class="stats" id="stats" hidden aria-live="polite"></section>
+
+    <section class="table-wrap" aria-labelledby="table-title">
+      <h2 id="table-title">Scored lead sheet</h2>
+      <div class="scroll">
+        <table id="leads-table">
+          <thead>
+            <tr>
+              <th>Priority</th>
+              <th>Score</th>
+              <th>Name</th>
+              <th>Source</th>
+              <th>Interest</th>
+              <th>Owner</th>
+              <th>Follow-ups</th>
+              <th>Overdue</th>
+              <th>Draft reply</th>
+            </tr>
+          </thead>
+          <tbody id="leads-body">
+            <tr><td colspan="9">Loading sample pipeline…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Invented example data only · Cedar &amp; Key Home Services is fictional · Part of Waqas Nasir’s open-source portfolio</p>
+  </footer>
+  <script src="./app.js"></script>
+</body>
+</html>

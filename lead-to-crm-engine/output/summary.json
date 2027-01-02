@@ -1,0 +1,41 @@
+{
+  "business": "Cedar & Key Home Services (invented example)",
+  "leads_kept": 9,
+  "duplicates_skipped": 3,
+  "source_counts": {
+    "website_form": 3,
+    "email": 3,
+    "whatsapp": 3,
+    "meta_lead_ads": 3
+  },
+  "priority_counts": {
+    "hot": 2,
+    "warm": 7
+  },
+  "overdue_lead_ids": [
+    "lead_0001",
+    "lead_0006",
+    "lead_0009",
+    "lead_0002",
+    "lead_0003",
+    "lead_0007",
+    "lead_0004",
+    "lead_0008",
+    "lead_0005"
+  ],
+  "push_ok": 18,
+  "push_failed": 0,
+  "dead_letter_count": 0,
+  "alerts": [
+    "Overdue follow-up for Helen Cartwright (lead_0001): day0_overdue|day2_overdue|day5_overdue",
+    "Overdue follow-up for Wei Ling Tan (lead_0002): day0_overdue|day2_overdue",
+    "Overdue follow-up for Oliver Bennett (lead_0003): day0_overdue|day2_overdue",
+    "Overdue follow-up for Grace Okonkwo (lead_0004): day0_overdue|day2_overdue",
+    "Overdue follow-up for Tom Reeves (lead_0005): day0_overdue",
+    "Overdue follow-up for Samir Patel (lead_0006): day0_overdue",
+    "Overdue follow-up for Chloe Martin (lead_0007): day0_overdue",
+    "Overdue follow-up for Priya Shah (lead_0008): day0_overdue|day2_overdue",
+    "Overdue follow-up for Daniel Lim (lead_0009): day0_overdue|day2_overdue"
+  ],
+  "disclaimer": "Invented example data only. Not a real client or case study."
+}

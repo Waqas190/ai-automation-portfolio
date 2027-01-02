@@ -1,0 +1,29 @@
+{
+  "file_stem": "aud_quote_wattle_training",
+  "doc_type": "quote",
+  "supplier": "Wattle Training Pty Ltd",
+  "invoice_number": "QT-AU-401",
+  "invoice_date": "2026-03-12",
+  "due_date": "2026-03-26",
+  "currency": "AUD",
+  "line_items": [
+    {
+      "description": "First-aid refresher (per person)",
+      "quantity": 8,
+      "unit_amount": 95.0,
+      "line_total": 760.0
+    },
+    {
+      "description": "Training room hire",
+      "quantity": 1,
+      "unit_amount": 150.0,
+      "line_total": 150.0
+    }
+  ],
+  "subtotal": 910.0,
+  "tax_label": "GST",
+  "tax_amount": 91.0,
+  "tax_rate": 10.0,
+  "total": 1001.0,
+  "intentionally_invalid": false
+}

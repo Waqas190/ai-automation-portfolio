@@ -1,0 +1,29 @@
+{
+  "file_stem": "sgd_inv_harbourfront_print",
+  "doc_type": "invoice",
+  "supplier": "HarbourFront Print Pte Ltd",
+  "invoice_number": "INV-SG-602",
+  "invoice_date": "2026-02-16",
+  "due_date": "2026-03-02",
+  "currency": "SGD",
+  "line_items": [
+    {
+      "description": "Name cards (box)",
+      "quantity": 5,
+      "unit_amount": 45.0,
+      "line_total": 225.0
+    },
+    {
+      "description": "Letterheads (ream)",
+      "quantity": 3,
+      "unit_amount": 32.0,
+      "line_total": 96.0
+    }
+  ],
+  "subtotal": 321.0,
+  "tax_label": "GST",
+  "tax_amount": 28.89,
+  "tax_rate": 9.0,
+  "total": 349.89,
+  "intentionally_invalid": false
+}

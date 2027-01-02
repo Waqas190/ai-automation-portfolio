@@ -1,0 +1,29 @@
+{
+  "file_stem": "gbp_inv_bad_total_mismatch",
+  "doc_type": "invoice",
+  "supplier": "Willow Accounting Supplies Ltd",
+  "invoice_number": "INV-BAD-01",
+  "invoice_date": "2026-03-05",
+  "due_date": "2026-04-04",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Lever arch files",
+      "quantity": 20,
+      "unit_amount": 2.4,
+      "line_total": 48.0
+    },
+    {
+      "description": "Divider tabs",
+      "quantity": 10,
+      "unit_amount": 1.1,
+      "line_total": 11.0
+    }
+  ],
+  "subtotal": 59.0,
+  "tax_label": "VAT",
+  "tax_amount": 11.8,
+  "tax_rate": 20.0,
+  "total": 99.99,
+  "intentionally_invalid": true
+}

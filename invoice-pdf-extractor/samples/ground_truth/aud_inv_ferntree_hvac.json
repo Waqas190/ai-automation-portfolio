@@ -1,0 +1,29 @@
+{
+  "file_stem": "aud_inv_ferntree_hvac",
+  "doc_type": "invoice",
+  "supplier": "Ferntree HVAC Pty Ltd",
+  "invoice_number": "INV-AU-1888",
+  "invoice_date": "2026-02-14",
+  "due_date": "2026-03-16",
+  "currency": "AUD",
+  "line_items": [
+    {
+      "description": "AC filter replacement",
+      "quantity": 3,
+      "unit_amount": 45.0,
+      "line_total": 135.0
+    },
+    {
+      "description": "System health check",
+      "quantity": 1,
+      "unit_amount": 120.0,
+      "line_total": 120.0
+    }
+  ],
+  "subtotal": 255.0,
+  "tax_label": "GST",
+  "tax_amount": 25.5,
+  "tax_rate": 10.0,
+  "total": 280.5,
+  "intentionally_invalid": false
+}

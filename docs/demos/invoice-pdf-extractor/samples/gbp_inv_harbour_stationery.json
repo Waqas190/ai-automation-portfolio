@@ -1,0 +1,29 @@
+{
+  "file_stem": "gbp_inv_harbour_stationery",
+  "doc_type": "invoice",
+  "supplier": "Harbour Stationery Ltd",
+  "invoice_number": "INV-24001",
+  "invoice_date": "2026-01-08",
+  "due_date": "2026-02-07",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "A4 copy paper (box)",
+      "quantity": 10,
+      "unit_amount": 4.5,
+      "line_total": 45.0
+    },
+    {
+      "description": "Blue rollerball pens (pack)",
+      "quantity": 5,
+      "unit_amount": 3.2,
+      "line_total": 16.0
+    }
+  ],
+  "subtotal": 61.0,
+  "tax_label": "VAT",
+  "tax_amount": 12.2,
+  "tax_rate": 20.0,
+  "total": 73.2,
+  "intentionally_invalid": false
+}

@@ -1,0 +1,29 @@
+{
+  "file_stem": "sgd_inv_orchid_facilities",
+  "doc_type": "invoice",
+  "supplier": "Orchid Facilities Pte Ltd",
+  "invoice_number": "INV-SG-518",
+  "invoice_date": "2026-01-20",
+  "due_date": "2026-02-03",
+  "currency": "SGD",
+  "line_items": [
+    {
+      "description": "Lobby deep clean",
+      "quantity": 1,
+      "unit_amount": 260.0,
+      "line_total": 260.0
+    },
+    {
+      "description": "Air-con vent wipe",
+      "quantity": 8,
+      "unit_amount": 18.0,
+      "line_total": 144.0
+    }
+  ],
+  "subtotal": 404.0,
+  "tax_label": "GST",
+  "tax_amount": 36.36,
+  "tax_rate": 9.0,
+  "total": 440.36,
+  "intentionally_invalid": false
+}

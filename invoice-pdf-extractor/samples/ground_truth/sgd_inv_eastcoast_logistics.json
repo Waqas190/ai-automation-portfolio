@@ -1,0 +1,29 @@
+{
+  "file_stem": "sgd_inv_eastcoast_logistics",
+  "doc_type": "invoice",
+  "supplier": "East Coast Logistics Pte Ltd",
+  "invoice_number": "INV-SG-640",
+  "invoice_date": "2026-02-28",
+  "due_date": "2026-03-14",
+  "currency": "SGD",
+  "line_items": [
+    {
+      "description": "Pallet delivery Jurong",
+      "quantity": 2,
+      "unit_amount": 95.0,
+      "line_total": 190.0
+    },
+    {
+      "description": "Waiting time (hour)",
+      "quantity": 3,
+      "unit_amount": 40.0,
+      "line_total": 120.0
+    }
+  ],
+  "subtotal": 310.0,
+  "tax_label": "GST",
+  "tax_amount": 27.9,
+  "tax_rate": 9.0,
+  "total": 337.9,
+  "intentionally_invalid": false
+}

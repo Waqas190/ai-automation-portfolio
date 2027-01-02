@@ -1,0 +1,29 @@
+{
+  "file_stem": "aud_inv_sandstone_legal",
+  "doc_type": "invoice",
+  "supplier": "Sandstone Legal Support Pty",
+  "invoice_number": "INV-AU-3010",
+  "invoice_date": "2026-02-27",
+  "due_date": "2026-03-27",
+  "currency": "AUD",
+  "line_items": [
+    {
+      "description": "Document binding",
+      "quantity": 40,
+      "unit_amount": 2.75,
+      "line_total": 110.0
+    },
+    {
+      "description": "Courier to chambers",
+      "quantity": 5,
+      "unit_amount": 15.0,
+      "line_total": 75.0
+    }
+  ],
+  "subtotal": 185.0,
+  "tax_label": "GST",
+  "tax_amount": 18.5,
+  "tax_rate": 10.0,
+  "total": 203.5,
+  "intentionally_invalid": false
+}

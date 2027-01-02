@@ -1,0 +1,29 @@
+{
+  "file_stem": "aud_quote_redsoil_marketing",
+  "doc_type": "quote",
+  "supplier": "Red Soil Marketing Pty Ltd",
+  "invoice_number": "QT-AU-220",
+  "invoice_date": "2026-02-03",
+  "due_date": "2026-02-17",
+  "currency": "AUD",
+  "line_items": [
+    {
+      "description": "Social content pack (month)",
+      "quantity": 1,
+      "unit_amount": 900.0,
+      "line_total": 900.0
+    },
+    {
+      "description": "Ad creative set",
+      "quantity": 1,
+      "unit_amount": 350.0,
+      "line_total": 350.0
+    }
+  ],
+  "subtotal": 1250.0,
+  "tax_label": "GST",
+  "tax_amount": 125.0,
+  "tax_rate": 10.0,
+  "total": 1375.0,
+  "intentionally_invalid": false
+}

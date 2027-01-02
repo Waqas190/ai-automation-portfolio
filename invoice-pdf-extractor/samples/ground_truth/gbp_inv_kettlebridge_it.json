@@ -1,0 +1,29 @@
+{
+  "file_stem": "gbp_inv_kettlebridge_it",
+  "doc_type": "invoice",
+  "supplier": "Kettlebridge IT Support Ltd",
+  "invoice_number": "INV-5510",
+  "invoice_date": "2026-02-10",
+  "due_date": "2026-03-12",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Managed desktop support",
+      "quantity": 1,
+      "unit_amount": 180.0,
+      "line_total": 180.0
+    },
+    {
+      "description": "Replacement SSD 1TB",
+      "quantity": 2,
+      "unit_amount": 75.0,
+      "line_total": 150.0
+    }
+  ],
+  "subtotal": 330.0,
+  "tax_label": "VAT",
+  "tax_amount": 66.0,
+  "tax_rate": 20.0,
+  "total": 396.0,
+  "intentionally_invalid": false
+}

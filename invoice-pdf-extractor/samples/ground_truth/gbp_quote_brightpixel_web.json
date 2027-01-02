@@ -1,0 +1,29 @@
+{
+  "file_stem": "gbp_quote_brightpixel_web",
+  "doc_type": "quote",
+  "supplier": "Bright Pixel Studio Ltd",
+  "invoice_number": "QT-9003",
+  "invoice_date": "2026-02-01",
+  "due_date": "2026-02-15",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Landing page design",
+      "quantity": 1,
+      "unit_amount": 650.0,
+      "line_total": 650.0
+    },
+    {
+      "description": "CMS setup",
+      "quantity": 1,
+      "unit_amount": 220.0,
+      "line_total": 220.0
+    }
+  ],
+  "subtotal": 870.0,
+  "tax_label": "VAT",
+  "tax_amount": 174.0,
+  "tax_rate": 20.0,
+  "total": 1044.0,
+  "intentionally_invalid": false
+}

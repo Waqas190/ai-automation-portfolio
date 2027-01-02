@@ -1,0 +1,24 @@
+{
+  "business": "Palm Grove Properties (fictional demo)",
+  "leads_kept": 7,
+  "duplicates_skipped": 2,
+  "source_counts": {
+    "website_form": 3,
+    "whatsapp": 3,
+    "instagram_dm": 3
+  },
+  "priority_counts": {
+    "hot": 6,
+    "warm": 1
+  },
+  "overdue_lead_ids": [
+    "lead_0001",
+    "lead_0002",
+    "lead_0005",
+    "lead_0003",
+    "lead_0004",
+    "lead_0007",
+    "lead_0006"
+  ],
+  "disclaimer": "Sample / demo data only. Not a real client or case study."
+}

@@ -1,0 +1,35 @@
+{
+  "disclaimer": "Fictional Palm Grove Properties demo data — not a real client.",
+  "enquiries": [
+    {
+      "id": "web_1001",
+      "full_name": "Aisha Rahman",
+      "email": "aisha.rahman@example.com",
+      "phone": "+971 50 100 2001",
+      "interest": "2-bed apartment Marina",
+      "message": "Looking to rent a 2-bed apartment near Dubai Marina. Budget around AED 120,000 per year. Can we arrange a viewing this week?",
+      "submitted_at": "2026-03-10T08:15:00+00:00",
+      "language": "en"
+    },
+    {
+      "id": "web_1002",
+      "full_name": "James Whitfield",
+      "email": "james.whitfield@example.com",
+      "phone": "+971 52 333 4411",
+      "interest": "Villa purchase Arabian Ranches",
+      "message": "Cash buyer interested in a 4-bed villa. Mortgage not needed. Please call today if possible.",
+      "submitted_at": "2026-03-11T11:40:00+00:00",
+      "language": "en"
+    },
+    {
+      "id": "web_1003",
+      "full_name": "Noor Al Hashimi",
+      "email": "noor.hashimi@example.com",
+      "phone": "0505556677",
+      "interest": "Studio Business Bay",
+      "message": "Is a furnished studio available in Business Bay for April move-in?",
+      "submitted_at": "2026-03-12T07:05:00+00:00",
+      "language": "en"
+    }
+  ]
+}

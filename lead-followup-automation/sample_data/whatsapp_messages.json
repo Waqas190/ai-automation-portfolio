@@ -1,0 +1,34 @@
+{
+  "disclaimer": "Fictional WhatsApp-style payloads for Palm Grove Properties — sample data only.",
+  "messages": [
+    {
+      "message_id": "wa_9001",
+      "profile_name": "Aisha Rahman",
+      "from": "971501002001",
+      "email": "aisha.rahman@example.com",
+      "text": "Hi, following up on my website form — still interested in Marina rental viewing.",
+      "timestamp": "2026-03-10T09:02:00+00:00",
+      "interest": "2-bed apartment Marina",
+      "language": "en"
+    },
+    {
+      "message_id": "wa_9002",
+      "profile_name": "Khalid Mansoor",
+      "from": "+971 55 222 8899",
+      "text": "Urgent: need a 3-bed for my family in JLT starting next month. What is available?",
+      "timestamp": "2026-03-13T16:20:00+00:00",
+      "interest": "3-bed JLT rental",
+      "language": "en"
+    },
+    {
+      "message_id": "wa_9003",
+      "profile_name": "Elena Costa",
+      "from": "+971 58 111 2233",
+      "email": "elena.costa@example.com",
+      "text": "Investor looking to buy a studio off-plan. Please share price list.",
+      "timestamp": "2026-03-14T10:11:00+00:00",
+      "interest": "Off-plan studio",
+      "language": "en"
+    }
+  ]
+}

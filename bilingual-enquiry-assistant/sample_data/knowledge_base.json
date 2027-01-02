@@ -1,0 +1,102 @@
+{
+  "disclaimer": "Sand & Sea Car Hire is a fictional Dubai demo business. Sample data only — not a real client.",
+  "business": {
+    "name": "Sand & Sea Car Hire",
+    "city": "Dubai",
+    "currency": "AED",
+    "phone": "+971 4 000 0101",
+    "email": "bookings@sandandsea.example.com"
+  },
+  "entries": [
+    {
+      "id": "hours",
+      "category": "hours",
+      "keywords": ["hours", "open", "time", "ساعات", "مواعيد"],
+      "question_en": "What are your opening hours?",
+      "question_ar": "ما هي ساعات العمل؟",
+      "answer_en": "We are open Saturday to Thursday, 08:00–20:00, and Friday 10:00–18:00 (Dubai time). Airport desk staff can meet evening flights by prior arrangement.",
+      "answer_ar": "نعمل من السبت إلى الخميس من 08:00 إلى 20:00، ويوم الجمعة من 10:00 إلى 18:00 (بتوقيت دبي). يمكن لموظف المطار استقبال الرحلات المسائية بترتيب مسبق."
+    },
+    {
+      "id": "prices_economy",
+      "category": "prices",
+      "keywords": ["economy", "price", "cheap", "daily", "اقتصادي", "سعر"],
+      "question_en": "How much is an economy car per day?",
+      "question_ar": "كم سعر السيارة الاقتصادية لليوم؟",
+      "answer_en": "Economy cars start from AED 120 per day, including basic insurance and unlimited mileage within the UAE. Weekend rates may differ — ask for today’s quote.",
+      "answer_ar": "تبدأ السيارات الاقتصادية من 120 درهماً لليوم، وتشمل التأمين الأساسي وكيلاً غير محدود داخل الإمارات. قد تختلف أسعار نهاية الأسبوع — اطلب عرض اليوم."
+    },
+    {
+      "id": "prices_suv",
+      "category": "prices",
+      "keywords": ["suv", "4x4", "family", "price", "رباعي", "رباعية", "سعر"],
+      "question_en": "What is the SUV daily rate?",
+      "question_ar": "ما هو سعر السيارة الرباعية لليوم؟",
+      "answer_en": "SUV hire starts from AED 280 per day. Child seats are AED 25 per day if reserved in advance.",
+      "answer_ar": "يبدأ تأجير السيارة الرباعية من 280 درهماً لليوم. مقعد الأطفال بـ 25 درهماً لليوم عند الحجز مسبقاً."
+    },
+    {
+      "id": "documents",
+      "category": "documents",
+      "keywords": ["documents", "licence", "passport", "visa", "وثائق", "رخصة", "جواز"],
+      "question_en": "Which documents do I need to rent a car?",
+      "question_ar": "ما الوثائق المطلوبة لاستئجار سيارة؟",
+      "answer_en": "Please bring a valid driving licence, passport, and a credit card in the main driver’s name. Visitors also need an entry stamp or residence visa page. Drivers must be 21+ (25+ for SUV).",
+      "answer_ar": "يرجى إحضار رخصة قيادة سارية، جواز السفر، وبطاقة ائتمان باسم السائق الرئيسي. يحتاج الزوار أيضاً ختم الدخول أو صفحة الإقامة. الحد الأدنى للعمر 21 سنة (25 للسيارة الرباعية)."
+    },
+    {
+      "id": "airport",
+      "category": "airport",
+      "keywords": ["airport", "dxb", "pickup", "terminal", "مطار", "استلام"],
+      "question_en": "Can you meet me at Dubai Airport?",
+      "question_ar": "هل يمكنكم استقبالي في مطار دبي؟",
+      "answer_en": "Yes. DXB Terminals 1 and 3 meet-and-greet is free for bookings of 3+ days. Share your flight number at least 6 hours before landing.",
+      "answer_ar": "نعم. الاستقبال في مطار دبي مبنى 1 و3 مجاني للحجوزات من 3 أيام فأكثر. أرسل رقم الرحلة قبل الهبوط بـ 6 ساعات على الأقل."
+    },
+    {
+      "id": "deposit",
+      "category": "deposit",
+      "keywords": ["deposit", "security", "hold", "تأمين", "عربون"],
+      "question_en": "Is there a security deposit?",
+      "question_ar": "هل يوجد مبلغ تأمين؟",
+      "answer_en": "A refundable hold of AED 1,000–2,000 is placed on the credit card depending on the car group. It is released after the car is returned undamaged (bank timing may take a few days).",
+      "answer_ar": "يتم حجز مبلغ تأمين مسترد بين 1,000 و2,000 درهم على بطاقة الائتمان حسب فئة السيارة، ويُرفع بعد إعادة السيارة دون أضرار (قد يستغرق البنك بضعة أيام)."
+    },
+    {
+      "id": "booking",
+      "category": "booking",
+      "keywords": ["book", "booking", "reserve", "reservation", "حجز", "احجز"],
+      "question_en": "How do I book a car?",
+      "question_ar": "كيف أحجز سيارة؟",
+      "answer_en": "Tell me the dates, car group (economy or SUV), and pickup location (office, hotel, or DXB). I will draft a booking summary for a team member to confirm. This demo does not take payment.",
+      "answer_ar": "أخبرني بالتواريخ وفئة السيارة (اقتصادية أو رباعية) ومكان الاستلام (المكتب أو الفندق أو المطار). سأعد ملخص حجز ليقوم موظف بتأكيده. هذا العرض التجريبي لا يستلم دفعات."
+    },
+    {
+      "id": "cancellation",
+      "category": "cancellation",
+      "keywords": ["cancel", "cancellation", "refund", "الغاء", "إلغاء", "استرجاع"],
+      "question_en": "What is the cancellation policy?",
+      "question_ar": "ما سياسة الإلغاء؟",
+      "answer_en": "Free cancellation up to 24 hours before pickup. Later cancellations may keep one day’s rate. No-shows are charged one day.",
+      "answer_ar": "إلغاء مجاني حتى 24 ساعة قبل الاستلام. الإلغاء المتأخر قد يخصم أجرة يوم واحد. عدم الحضور يُحسب يومًا واحدًا."
+    },
+    {
+      "id": "delivery",
+      "category": "delivery",
+      "keywords": ["delivery", "hotel", "deliver", "drop", "توصيل", "فندق"],
+      "question_en": "Do you deliver to hotels in Dubai Marina?",
+      "question_ar": "هل توصلون السيارة إلى فنادق دبي مارينا؟",
+      "answer_en": "Yes — hotel delivery in Dubai Marina, JBR, and Downtown is AED 40 each way when booked before 16:00 for same-day drop-off.",
+      "answer_ar": "نعم — توصيل الفنادق في دبي مارينا وجي بي آر وداون تاون بـ 40 درهماً لكل اتجاه عند الحجز قبل الساعة 16:00 للتوصيل في نفس اليوم."
+    },
+    {
+      "id": "payment",
+      "category": "payment",
+      "keywords": ["payment", "card", "cash", "pay", "دفع", "بطاقة", "نقدا"],
+      "question_en": "Which payment methods do you accept?",
+      "question_ar": "ما طرق الدفع المقبولة؟",
+      "answer_en": "We accept major credit cards for the rental and deposit. Cash can cover extras only; the security hold still needs a credit card.",
+      "answer_ar": "نقبل بطاقات الائتمان الرئيسية للأجرة والتأمين. يمكن دفع الإضافات نقداً فقط، بينما يتطلب مبلغ التأمين بطاقة ائتمان."
+    }
+  ]
+}

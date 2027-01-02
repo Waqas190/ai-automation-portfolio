@@ -1,0 +1,42 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    name: Pytest (all demos)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install demo test dependencies
+        run: |
+          set -euo pipefail
+          for dir in \
+            sheets-crm-mcp \
+            docs-rag-chatbot \
+            n8n-lead-workflow \
+            python-web-scraper \
+            whatsapp-ai-booking-agent \
+            agent-ready-web-optimizer \
+            multi-agent-lead-researcher \
+            lead-followup-automation \
+            bilingual-enquiry-assistant
+          do
+            echo "==> $dir"
+            python -m pip install -r "$dir/requirements-dev.txt"
+          done
+
+      - name: Run all test suites
+        run: make test

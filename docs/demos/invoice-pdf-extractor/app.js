@@ -292,7 +292,9 @@ function renderReviewForm(doc) {
 }
 
 async function pdfToText(data) {
-  const loadingTask = pdfjsLib.getDocument({ data });
+  // Clone bytes so pdf.js transfer/detach does not break re-extract.
+  const bytes = data instanceof Uint8Array ? data.slice() : new Uint8Array(data);
+  const loadingTask = pdfjsLib.getDocument({ data: bytes });
   const pdf = await loadingTask.promise;
   const parts = [];
   for (let i = 1; i <= pdf.numPages; i++) {
@@ -486,7 +488,12 @@ function wire() {
 
   extractBtn.addEventListener("click", async () => {
     if (!pendingBytes) return;
-    await handlePdfBytes(pendingBytes, state.fileName);
+    try {
+      await handlePdfBytes(pendingBytes, state.fileName);
+    } catch (err) {
+      console.error(err);
+      $("status").textContent = "Could not read that PDF. Try another sample or re-upload the file.";
+    }
   });
 
   $("review-form").addEventListener("submit", (ev) => {

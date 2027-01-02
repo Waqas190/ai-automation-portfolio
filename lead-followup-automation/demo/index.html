@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lead follow-up automation — Palm Grove Properties (demo)</title>
   <meta name="description" content="Sample demo: normalise, dedupe, score and schedule follow-ups for estate-agency enquiries. Fictional data only.">
+  <link rel="icon" href="../../docs/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../docs/assets/favicon.png" type="image/png" sizes="64x64">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,550;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../docs/demos/_chrome.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -18,7 +21,7 @@
         <p class="eyebrow">Invented example data · never client data</p>
         <h1>Lead follow-up automation</h1>
       </div>
-      <a class="back" href="https://waqas190.github.io/ai-automation-portfolio/">← Portfolio home</a>
+      <a class="back" href="../../docs/">← Portfolio home</a>
     </div>
   </header>
 
@@ -42,7 +45,7 @@
 
     <section class="table-wrap" aria-labelledby="table-title">
       <h2 id="table-title">Prioritised lead sheet</h2>
-      <div class="scroll">
+      <div class="scroll desktop-table" tabindex="0" role="region" aria-label="Prioritised leads table">
         <table id="leads-table">
           <thead>
             <tr>
@@ -61,6 +64,9 @@
             <tr><td colspan="9">Press “Run pipeline” to process the sample enquiries.</td></tr>
           </tbody>
         </table>
+      </div>
+      <div class="lead-cards" id="leads-cards" aria-live="polite">
+        <p>Press “Run pipeline” to process the sample enquiries.</p>
       </div>
     </section>
   </main>
